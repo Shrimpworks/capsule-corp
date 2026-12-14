@@ -1,11 +1,73 @@
 # C5b19 Gate 1 revision — protected publication and handoff
 
 December 14, 2026. Capsule maintainer owns this prospective decision.
-**IN_PROGRESS — TRENDING_GOOD** for independent design review.
+**BLOCKED** for Gate 1 prospective acceptance after independent review.
 Gate 2 successor approval, implementation, platform evidence, Gate 4
 admission and execution remain **BLOCKED**.
 
-## Decision and scope
+## Independent decision — BLOCKED
+
+Review instance 1 of 3. Fresh GPT-6.3 Astra High returned **BLOCKED**
+on [d769adb](https://github.com/Shrimpworks/capsule-corp/commit/d769adbb23befdf9b505ca790acfcf02d1e7d641).
+Accept both findings. Sections 2 and 3 below describe the reviewed
+candidate. The proposed inherited authority split and spent-entry scheme
+are insufficient. Do not implement them as an accepted mechanism.
+
+**Handoff and runtime.** The reviewer found no further Gate 1 issue in
+the isolated corrections or conditional runtime argument. The lock-file
+binding, full descriptor transfer and unconditional reap still require
+integration and negative tests in a future successor. No installed
+identity, actual writer exclusion or lifetime waiter guarantee was proved.
+
+**Role isolation.** [ADR-0036](adr/0036-select-role-separated-source-validator-launchers.md)
+and the [supported platform comparison](MJS_SOURCE_VALIDATOR_MACOS_PROFILE_REPLACEMENT.md#supported-mechanism-comparison)
+document that direct inheritance retains static sandbox rights and the
+private container is writable. The fixture can inherit the very authority
+it must lack. Closing descriptors cannot revoke the ability to reopen
+files. Replacing the harness with the verifier also needs a distinct
+rights-reduction mechanism. A new signing epoch addresses stale identity,
+not current-role separation. The parser precedent does not authorize an
+XPC service here or prove every alternative impossible.
+
+**Grant freshness.** [ADR-0012](adr/0012-installation-trust-domain-and-epochs.md)
+requires an independent checkpoint to detect coherent rollback.
+I reproduced the distinction in the [sequential model](https://github.com/Shrimpworks/capsule-experiments/blob/f429d39d393d997b9e510c5c7eb8c993127c39f0/experiments/typed-guest-transport-c5b19-gate1-feasibility/model.py).
+Reserve Facts() against a fresh Ledger(), then present the same facts
+again. The second call refuses. Restoring a copy of the pre-reservation
+ledger and presenting identical facts succeeds. The earlier restart test
+explicitly preserved the spent bit. Atomic local creation and file sync
+cannot distinguish these histories on their own.
+
+### Maintainer decision needed
+
+Approve or decline a **design-only** change to the experiment boundary.
+Evaluate a separately sandboxed local custodian for grant consumption and
+protected evidence handoff outside the lifecycle tree. Its scope would
+exclude child creation, signal, wait, storage settlement, start and stop.
+It must not become an online dependency during custody. Compare against
+any supported same-tree mechanism that can reduce effective filesystem
+rights at both transitions. A component with the same rollback domain
+would still fail the second requirement.
+
+Require an independent owner-controlled checkpoint outside the restorable
+experiment state. The proposed sequence for evaluation is a fresh launch
+challenge bound to the exact tuple and authenticated instance, independent
+durable consumption before a single matching response, and refusal after
+lost or ambiguous responses, replay, recovery or checkpoint unavailability.
+No response may be reusable by a restored or competing instance. Name
+the real checkpoint, authentication and non-replay primitive before any
+acceptance. A local spent bit, static signed file or human confirmation
+by itself is insufficient.
+
+This changes the current no-service assumption and needs a separate
+authority decision and ADR before adoption. Review cost includes a new
+trust boundary, crash handling and proof of no dependency on the stop
+path. Keeping the existing scope preserves the offline evidence but leaves
+native admission blocked. No further review of the unchanged design is
+scheduled. Two review rounds remain under the current limit. No service,
+witness, signing operation, additional privilege or live test is approved.
+
+## Reviewed proposal and scope
 
 Select option 2 for the benign experiment design. Keep one unprivileged
 native-fronted Go Supervisor, one storage thread and the existing

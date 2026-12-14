@@ -383,7 +383,7 @@ trace and checker output, then restore the exact clean source.
 
 ## Ordered gates and acceptance
 
-**IN_PROGRESS — TRENDING_GOOD** for the [limited reopening of Gates 1 and 2](C5B19_GATE12_OPTIONS.md).
+**BLOCKED** after [review of the reopened Gate 1 mechanism](C5B19_GATE1_REVISION.md).
 The original verdicts below are historical for the affected premises.
 Acceptance of their replacements and any new implementation are **BLOCKED**.
 Gate 3 remains closed for the original offline bytes.

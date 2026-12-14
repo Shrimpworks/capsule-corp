@@ -1,6 +1,6 @@
 # C5b19 gate-2 exact implementation packet candidate
 
-**IN_PROGRESS — TRENDING_GOOD** on December 14, 2026. The maintainer reopened
+**BLOCKED** after [Gate 1 revision review](C5B19_GATE1_REVISION.md) on December 14, 2026. The maintainer reopened
 layout, image and grant binding, evidence handoff and inherited limits for [design review](C5B19_GATE12_OPTIONS.md).
 The original verdict below applies to the historical proposal only.
 Revised acceptance and execution remain **BLOCKED**. See the

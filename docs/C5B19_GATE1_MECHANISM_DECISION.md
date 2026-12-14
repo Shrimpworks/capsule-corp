@@ -1,6 +1,6 @@
 # C5b19 gate-1 mechanism decision candidate
 
-**IN_PROGRESS — TRENDING_GOOD** on December 14, 2026. The maintainer reopened
+**BLOCKED** after [Gate 1 revision review](C5B19_GATE1_REVISION.md) on December 14, 2026. The maintainer reopened
 deployment authority and continuous child custody for [design review](C5B19_GATE12_OPTIONS.md).
 The original verdict below applies to the historical proposal only.
 Revised acceptance and execution remain **BLOCKED**. See the

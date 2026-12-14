@@ -22,10 +22,11 @@ authorization, live testing and product admission remain **BLOCKED**.
 - **Integration — PASSED** at `20efae8` via #422, including #417–421,
   the fast-uri 3.1.9 patch and the fixed public simulation.
 - **PASSED** for [Gate 1A and 1B offline feasibility checks](C5B19_GATE1_FEASIBILITY.md).
-  Both custody premises remain **BLOCKED**. Continue evaluating option 2.
-  Resolve the lock entry and original writer lifetime in the proposed handoff.
-  Require protected writable evidence and a runtime argument for both parents
-  before successor approval. Keep both configurations offline.
+- **PASSED** for the isolated lock-entry and writer-transfer corrections.
+  [Gate 1 revision review](C5B19_GATE1_REVISION.md) is **BLOCKED** on
+  role isolation and an independent grant freshness checkpoint. A material
+  change to the no-service design needs maintainer direction. Preserve
+  the existing process cap, release refusals and both offline configurations.
 
 ## Historical recovery and increment evidence
 

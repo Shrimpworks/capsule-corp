@@ -104,6 +104,9 @@ successful writes. No shell limit or application option proves inheritance.
 
 ## Review and next decision
 
+See the later [Gate 1 revision verdict](C5B19_GATE1_REVISION.md) for
+the isolated corrections and unresolved authority requirements.
+
 The fresh GPT-6.3 Astra High assessment confirmed both source findings
 and the static evidence boundary. It identified two model gaps. I
 reproduced a changed publication passing at finish and a fresh copy being

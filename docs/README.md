@@ -77,6 +77,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 34. [Verifier clock and custody](C5B19_GATE4_CLOCK_CUSTODY.md) — ordinary checks and admission blockers
 35. [Reopened Gates 1 and 2](C5B19_GATE12_OPTIONS.md) — deployment and custody recommendation
 36. [Gate 1A and 1B feasibility](C5B19_GATE1_FEASIBILITY.md) — handoff discrepancies and runtime evidence
+37. [Gate 1 revision review](C5B19_GATE1_REVISION.md) — handoff corrections and two design blockers
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

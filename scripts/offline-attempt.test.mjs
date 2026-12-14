@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { auditOutcome } from "./review/app.mjs";
-import { generateWalkthrough, renderWalkthrough } from "./review/build.mjs";
+import { generate, generateWalkthrough, renderWalkthrough } from "./review/build.mjs";
 
 test("only the known pair and recovered completion can be displayed", () => {
   const html = generateWalkthrough();
@@ -22,6 +23,7 @@ test("only the known pair and recovered completion can be displayed", () => {
   assert.deepEqual(report.Operations, ["prepare", "create", "start", "observe", "stop", "destroy"]);
   assert.match(report.Completion, /^[a-f0-9]{64}$/);
   assert.match(report.Attempt, /^[a-f0-9]{32}$/);
+  comparePublicProjections(report.Views);
   const [first, second] = report.Views;
   for (const view of report.Views) {
     assert.equal(view.ApprovalEligible, false);
@@ -83,3 +85,27 @@ test("only the known pair and recovered completion can be displayed", () => {
     /\b(?:src|href|action)=|\.innerHTML|\beval\(|\bfetch\(|localStorage|sessionStorage/i,
   );
 });
+
+// These are separate registrations of the same public cases. Only the
+// walkthrough uses the registration ID bound by the public signature.
+function comparePublicProjections(walkthrough) {
+  const encoded = generate().match(/mount\(JSON\.parse\(atob\("([\w+/=]+)"\)/)?.[1];
+  assert.ok(encoded);
+  const review = JSON.parse(Buffer.from(encoded, "base64"));
+  const canonical = readFileSync(
+    new URL("../schemas/conformance/v0/canonical-inline-input/ordinary.json", import.meta.url),
+    "utf8",
+  );
+  const cases = [canonical, canonical.replace("rocket:", "planet:")];
+  assert.equal(review.length, cases.length);
+  assert.equal(walkthrough.length, cases.length);
+  for (const [i, input] of cases.entries()) {
+    const { RegistrationIDHex: reviewID, ...preview } = review[i];
+    const { RegistrationIDHex: attemptID, ...attempt } = walkthrough[i];
+    assert.notEqual(reviewID, attemptID);
+    assert.deepEqual(preview, attempt);
+    assert.equal(preview.InlineJSON.ContentBytesShown, false);
+    assert.equal(preview.InlineJSON.ByteLength, Buffer.byteLength(input));
+    assert.equal(preview.InlineJSON.DigestHex, createHash("sha256").update(input).digest("hex"));
+  }
+}

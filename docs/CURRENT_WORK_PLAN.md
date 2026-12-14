@@ -1,5 +1,10 @@
 # Current work plan — independent product work
 
+[Milestone 5](ALPHA_INTEGRATION_ASSESSMENT.md) **PASSED** for integration
+and readiness assessment. The recommended next offline milestone is
+canonical inline-input custody from registration through attempt selection.
+Installed identity evidence and qualifying teardown remain separate gates.
+
 [Gate 4R](C5B19_GATE4R.md) **PASSED** through R6. The maintainer
 accepted [ADR-0049](adr/0049-park-c5b19-native-candidate.md). Native
 C5b19 is parked and **BLOCKED** pending an exclusive OS launch contract

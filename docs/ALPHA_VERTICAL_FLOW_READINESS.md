@@ -7,6 +7,10 @@ The owner-only hostile-`.mjs` internal alpha is `IN_PROGRESS — TRENDING_GOOD`;
 target to one exact `main.mjs`, bounded inline JSON, native human approval, one fresh governed
 guest per `AttemptID`, concurrency one, and a deliberately limited fixed-store posture.
 
+See the [combined integration assessment](ALPHA_INTEGRATION_ASSESSMENT.md)
+for the two-fixture walkthrough, remaining production gaps and proposed
+input custody work before any product wiring.
+
 The earlier fake-backend vertical flow remains useful integration work, but it is not a separate
 release milestone and no longer waits on the host Source Validator. The fixed benign owned-guest
 checkpoint is a separate engineering experiment, not product alpha. See the full

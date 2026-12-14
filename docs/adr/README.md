@@ -96,4 +96,7 @@ its core conclusion.
   `PASSED` at `a985707`, successor-cycle review 2 **Ready with non-blocking follow-ups**;
   runnable/installed/guest/product work remains `BLOCKED`
 
+- [ADR-0048: Separate C5b19 evidence custody and owner freshness](0048-separate-c5b19-evidence-custody.md)
+  — Proposed for design review only. Implementation and live work remain `BLOCKED`.
+
 Use [the ADR template](TEMPLATE.md) for new decisions.

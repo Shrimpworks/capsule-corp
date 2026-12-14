@@ -4,7 +4,7 @@ December 14, 2026. Capsule maintainer owns this prospective decision.
 Round one was **BLOCKED**. The [custodian supplement](C5B19_GATE1_CUSTODIAN.md)
 **PASSED** prospective Gate 1 and supersedes conflicting requirements here.
 [Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** for specification only.
-Implementation, platform evidence, Gate 4
+[Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) covers offline work. Platform evidence, Gate 4
 admission and execution remain **BLOCKED**.
 
 ## Independent decision — BLOCKED

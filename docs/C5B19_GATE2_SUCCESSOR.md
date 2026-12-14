@@ -1,7 +1,7 @@
 # C5b19 revised Gate 2 implementation specification
 
 December 14, 2026. **PASSED** for the prospective Gate 2 specification only.
-Owner is the Capsule maintainer. Implementation and live work remain **BLOCKED**.
+Owner is the Capsule maintainer. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) covers offline implementation. Live work remains **BLOCKED**.
 
 ## Independent Gate 2 review
 
@@ -19,9 +19,9 @@ Owner is the Capsule maintainer. Implementation and live work remain **BLOCKED**
   inherited documents at that revision for all policy and release hashes.
   This entry records the outcome without changing the reviewed inputs.
 
-The parent experiment remains **IN_PROGRESS — TRENDING_GOOD**. Before
-implementation require explicit ADR adoption and separate authorization
-for the exact successor. No installed proof or live permission follows.
+The parent experiment remains **IN_PROGRESS — TRENDING_GOOD**. The maintainer
+adopted ADR-0048 for this experiment and authorized only simulated work
+on the successor. No installed proof or live permission follows.
 Gate 4 must verify actual launch constraints, console and scope confinement,
 service activation and writer disposal, clock behavior and runtime closure.
 

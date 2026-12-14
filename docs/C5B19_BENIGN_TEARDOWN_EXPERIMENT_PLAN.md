@@ -386,7 +386,7 @@ trace and checker output, then restore the exact clean source.
 [Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** at 54c8787 for design.
 The original verdicts below are historical for the affected premises.
 [Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** for specification only.
-Any new implementation remains **BLOCKED**.
+[Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) records the successor decision. Live work remains **BLOCKED**.
 Gate 3 remains closed for the original offline bytes.
 
 1. **Mechanism review — `PASSED` for the prospective design only at reviewed

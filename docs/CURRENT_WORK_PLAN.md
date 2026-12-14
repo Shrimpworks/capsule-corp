@@ -27,8 +27,10 @@ authorization, live testing and product admission remain **BLOCKED**.
   design after dual independent review. Preserve both offline builds.
 - [Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** at b1cf218 for
   the successor specification. [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
-  is accepted for C5b19 alone. Gate 3 v2 is **IN_PROGRESS — TRENDING_GOOD**
-  for offline implementation and simulated effects. Live work remains **BLOCKED**.
+  is accepted for C5b19 alone. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md)
+  offline verification **PASSED** at archive 443cb17. Independent acceptance
+  remains **BLOCKED** at the review limit pending a scoped recheck of the
+  custody and clock corrections. Live work remains **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

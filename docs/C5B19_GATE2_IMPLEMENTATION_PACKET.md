@@ -4,7 +4,7 @@
 design only at 54c8787 on December 14, 2026. The original verdict below
 is historical for the [reopened premises](C5B19_GATE12_OPTIONS.md).
 [Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** for specification only.
-Successor implementation and execution remain **BLOCKED**. Prior permissions
+[Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) records the offline outcome. Execution remains **BLOCKED**. Prior permissions
 below apply only to the original offline tree.
 
 See the [Gate 4A amendment](#gate-4a-amendment--separate-configuration-decisions) for the later configuration split.

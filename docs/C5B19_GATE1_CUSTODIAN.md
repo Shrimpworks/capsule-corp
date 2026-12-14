@@ -3,7 +3,7 @@
 December 14, 2026. **PASSED** for prospective Gate 1 at
 [54c8787](https://github.com/Shrimpworks/capsule-corp/commit/54c8787a2e179f5e45881c2d68f7452d5879907e). Owner is the Capsule maintainer. [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
 covers this experiment only. See the [Gate 2 decision](C5B19_GATE2_SUCCESSOR.md).
-Implementation and live admission remain **BLOCKED**.
+[Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) covers offline implementation. Live admission remains **BLOCKED**.
 
 ## Independent decision
 

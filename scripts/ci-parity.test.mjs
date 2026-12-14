@@ -140,7 +140,7 @@ function commandRecorder(f, name) {
   const path = join(f.cwd, "bin", name);
   f.write(
     `bin/${name}`,
-    `#!${process.execPath}\nimport { appendFileSync } from 'node:fs';\nconst args = process.argv.slice(2);\nappendFileSync(process.env.CI_TEST_LOG, JSON.stringify([${JSON.stringify(name)}, ...args]) + '\\n');\nif (${JSON.stringify(name)} === 'golangci-lint' && args[0] === 'version') console.log('golangci-lint has version ' + (process.env.CI_TEST_LINT_VERSION || '2.12.2'));\nif (args[0] === 'run' && process.env.CI_TEST_CACHE_LOG) appendFileSync(process.env.CI_TEST_CACHE_LOG, JSON.stringify(process.env.GOLANGCI_LINT_CACHE) + '\\n');\nif (process.env.CI_TEST_FAIL === args[0]) process.exit(17);\n`,
+    `#!${process.execPath}\nimport { appendFileSync } from 'node:fs';\nconst args = process.argv.slice(2);\nappendFileSync(process.env.CI_TEST_LOG, JSON.stringify([${JSON.stringify(name)}, ...args]) + '\\n');\nif (${JSON.stringify(name)} === 'golangci-lint' && args[0] === 'version') console.log('golangci-lint has version ' + (process.env.CI_TEST_LINT_VERSION || '2.12.2'));\nif (args[0] === 'run' && process.env.CI_TEST_CACHE_LOG) appendFileSync(process.env.CI_TEST_CACHE_LOG, JSON.stringify(process.env.GOLANGCI_LINT_CACHE) + '\\n');\nif (args[0] === 'run' && process.env.CI_TEST_GO && process.env.GOTOOLCHAIN !== process.env.CI_TEST_GO) process.exit(18);\nif (process.env.CI_TEST_FAIL === args[0]) process.exit(17);\n`,
   );
   chmodSync(path, 0o755);
 }
@@ -195,7 +195,7 @@ test("make ci covers missing gates once and stops on a failed site build", (t) =
   const f = fixture(t);
   for (const name of ["pnpm", "go", "gofmt", "node", "golangci-lint"]) commandRecorder(f, name);
   const args = ["-j4", "-f", resolve(root, "Makefile"), "ci", `CI_BASE=${f.base}`];
-  let run = recordedRun(f, "make", args);
+  let run = recordedRun(f, "make", args, { GOTOOLCHAIN: "local", CI_TEST_GO: "local" });
   assert.equal(run.result.status, 0, output(run.result));
   for (const gate of [
     "audit:dependencies",

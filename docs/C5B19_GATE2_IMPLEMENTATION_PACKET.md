@@ -1,5 +1,7 @@
 # C5b19 gate-2 exact implementation packet candidate
 
+See the [Gate 4A amendment](#gate-4a-amendment--separate-configuration-decisions) for the later configuration split.
+
 Date: 2026-09-19. Decision owner: Capsule maintainer. Gate 2: `PASSED`
 for prospective design only at exact reviewed head
 `e7b68c57d59abe66c68d849473e21fe74f4e31b7`; parent workstream:
@@ -468,12 +470,11 @@ from first run because it needs a separately reviewed containment packet.
 
 ## Gate 4A amendment — separate configuration decisions
 
-December 14, 2026. **IN_PROGRESS — TRENDING_GOOD** pending independent
-packet review. The owner approved this direction for offline work only.
+December 14, 2026. **PASSED** for planning after independent GPT-6.3 Astra
+High review of [2f19114](https://github.com/Shrimpworks/capsule-corp/commit/2f19114b9388df2c226b8417eb80b5b2998cadd7). The owner approved this direction for offline work only.
 This amendment reopens the scheduling and evidence dependency in the
 run matrix above and the [experiment plan](C5B19_BENIGN_TEARDOWN_EXPERIMENT_PLAN.md).
-All other Gate 1 and Gate 2 requirements stand. Until independent acceptance
-the prior packet governs. No permission to run follows from acceptance.
+All other Gate 1 and Gate 2 requirements stand. No permission to run follows from acceptance.
 
 The first three Gate 4 reviews found that the sanitizer runtime initializes
 before the fixture alarm and has additional subprocess and waiter paths.

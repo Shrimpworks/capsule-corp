@@ -73,6 +73,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 30. [Gate 3 handoff](C5B19_GATE3_HANDOFF.md) — scoped D4 acceptance
 31. [Gate 4 first review](C5B19_GATE4_REVIEW.md) — original findings
 32. [Gate 4 remediation](C5B19_GATE4_REMEDIATION.md) — corrected build and remaining conditions
+33. [Gate 4 ordinary review](C5B19_GATE4_ORDINARY.md) — split decision and offline reproduction
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

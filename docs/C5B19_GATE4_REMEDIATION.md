@@ -121,7 +121,9 @@ The local `SHA256SUMS` digest was
 The agreed three rounds are complete. No additional reviewer has passed
 the follow-up. No change has enabled native execution or first-run authority.
 
-### Next decision
+### Next decision at the end of remediation
+
+The [Gate 4A decision and ordinary review](C5B19_GATE4_ORDINARY.md) supersede this recommendation.
 
 Keep Gate 4 **BLOCKED**. The remaining questions concern exclusive control
 of the deployment through initial load and later image use, all linked waiter

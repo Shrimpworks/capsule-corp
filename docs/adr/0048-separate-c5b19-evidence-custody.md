@@ -1,8 +1,9 @@
 # ADR-0048: Separate C5b19 evidence custody and owner freshness
 
-- Status: Proposed
+- Status: Accepted
+- Accepted: 2026-12-14 by explicit maintainer direction for C5b19 only
 - Date: 2026-12-14
-- Scope: prospective benign experiment only, no product authority
+- Scope: benign experiment only, no product authority
 
 ## Context
 
@@ -14,7 +15,7 @@ requires an independent anchor for coherent rollback.
 
 ## Decision
 
-Propose one separate role-private local XPC custodian, a record-only
+Adopt one separate role-private local XPC custodian, a record-only
 temporary access scope for the existing worker, descriptor-only evidence
 transfer and an independent offline owner witness. The [Gate 1 supplement](../C5B19_GATE1_CUSTODIAN.md)
 defines the flows, exclusions, alternatives and proof gates. It preserves
@@ -31,6 +32,6 @@ route, privileged runtime helper or product dependency.
   instance binding and no live-memory rollback. Loss consumes the attempt.
 - Reject unsupported confinement, grant, linked-runtime or timing premises.
   Revert to offline research only. No automatic fallback or migration.
-- Prospective Gate 1 acceptance does not accept this ADR. Require explicit
-  maintainer adoption, the exact successor packet and separate authorization
-  before implementation. No installation, key use or execution is authorized.
+- The maintainer authorized [Gate 3 v2](../C5B19_GATE2_SUCCESSOR.md)
+  offline implementation and simulated verification at packet b1cf218 only.
+  No installation, operational keys, live execution or product use is authorized.

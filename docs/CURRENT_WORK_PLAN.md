@@ -26,10 +26,9 @@ authorization, live testing and product admission remain **BLOCKED**.
 - [Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** at 54c8787 for
   design after dual independent review. Preserve both offline builds.
 - [Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** at b1cf218 for
-  the successor specification. Resolve [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
-  and obtain separate maintainer authorization
-  for Gate 3 v2 in the archive. Start with passive vectors and simulated
-  effects only. Implementation and live work remain **BLOCKED**.
+  the successor specification. [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
+  is accepted for C5b19 alone. Gate 3 v2 is **IN_PROGRESS — TRENDING_GOOD**
+  for offline implementation and simulated effects. Live work remains **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

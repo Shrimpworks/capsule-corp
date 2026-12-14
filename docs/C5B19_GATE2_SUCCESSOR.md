@@ -18,9 +18,9 @@ and every stronger refusal. Any conflict or unavailable prerequisite stops work.
 In the archive use a new sibling typed-guest-transport-c5b19-custody-v2
 based on the [20 frozen inputs](https://github.com/Shrimpworks/capsule-experiments/tree/5efead56ab41a960ba9f2983d0b908fb7a89ea68/experiments/typed-guest-transport-c5b19-benign-teardown).
 Add only inputs/{custodian.c,peer.c,peer.h,scope.m,envelope.c,envelope.h,ceremony.m},
-deployment/{job.plist,harness.entitlements,child.entitlements,custodian.entitlements,release.bin},
-station/witness.c, tests/{handoff.c,vectors.bin}. release.bin is offline
-generated data, excluded from its own inputs. No private material in source.
+deployment/{job.plist,login.plist,harness.entitlements,child.entitlements,custodian.entitlements,release.bin,peer.bin,owner.bin},
+station/witness.c, tests/{handoff.c,vectors.bin}. release.bin, peer.bin and owner.bin are offline
+generated outputs, excluded from the source hash. No private material in source.
 Build using inherited flags, Objective-C ARC for scope and ceremony, Security, Foundation,
 libSystem and CommonCrypto. Link peer only to harness and custodian, scope to
 custodian and Supervisor worker, envelope to these roles, station and verifier
@@ -34,7 +34,15 @@ credit from the predecessor for changed bytes.
 
 ## Deployment and sole activation
 
-Freeze one configuration per release. Administrator publishes a fresh
+Freeze one configuration per release. Profile 1 selects only fixture,
+supervisor, harness, oracle and custodian from an ordinary-only export.
+Profile 2 selects only fixture.asan, supervisor.asan, harness.asan,
+oracle.asan and custodian.asan from a separately reviewed instrumented
+build using the inherited diagnostic flags. Use matching generated
+bindings and instrumented C closure throughout. Publish only selected
+images, retaining suffixes. Station and wrapper remain separately pinned
+uninstrumented inputs. The combined output directory is never deployed.
+Keep profile 2 compile-only pending 4C and separate 5B permission. Administrator publishes a fresh
 read-only version under /Library/Capsule/C5b19/<lowercase epoch hex>/,
 including the four images, custodian, signed job, release and wrapper.
 Bind the interpreter, trusted owner launch context and all ancestors as in
@@ -78,6 +86,71 @@ sender evidence. Deny before parsing capabilities. Never infer identity
 from a claimed field. If public APIs cannot express the constraint, fail
 qualification. No PID fallback.
 
+## Role enforcement
+
+Pin a single login invocation under an administrator-owned Aqua LaunchAgent
+for the isolated owner account. This is launch metadata for the existing
+wrapper, never another executable or waiter. Require RunAtLoad and
+LaunchOnlyOnce true, KeepAlive false, no other trigger, fixed
+/bin/sh with only the immutable scripts/run.sh argument and null streams.
+Require isolated fresh login, owner authentication at the local console,
+empty effective environment before script interpretation, protected script
+bytes and interpreter, no user job control, debugger or competing session.
+The script may only refuse or exec the absolute harness with the single
+approved case. No shell remains. No script arguments confer authority.
+Permit one harness instance for that epoch. Missing launch provenance
+or unexpected original parent denies message 1. A second instance, even
+before consent, disqualifies this installation.
+
+Apply [signed launch constraints](https://developer.apple.com/documentation/security/defining-launch-environment-and-library-constraints)
+and library constraints before load. Freeze this single candidate mapping.
+Parent means kernel launch-constraint parent. Require the outgoing image
+as launcher for exec, in addition to unchanged OS parent PID across exec.
+Responsible denotes the original responsible executable at that launch.
+No alternative match if the installed kernel attributes exec differently.
+
+| Image | Launcher | Responsible | Only permitted entry |
+| --- | --- | --- | --- |
+| Interpreter | system launchd | system launchd | protected login job only |
+| Harness | pinned interpreter | pinned interpreter | wrapper exec with same birth |
+| Supervisor | harness | harness | five-role transfer |
+| Fixture | Supervisor | harness | fixed gate spawn |
+| Verifier | harness | harness | SETEXEC after 8 |
+| Custodian | system launchd | system launchd | sole named job |
+
+Use immutable job control and Apple platform identity for system images,
+never re-sign them. For each custom role sign self constraints on exact
+team and role signing identifier (org.capsule.c5b19.e<epoch hex>.<role>,
+lowercase table name). Constrain launcher and responsible to the single
+listed CDHash. Sign in dependency order. No self CDHash in its own
+signature. Require library validation and a signed allowlist of exact
+system library identities plus reviewed diagnostic dependencies only
+for profile 2. Enforce final self hash separately by immutable publication,
+exact image validation before each launch and message checks. No acceptance
+based solely on a generic shell, parent PID or shared team. Require
+kernel-enforced exclusion of other invocations of that shell in this
+isolated login context. Inability to exclude them rejects this mapping.
+
+For replacement compare P from 4 with current PID and both birth fields,
+verify the former harness image and token against the custodian-signed
+session and nonce in 8, and check current verifier image, audit session,
+constraints and unchanged OS parent separately. Never equate token hashes
+across exec. A direct invocation cannot supply both the live original
+process and its signed retirement. Reject wrong launcher, responsible,
+same-team sibling, shell re-entry, stale receipt and standalone verifier
+before accepting evidence.
+
+Peer policy is ASCII C5P2 followed by H(exact login plist) and seven
+rows in order launchd, interpreter, harness, Supervisor, fixture, verifier,
+custodian. Each row is index u8 starting at 0, launcher and responsible
+indices u8 (255 both for launchd), CDHash[20], SHA-256 of executable,
+then five SHA-256 values over exact signed blobs for designated requirement,
+self, parent, responsible and library constraints in order. Use zero[32]
+only for absent Apple system constraints. No absent designated requirement.
+Pin these bytes outside signed images. Require exact entitlement and
+code validity as above. Put only H(policy) into R. Retain all preimages
+in the protected offline release inventory. No later profile discovery.
+
 ## Release and canonical bytes
 
 All lists below concatenate in printed order. Unsigned big-endian integers
@@ -98,7 +171,7 @@ normalize on sign, reject out-of-range and high-S on verify. No algorithm
 negotiation. Signature covers all preceding body bytes of that frame.
 
 Release bytes R are ASCII C5R2, epoch[16], installation[16], host[32],
-config u8 (1 ordinary, 2 combined), UID u32, GID u32, harness and service
+config u8 (1 ordinary, 2 diagnostic), UID u32, GID u32, harness and service
 audit session u32 each, soft and hard limits u32 each (4096 both),
 station and service public keys, then 32-byte hashes in order of reviewed
 packet commit (hash lowercase ASCII Git ID), source tree, build closure,
@@ -139,6 +212,39 @@ the window at request, consumption, transfer and before Supervisor launch
 (harness checks final launch). Reject rollback, unavailable time or drift.
 Expiry after launch never cancels containment duties.
 
+## Protected inputs and time
+
+Publish beside R exactly peer.bin (policy above) and owner.bin, the
+latter ASCII C5G2, H(R), session[16], serial[16], AttemptID[16],
+case[16], start and end as in T, then the two T policy/case hashes
+in T order (case first). Require 180 bytes. These are public inputs,
+never signing keys or consumable receipts. Administrator installs
+identical bytes from the independent owner decision on each host.
+Use fixed filenames release.bin, peer.bin and owner.bin under the
+absolute version root, each root-owned 0444, single-link on read-only
+storage. No generated control files in hashed build inputs. Grant
+read-only literal file exceptions for those three files to harness,
+station and custodian only. Any inherited public read permission confers
+no authority. No exceptions for evidence. Walk each component using
+openat with no-follow, directory and verified mount checks, compare
+opened identities to protected publication, require exact EOF, recheck
+metadata and close before proceeding. Require identical provisioned
+pins and policy digest, H(R), owner tuple and active epoch. Refuse
+missing, substituted or stale inputs. No local owner.bin creation.
+
+Both sites require independently owner-verified UTC within one second
+of a trusted offline reference before the ceremony and a non-adjustable
+trusted clock through launch. Use clock_gettime(CLOCK_REALTIME) bracketed
+by mach_continuous_time at first entry and every grant check. Convert
+using checked timebase arithmetic to ns. Refuse any backward sample,
+bracket over 10 ms, change in elapsed UTC versus continuous time over
+100 ms from first pair, or unverified source, adjustment, sleep anomaly
+or boot change. Require 0 < end − start <= 3600 seconds. Accept only
+when the entire UTC sample ±2 seconds lies within [start,end). Station
+checks before spending and signing. Each host checks locally, never
+trusts transferred time. Expiry before transfer or launch burns the
+pending request. Do not apply UTC to stop decisions.
+
 ## Closed exchange
 
 Each XPC dictionary has exactly data key b containing kind u8 followed
@@ -148,7 +254,7 @@ without leading zeros). All messages including signature fit 8192 bytes.
 No arbitrary ports, strings, nested dictionaries or attached replies.
 One in-flight message, one acceptance per phase. Pin the service nonce
 from 2 and use the same anonymous listener for two distinct connections
-(3–6 and 7–8). Validate uninterrupted sender continuity. Consume phase
+(3–6 then 9–10 on the first, 7–8 on the second). Validate uninterrupted sender continuity. Consume phase
 before responding. Terminal refusal on wrong phase, expiry, malformed
 input, invalidation before completion or ambiguous dispatch. Drop all
 copies without retry. No error response or authority restoration.
@@ -175,11 +281,24 @@ copies without retry. No error response or authority restoration.
    with H(4), syncs file and parent before transfer. Never clear it.
 6. Service sends H(4), H(5), H(bookmark), Sig(6,those 96 bytes),
    u16 bookmark length and exactly 1–4096 bookmark bytes plus eight
-   preopened writers. Verify all hashes and identities. Service closes
-   its originals after enqueue and drains message copies. Harness duplicates
-   once, destroys transport copies and drains cancellation before spawn.
-   Require no hidden writers or outstanding work. No service traffic
-   until clean closure. Never use a transport barrier as proof of reap.
+   preopened writers. Verify all hashes and identities. Construct XPC FD objects, close every original
+   before enqueue, refuse any ambiguous close. Release local message
+   references immediately after enqueue. Harness duplicates once and
+   destroys all received transport copies before the next two substeps.
+   - Kind 9 (65 bytes) is H(6), H(4) from harness, sent only after
+     the receive callback returns and all eight writers are validated.
+     Service requires both 9 and completion of the ordered XPC send
+     barrier following 6, plus completion of all local copy destruction
+     on its serial queue. Mark transfer closed irreversibly. Missing
+     evidence of disposal or outstanding writers forbids acknowledgment.
+   - Kind 10 (129 bytes) is H(9), H(5), Sig(10,those 64 bytes) from
+     service, emitted only after closure. It carries no rights. Harness
+     must authenticate it before cancellation, then drain local callbacks,
+     drop connection and confirm exact FD set before spawn. Require no
+     outstanding application work or service dependence through custody.
+     The final receipt attests copy closure only, never reap. Qualify
+     XPC release semantics independently. No inference from enqueue alone.
+     Lose either substep and refuse spawn. No retry.
 7. Harness sends H(4), H(5), N, t0 u64 continuous tick, 0x0f u8 attesting
    exact clean reap, shutdown, finalization and closure (one bit each).
    Service accepts only original process and session after checks in
@@ -212,10 +331,19 @@ access, input injection and untrusted overlays. Abort on loss of focus,
 session switch, unavailable console or uncertain input. End the bounded
 modal loop before harness sends 5, close window, invalidate observers,
 erase exchange buffers after protected copies, drain callbacks and require
-no further event servicing through replacement. No UI right or session
-handle transfers to children. Qualification must exercise focus loss,
+no further event servicing through replacement. No UI session
+handle transfers to children. Deny ceremony entry by construction.
+Only the signed harness and offline station link ceremony.m, checked
+against the exact designated role and one-use preflight phase before
+opening NSApplication. After the phase latch no transition reopens it.
+Exclude WindowServer session rights at spawn and replacement, including
+special ports. Require the complete signed descendant and library call
+graph to exclude UI initialization, display connections, dynamic UI
+loading and input handling. No role accepts UI data after 5. This relies
+on pinned code and runtime closure, never sandbox inheritance to remove
+ambient GUI capability. Qualification must exercise focus loss,
 injected and malformed input, residual callbacks, inherited handles,
-denied UI in descendants and clock expiry during transcription. Refuse
+denied ceremony entry and absence of UI calls in descendants and clock expiry during transcription. Refuse
 if these premises cannot be established. No interactive fallback.
 
 ## Ownership, time and budgets
@@ -328,7 +456,7 @@ acceptance, unobserved effect or missing proof blocks the configuration.
 | Authentication | Wrong role, stale image, invalid sender, alternate entry, replay, wrong signature purpose, high-S, length ±1, extra key or FD, each reordered message. Refuse without new authority. |
 | Witness | Concurrent serial, torn row, lost reply, spent rollback, restored disk with fresh challenges, uncertain clock, reused nonce, missing station. No second transfer. Reject memory-clone environments. |
 | Confinement | Test sibling and same-UID denial, stale or wider bookmark, every start/stop fault, parent reactivation, path reopen, inherited rights and mappings. No fixture access, no stop dependency. |
-| Handoff | Vary every close subset × clean/uncertain reap (2048 histories), capacities below/at/above cap, wrong EOF, slot collision, limit drift and inherited 65536/65537 cases. Only complete clean closure eligible. |
+| Handoff | Delay writer disposal, reorder or lose 9/10, require no early spawn. Vary every close subset × clean/uncertain reap (2048 histories), capacities below/at/above cap, wrong EOF, slot collision, limit drift and inherited 65536/65537 cases. Only complete clean closure eligible. |
 | Retirement | Alter each entry and anchor, add name or writer, interrupt each sync/rename, lose service, substitute exec or replay snapshot. Preserve uncertainty, refuse pass. Inject sleep across t0, load and last read, reject expiry at nine seconds. |
 | Runtime | Reconcile all strong and four unresolved weak edges, initializers, callbacks, waiters, signal dispositions, loader and limit mutations with exact binaries. Reject unexplained edges and any delayed stop. |
 

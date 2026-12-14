@@ -13,7 +13,7 @@ remains incomplete.
 | Scope | Work status | Meaning / next action |
 | --- | --- | --- |
 | Gate-3 owner implementation authorization | `PASSED` | Existing implementation-only authority for the integrated exact packet; no new authorization is claimed here. |
-| Implementation under that authority | `IN_PROGRESS — TRENDING_GOOD` | D1 accepted after independent review. D2 wire, bridge and worker conformance is next. D3 and D4 remain outstanding. |
+| Implementation under that authority | `IN_PROGRESS — TRENDING_GOOD` | D1 and D2 accepted after independent review. D3 control integration is next. D4 is outstanding. |
 | Gate 4 implemented-byte review and first-run authorization | `BLOCKED` | Depends on the complete candidate and independent actual-byte review, then a separate owner first-run decision. |
 | Gates 5–6, child execution and product admission | `BLOCKED` | No fixture has been run by this reset; this plan grants no run or product authority. |
 
@@ -116,9 +116,10 @@ not credited here. All process and store effects in these tests are simulated.
 
 ### D2 — Frozen wire, bridge and sole-worker durable implementation
 
-The D1 contract dependency is `PASSED`. D2 is next and owns the six D2
-paths in the inventory. D2 acceptance remains `BLOCKED` pending implementation
-and conformance against the accepted D1 corpus.
+`PASSED` at [`b470951`](https://github.com/Shrimpworks/capsule-experiments/commit/b470951d6f4d55f95d561547a4d8df5a2ae00af8)
+after independent review 2. See the [D2 checkpoint](C5B19_D2_OFFLINE_CHECKPOINT.md)
+for the six source paths, simulated coverage, review correction and limits.
+The live store path was compiled only.
 
 Exit criteria:
 
@@ -140,7 +141,9 @@ Worker transport integration belongs to D3; full linked-byte admission belongs t
 
 ### D3 — Native control, clocks and trace production
 
-Status: `BLOCKED` on the D2 worker contract. Use the accepted D1 corpus. Owns
+D1 and D2 prerequisites are `PASSED`. D3 acceptance remains `BLOCKED`
+pending implementation and independent review. Follow the
+[overnight plan](C5B19_OVERNIGHT_PLAN.md) for the first simulation. D3 owns
 `inputs/supervisor.c`, `inputs/clock.h`, `inputs/clock.c` and native worker plumbing.
 
 Exit criteria:

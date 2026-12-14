@@ -63,6 +63,12 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 26. [C5b19 D1 offline checkpoint](C5B19_D1_OFFLINE_CHECKPOINT.md) — synthetic scenarios,
     timing and admission corrections, independent acceptance and reproduction instructions
 
+27. [C5b19 D2 offline checkpoint](C5B19_D2_OFFLINE_CHECKPOINT.md) — frozen codecs,
+    bridge and worker acceptance with simulated storage effects
+
+28. [Overnight recovery plan](C5B19_OVERNIGHT_PLAN.md) — D3 priorities, stop
+    conditions and morning handoff
+
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.
 

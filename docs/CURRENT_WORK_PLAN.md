@@ -1,11 +1,11 @@
 # Current work plan — Gate 3
 
-**D1 — `PASSED`** after independent review 5. The
-[acceptance record](C5B19_D1_OFFLINE_CHECKPOINT.md) supersedes earlier D1
-status and next steps below. Gate 3 is `IN_PROGRESS — TRENDING_GOOD`.
-D2 is next. Verify the frozen wire formats, bridge and single storage worker
-against the accepted offline corpus using simulated effects. Gate 4, fixture
-execution and product admission remain `BLOCKED`.
+[D1 offline oracle](C5B19_D1_OFFLINE_CHECKPOINT.md) and
+[D2 wire, bridge and worker](C5B19_D2_OFFLINE_CHECKPOINT.md) are `PASSED`
+for the accepted synthetic scope. Gate 3 is `IN_PROGRESS — TRENDING_GOOD`.
+The [overnight plan](C5B19_OVERNIGHT_PLAN.md) starts D3 with simulated control
+and D1 evidence replay. These decisions supersede earlier next steps below.
+Gate 4, fixture execution and product admission remain `BLOCKED`.
 
 ## Earlier planning checkpoints
 

@@ -73,8 +73,8 @@ local byte selection. It never evaluates submitted source or starts a guest.
   loss of a registration together with its corresponding payload.
   Verify refusal without rewrite. Restore only disposable test bytes and
   reopen under a new test owner. No product restore activation follows.
-- The [proposed ADR](adr/0050-retain-canonical-inline-input.md) records
-  the product decision still needed. The existing browser demonstration
+- The [custody ADR](adr/0050-retain-canonical-inline-input.md) records
+  the subsequently adopted principle. The existing browser demonstration
   remains precomputed and separate. This is neither an installed owner
   nor a real transport, user-presence operation or lifecycle qualification.
   The [Milestone 7 packet](INSTALLATION_TRUST_READINESS.md) prepares the
@@ -93,7 +93,7 @@ recovery after expiry. The reviewer passed Milestone 7 preparation only.
 A fresh GPT-6.2 Sol High reviewer passed the corrected staged diff
 `f541c699786c7500066736581c65e8588788fe67` against `06a2b37` and
 ran the focused test with the Go proxy disabled. The orchestrator
-accepted the offline scope after the second review. ADR-0050 remains
+accepted the offline scope after the second review. ADR-0050 was then
 Proposed. No live or production approval follows.
 
 Author checks passed with frozen install, `make ci CI_BASE=06a2b37`,

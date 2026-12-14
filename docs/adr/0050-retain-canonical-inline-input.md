@@ -1,6 +1,6 @@
 # ADR-0050: Retain canonical inline input with its registration
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-14
 - Scope: owner-only alpha candidate. Only the offline fixture contract is exercised.
 
@@ -15,7 +15,7 @@ recovery, expiry and deletion rules.
 
 ## Decision
 
-Propose retaining the exact canonical input under the same Supervisor
+Retain the exact canonical input under the same Supervisor
 transaction as the source, manifest, full role bindings, plan and registration.
 Bind each payload to exactly one registration in that image. Recompute
 the source and input commitments independently. Reject noncanonical input,
@@ -54,14 +54,13 @@ profile and attempt-bound transport requirements.
 
 [Milestone 6](../OFFLINE_INPUT_CUSTODY.md) tests this ordering under
 a private format. It changes no product endpoint, authority, approval
-format, schema or installed storage. Test acceptance does not adopt
-this proposal. Before any product implementation, resolve privacy,
+format, schema or installed storage. Before any product implementation, resolve privacy,
 retention, storage capacity and signed installation authority, review
-the versioned contracts, and obtain a maintainer disposition.
+the versioned contracts, and obtain separate implementation approval.
 
 ## Adoption review
 
-The [Milestone 7 review](../MILESTONE_7_DESIGN.md) recommends adopting
-the custody invariant only. The maintainer disposition remains pending.
+The [Milestone 7 review](../MILESTONE_7_DESIGN.md) recommended the
+custody invariant only. The maintainer adopted that principle on 2026-12-14.
 The test image, successor method, storage engine and installed operation
-are outside that recommendation.
+are outside this decision.

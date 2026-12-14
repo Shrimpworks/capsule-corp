@@ -1,9 +1,9 @@
 # Current work plan — independent product work
 
 [Milestone 7 offline design](MILESTONE_7_DESIGN.md) **PASSED**.
-ADR-0050 remains Proposed. The [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md)
-is ungranted. Reconcile the manifest before requesting a separate
-decision. Installed evidence and C3c remain **BLOCKED**.
+ADR-0050 is Accepted for the custody principle only. The [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md)
+is ungranted. The [draft manifest](E1_READINESS.md) needs a reviewed
+probe revision and a new no-launch evidence plan before any run request. Installed evidence and C3c remain **BLOCKED**.
 
 [Milestone 5](ALPHA_INTEGRATION_ASSESSMENT.md) **PASSED** for integration
 and readiness assessment. [Milestone 6](OFFLINE_INPUT_CUSTODY.md)

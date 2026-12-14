@@ -2,9 +2,9 @@
 
 December 14, 2026 · Design **PASSED** against fbd8985.
 Installed evidence, C3c disposition, product wiring and Milestone 7
-acceptance **BLOCKED**. This is a review candidate. No ADR changes status.
+acceptance **BLOCKED**. Only the custody principle is adopted.
 
-**Decision requested of the maintainer.** Adopt the atomic custody rule
+**Maintainer decision.** Adopt the atomic custody rule
 in [ADR-0050](adr/0050-retain-canonical-inline-input.md) as a design
 constraint. Keep the private test image out of the product. Adopt neither
 the installed format nor a new IPC method on this evidence. The next
@@ -25,7 +25,7 @@ content, storage rollback, arbitrary jobs, power loss or traffic at capacity.
 | Separate sealed content reference | Could reduce rewriting large payloads. Requires independent admission, immutable identity, atomic publication, liveness through recovery and orphan accounting. | Revisit only if the single-generation budget fails. No fallback at runtime. |
 | Resupply by caller or reconstruct from digest | The digest identifies bytes but cannot produce them. Resupply reopens authority at attempt time and makes recovery depend on another party. | Reject. No path, picker, host reference or replacement bytes at execution. |
 
-Proposed acceptance language for ADR-0050 is “one registration owns one
+The adopted principle in ADR-0050 is “one registration owns one
 verified source and canonical input pair for its full referenced lifetime.”
 The registration update publishes all fields or none. Response loss
 does not imply abort. Submission retry may issue another registration.
@@ -37,8 +37,9 @@ replay, reconciliation or cleanup. Resolve unknown custody by fencing,
 never by issuing another attempt.
 
 **Audience and retention.** The submitting daemon already handles its
-proposal. It gets only a locator from registration and no content retrieval
-right. Preserve [ADR-0043](adr/0043-freeze-broker-rendering-and-approval-verification.md)
+proposal. The Supervisor returns a PlanRegistration of at most 4,096
+bytes to the daemon. The daemon returns only the 16-byte locator to
+the CLI. Neither reply grants content retrieval. Preserve [ADR-0043](adr/0043-freeze-broker-rendering-and-approval-verification.md)
 source display, input digest, byte count and explicit values-unavailable
 warning. Never claim approval of displayed input values. No payload in
 the agent summary, logs, shared group or evidence exports. Keep referenced
@@ -81,6 +82,16 @@ freezing bytes and cannot reinterpret a current object. Reject circular dependen
 unspecified placeholders. Require independent exact-byte vectors for
 every cross-reference before adoption.
 
+Separate the signed static descriptor from subsequent key bindings.
+Preflight verifies the descriptor, including required key purposes,
+groups and creation policy. It cannot commit to a future public key.
+Only after service enablement and fresh presence may the Coordinator
+create the installation-root key. Bind the resulting public authorization
+to the verified descriptor in the signed request and verify continuity
+through the final record and anchor. Bind other generated authorizations
+only when available. C3c vectors must fix each signing point and reject
+premature, missing or substituted bindings before dependent effects.
+
 ### Bootstrap and recovery state table
 
 These are proposed future transitions, all with attempts disabled.
@@ -88,7 +99,7 @@ E1 exercises none of them.
 
 | State | Sole permitted advance | Failure or replay |
 | --- | --- | --- |
-| Unenrolled | Prove legacy service and process absent without accessing legacy state. Verify signed tuple, enabled versioned Supervisor and exact peers. The app may request setup. Only the Coordinator obtains fresh presence, creates the nonexportable root key and signs a closed request. | No ordinary startup creation. Unknown prior state stops. |
+| Unenrolled | Prove legacy service and process absent without accessing legacy state. Verify signed static descriptor, enabled versioned Supervisor and exact peers. The app may request setup. Only the Coordinator obtains fresh presence, creates the nonexportable root key and signs a closed request. | No ordinary startup creation. Unknown prior state stops. |
 | Request admitted | Supervisor validates purpose, audience, identity, expected UID, 32-byte nonce and initial window of at most five minutes. Journal the exact request before creation. | Before durable admission, expiry refuses. Afterwards resume only identical canonical payload and nonce. Equivalent signatures cannot replace retained bytes. |
 | Preparing | Supervisor alone creates private staging and owner, takes the exclusive nonblocking owner lock, verifies attempts-disabled genesis and persists publication intent. | Require descriptor-relative no-follow checks, exclusive publication, sync and readback per ADR-0038. Missing root after publication intent requires repair. |
 | Published | Supervisor returns a bounded observation. Coordinator verifies and signs the final record. Supervisor retains it and a create-only anchor. Complete the pending journal only after both read back exactly. | Response loss replays retained envelopes. No second key, owner, record or store. Any uncertain side effect fences. |
@@ -206,7 +217,7 @@ Retain them as acceptance criteria for the future versioned contracts.
 
 ## 6. What can advance
 
-1. Maintainer reviews the scoped ADR-0050 recommendation separately.
+1. Maintainer adopted the scoped ADR-0050 principle on December 14.
    No platform permission is implied.
 2. Complete the E1 run manifest and obtain a distinct explicit decision.
    A refused or uncertain observation keeps affected work blocked.
@@ -227,4 +238,13 @@ checked all 14 proposed case IDs in order and the E1-13 exclusion,
 recomputed capacity examples and checked local link paths. The pinned
 Go 1.26.12 CI suite and 314 Node tests passed. The separate full Go lint
 audit retains 50 existing revive findings. No independent platform
-validation or new ADR disposition is claimed.
+validation is claimed.
+
+Independent review **PASSED** on December 14, 2026. Fresh GPT-6.3
+Astra High reviewed the design, proposal and principle-only adoption
+(staged diff from fbd8985, Git blob 6de32e52b2b28aeb26a7eeafb17e8e0e4f247500).
+It checked the frozen contracts, identities, case order, exclusions,
+arithmetic and links. Author follow-up clarified the daemon and CLI
+replies and separated static preflight from generated key bindings.
+The subsequent [manifest reconciliation](E1_READINESS.md) is author
+work. The review covered no archive revalidation or platform behavior.

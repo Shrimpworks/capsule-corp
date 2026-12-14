@@ -27,6 +27,10 @@ nor permits repairs to make a failing test pass.
 | Static inspection only | `com.capsulecorp.capsule.trust-bootstrap.authority-e1`. No Coordinator launch. Exact label, groups, service and bindings from the [frozen identities](MACOS_INSTALLATION_I2B3_SUPERVISOR_AUTHORITY_EPOCH_EXPERIMENT.md#frozen-identities-and-packet-contents). |
 | Reference inputs | [E0 construction](https://github.com/Shrimpworks/capsule-experiments/tree/dee784d40684100f8315720fab9a5cd3399f492b/experiments/macos-installation-i2b3-supervisor-authority-epoch-e0) and [no-launch signed preflight](https://github.com/Shrimpworks/capsule-experiments/tree/ee00ae2abbce64ae6458b82d0b53d904ee39aeb6/experiments/macos-installation-i2b3-supervisor-authority-epoch-e1-signed-profile-preflight). Unsigned construction alone cannot substitute for exact signed inputs. |
 
+**Independent proposal review PASSED.** See the [review record](MILESTONE_7_DESIGN.md#review-record)
+and subsequent [prerequisite reconciliation](E1_READINESS.md). The
+archived probes cannot satisfy these controls unchanged.
+
 **Unresolved now.** Historical evidence names the target. No current
 machine, bundle, credential or profile was inspected for this proposal.
 Complete this decision record from reviewed, authorized evidence before

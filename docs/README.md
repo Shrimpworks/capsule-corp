@@ -94,6 +94,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 51. [Milestone 7 preparation](INSTALLATION_TRUST_READINESS.md) — installed identity and trust evidence plan
 52. [Milestone 7 design](MILESTONE_7_DESIGN.md) — custody adoption review, authority, storage and IPC
 53. [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md) — scope and decision record for a later grant
+54. [E1 readiness](E1_READINESS.md) — prerequisite reconciliation and ungranted manifest
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

@@ -9,11 +9,14 @@ import (
 	"encoding/hex"
 	"errors"
 	"math/big"
+	"os"
 	"path/filepath"
 	"sync"
 	"testing"
 
 	"capsule.local/capsule/internal/execution/approvalattempt"
+	"capsule.local/capsule/internal/execution/authorityplane"
+	"capsule.local/capsule/internal/execution/brokerapproval"
 	"capsule.local/capsule/internal/execution/lifecyclestate"
 	"capsule.local/capsule/internal/execution/registrationstate"
 	"capsule.local/capsule/internal/protocol/v0candidate"
@@ -78,6 +81,11 @@ func (store failAfterLifecycleCommitStore) EnsureLifecycle(
 
 func newProductionIntegrationHarness(t *testing.T, loseCommitResponses bool) *productionIntegrationHarness {
 	t.Helper()
+	return integrationWithPlan(t, loseCommitResponses, mustRead(t, ordinaryPlanPath))
+}
+
+func integrationWithPlan(t *testing.T, loseCommitResponses bool, plan []byte) *productionIntegrationHarness {
+	t.Helper()
 	path := filepath.Join(t.TempDir(), "supervisor-state.json")
 	initial := registrationstate.InitialState{
 		InstallationID:           repeated16[v0candidate.InstallationID](0x11),
@@ -102,22 +110,23 @@ func newProductionIntegrationHarness(t *testing.T, loseCommitResponses bool) *pr
 	if err != nil {
 		t.Fatal(err)
 	}
-	register := func(path string) v0candidate.PlanRegistration {
+	register := func(path string, raw []byte) v0candidate.PlanRegistration {
 		issued, registerErr := registrations.RegisterPlan(
 			context.Background(),
 			registrationstate.AuthenticatedCallContext{
 				Authenticated: true, Role: registrationstate.CallerDaemon,
 				Purpose: registrationstate.RegisterPlanPurpose,
 			},
-			mustRead(t, path), ordinaryBindings(),
+			raw, ordinaryBindings(),
 		)
 		if registerErr != nil {
 			t.Fatalf("register %s: %v", path, registerErr)
 		}
 		return issued.View()
 	}
-	registrationA := register(ordinaryPlanPath)
-	registrationB := register("../../../schemas/conformance/v0/execution-plan/expires-one-second.cbor")
+	registrationA := register(ordinaryPlanPath, plan)
+	const other = "../../../schemas/conformance/v0/execution-plan/expires-one-second.cbor"
+	registrationB := register(other, mustRead(t, other))
 	if registrationA.PlanDigest != v0candidate.ExecutionPlanDigest(sha256.Sum256(mustRead(t, ordinaryPlanPath))) ||
 		registrationA.PlanDigest == registrationB.PlanDigest {
 		t.Fatal("production integration plans did not retain distinct exact-byte digests")
@@ -335,7 +344,11 @@ func TestProductionIntegrationRefusesNonProfileSign1BeforeDurableState(t *testin
 }
 
 func TestProductionVerifiedApprovalCommitAndRestartConvergeBeforeFakeEffects(t *testing.T) {
-	harness := newProductionIntegrationHarness(t, true)
+	exerciseRecovery(t, newProductionIntegrationHarness(t, true))
+}
+
+func exerciseRecovery(t *testing.T, harness *productionIntegrationHarness) {
+	t.Helper()
 	lowS, highS := productionSignatureForms(t, harness.envelope)
 	_, err := harness.attempts.SubmitApproval(
 		context.Background(), productionSubmitCall(), harness.registrationA.RegistrationID, lowS,
@@ -512,4 +525,72 @@ func TestProductionVerifiedApprovalCommitAndRestartConvergeBeforeFakeEffects(t *
 			t.Fatalf("terminal replay redrove %s", operation)
 		}
 	}
+}
+
+// This test joins two passive stores using an identical public known answer.
+// No environment value is accepted as a new proposal or approval.
+func TestSimulatedLifecycle(t *testing.T) {
+	plan := mustRead(t, ordinaryPlanPath)
+	source := []byte("export default function (value) { return value; }\n")
+	raw, hasPlan := os.LookupEnv("CAPSULE_TEST_PLAN")
+	src, hasSource := os.LookupEnv("CAPSULE_TEST_SOURCE")
+	if hasPlan || hasSource {
+		if raw != hex.EncodeToString(plan) || src != string(source) {
+			t.Fatal("simulation accepts only the exact public fixture")
+		}
+		var decodeErr error
+		plan, decodeErr = hex.DecodeString(raw)
+		if decodeErr != nil {
+			t.Fatal(decodeErr)
+		}
+		source = []byte(src)
+	}
+	roles := ordinaryBindings()
+	encoded, err := authorityplane.EncodeRoleBindingsV0(roles)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request, err := authorityplane.NewRegisterPlanV0Request(plan, encoded, mustRead(t, "../../../schemas/conformance/v0/source-manifest/ordinary.cbor"), source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := repeated16[v0candidate.RegistrationID](0x33)
+	trusted := brokerapproval.TrustedSupervisorContext{InstallationID: roles.InstallationID, EpochSequence: 7, EpochDigest: roles.EpochDigest, SupervisorID: repeated16[v0candidate.SupervisorID](0x55)}
+	facade, err := authorityplane.NewFacade(&authorityplane.FixedStore{}, simulationRoles{}, &productionRegistrationIDSequence{ids: []v0candidate.RegistrationID{id}}, authorityplane.SupervisorContext(trusted))
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx := context.Background()
+	_, err = facade.RegisterPlanV0(ctx, authorityplane.CallContext{Authenticated: true, Role: authorityplane.Daemon, Purpose: authorityplane.RegisterPlanV0Purpose}, request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	readback, err := facade.GetRegisteredPlanV0(ctx, authorityplane.CallContext{Authenticated: true, Role: authorityplane.Broker, Purpose: authorityplane.GetRegisteredPlanV0Purpose}, authorityplane.GetRegisteredPlanV0Request{RegistrationID: id})
+	if err != nil {
+		t.Fatal(err)
+	}
+	view, err := brokerapproval.BuildProjection(id, readback, trusted, 1_785_456_000)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := integrationWithPlan(t, true, readback.ExactPlanBytes())
+	r := h.registrationA
+	if r.RegistrationID != id || view.PlanDigestHex != hex.EncodeToString(r.PlanDigest[:]) || view.RegistrationSequence != uint64(r.RegistrationSequence) || !bytes.Equal(readback.SourceBytes(), source) {
+		t.Fatal("registration/projection mismatch")
+	}
+	t.Logf("Fixture registered and projected: %s (%d bytes), plan %s", view.Source.Entrypoint, view.Source.ByteLength, view.PlanDigestHex)
+	_, err = h.attempts.SubmitApproval(ctx, productionSubmitCall(), h.registrationB.RegistrationID, h.envelope)
+	assertApprovalIntegrationClassification(t, err, approvalattempt.ClassificationBinding)
+	t.Log("Public fixture approval refused for a different plan")
+	exerciseRecovery(t, h)
+	t.Log("Simulated cleanup confirmed after response loss and restart. One attempt, no duplicate effects on replay. No guest, JS output or receipt.")
+}
+
+type simulationRoles struct{}
+
+func (simulationRoles) ResolvePlanRoles(_ context.Context, got v0candidate.ExecutionPlanRoleBindings) (v0candidate.ExecutionPlanRoleBindings, error) {
+	if !authorityplane.EqualRoleBindings(got, ordinaryBindings()) {
+		return v0candidate.ExecutionPlanRoleBindings{}, errors.New("unexpected simulation bindings")
+	}
+	return ordinaryBindings(), nil
 }

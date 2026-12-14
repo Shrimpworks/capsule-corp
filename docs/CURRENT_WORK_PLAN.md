@@ -11,20 +11,36 @@ execution and product admission `BLOCKED` pending their respective gates.
 
 ## Earlier planning checkpoints
 
-Date: 2026-11-13
+Date: 2026-12-13
 
-## Current C5b19 delivery checkpoint
+## Recovery and next action
 
-Gate-3 implementation authorization is `PASSED`; implementation is
-`IN_PROGRESS — TRENDING_BAD` at the reset because repeated partial-validator
-increments have not closed integrated lifecycle or native implementation.
-The [Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) is the authoritative
-remaining-work schedule: **D1 integrated offline oracle; D2 wire/bridge/store;
-D3 native control/clocks/trace; D4 containment/build/Gate-4 handoff**.
-D1 is next. Each has explicit tests, independent review and exit criteria.
-Six of twenty required source paths exist, mostly partially; this is inventory,
-not a completion percentage. Gate 4, child execution and admission remain `BLOCKED`.
-PR #410 was open at reset; this documentation reset is stacked on its branch.
+- **Baseline — PASSED** for the integration of #410, the Go 1.26.12 scan
+  correction in #416 and the four-deliverable reset in #411 at `3347263`.
+  The original guest archive remains **BLOCKED** under
+  [#309](https://github.com/Shrimpworks/capsule-corp/issues/309). Its recorded
+  commit was unavailable in both checked local repositories and on the archive
+  remote. Recovery requires an owner backup or separately authorized replacement.
+- **No-guest workflow — PASSED** for the fixed public test vector.
+  [Run pnpm simulate](DEVELOPMENT.md#simulate-one-proposal-without-a-guest)
+  to check plan custody, projection, one-use approval, interruption, recovery
+  and replay. The two fixture stores share a known answer. No proposal code
+  executes and no job output, receipt or execution permission is issued.
+- **D1 — IN_PROGRESS — TRENDING_GOOD** for the
+  [offline integration checkpoint](https://github.com/Shrimpworks/capsule-experiments/blob/74b1e7eae2d5ba558a35aae021c10f7000c63172/experiments/typed-guest-transport-c5b19-benign-teardown/PLAN.md#d1-offline-integration-checkpoint-december-13-2026)
+  in draft archive PR #38. The checker now joins synthetic preparation refusal,
+  wall stop and cancellation before or after start. Review caught a missing
+  live observation before the signal latch. The corrected tests require it
+  and check terminal status independently.
+- **Next** extend the same D1 checker through pending identity publication
+  during stop and same-tick stop/reply ordering. Retain fault, timing,
+  readiness, capacity and restoration cases before seeking D1 acceptance.
+  Keep these experiments separate from the application simulation.
+
+The [Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) governs D1–D4.
+Gate 3 remains **IN_PROGRESS — TRENDING_BAD** against the reset until the
+integrated deliverables meet their exits. First-run review, child execution,
+installed execution and product admission remain **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

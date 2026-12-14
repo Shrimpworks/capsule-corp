@@ -9,6 +9,7 @@
     "node": ">=22.22.0"
   },
   "scripts": {
+    "simulate": "pnpm --filter @capsule-corp/protocol build && node --test --test-name-pattern=^simulate packages/protocol/dist/execution-plan-builder.test.js",
     "audit:dependencies": "pnpm audit --audit-level high",
     "build": "pnpm --recursive build",
     "check": "pnpm build && pnpm check:built",

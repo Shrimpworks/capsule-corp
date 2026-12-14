@@ -58,3 +58,10 @@ format, schema or installed storage. Test acceptance does not adopt
 this proposal. Before any product implementation, resolve privacy,
 retention, storage capacity and signed installation authority, review
 the versioned contracts, and obtain a maintainer disposition.
+
+## Adoption review
+
+The [Milestone 7 review](../MILESTONE_7_DESIGN.md) recommends adopting
+the custody invariant only. The maintainer disposition remains pending.
+The test image, successor method, storage engine and installed operation
+are outside that recommendation.

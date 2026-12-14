@@ -92,6 +92,8 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 49. [Milestone 5](ALPHA_INTEGRATION_ASSESSMENT.md) — integration assessment and recommended path to owner-only alpha
 50. [Milestone 6](OFFLINE_INPUT_CUSTODY.md) — offline registration and canonical input custody
 51. [Milestone 7 preparation](INSTALLATION_TRUST_READINESS.md) — installed identity and trust evidence plan
+52. [Milestone 7 design](MILESTONE_7_DESIGN.md) — custody adoption review, authority, storage and IPC
+53. [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md) — scope and decision record for a later grant
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

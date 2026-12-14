@@ -7,6 +7,10 @@ Owner-only internal alpha **IN_PROGRESS — TRENDING_GOOD**.
 A fresh GPT-6.3 Astra High reviewer passed this offline preparation
 against the E1 packet. See the [review record](OFFLINE_INPUT_CUSTODY.md).
 
+The [offline design review](MILESTONE_7_DESIGN.md) reconciles the storage
+and authority candidates. The [E1 proposal](E1_AUTHORIZATION_PROPOSAL.md)
+specifies the retained target and the inputs still needed before a grant.
+
 **Recommendation.** Keep versioned Supervisor authority as the candidate.
 The next evidence question is whether a runnable legacy Supervisor can
 still change a fresh identity's private state. Preserve the signed preflight.

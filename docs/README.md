@@ -81,6 +81,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 38. [Gate 1 acceptance](C5B19_GATE1_CUSTODIAN.md) — separate custody, owner witness and remaining proof
 39. [Gate 2 successor packet](C5B19_GATE2_SUCCESSOR.md) — deployment, messages, handoff and qualification
 40. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) — simulated successor and independent review
+41. [Gate 4 v2 plan](C5B19_GATE4_V2_PLAN.md) — launch identity and ordinary qualification evidence
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

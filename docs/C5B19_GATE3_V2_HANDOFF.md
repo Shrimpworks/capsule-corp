@@ -1,6 +1,6 @@
 # Gate 3 v2 offline handoff
 
-December 14, 2026. **BLOCKED** at
+December 14, 2026. **PASSED** at
 [443cb17](https://github.com/Shrimpworks/capsule-experiments/tree/443cb17a2dad55d8ba6070bc013ca46fb606a993/experiments/typed-guest-transport-c5b19-custody-v2)
 for the C5b19 offline successor. Parent experiment **IN_PROGRESS — TRENDING_GOOD**.
 Gate 4B and 4C, installation, release, live execution and product admission
@@ -55,9 +55,15 @@ describes the review input. This handoff owns the subsequent outcome.
   fault sessions exercise broken then valid observations, failed close
   containment and the wait 130 / observation 120 / finalization 121
   regression. These changes passed local checks.
-- The three-round limit has been reached. Acceptance requires explicit
-  permission for an additional independent verification of these two fixes.
-  Local tests do not replace that decision.
+- Review instance 4 of 4, explicitly authorized for the two corrections
+  only. Fresh GPT-6.3 Astra High returned **Ready — PASSED** at 443cb17
+  against 4baa76a. Static review confirmed that lost custody stays lost
+  while ordinary close faults preserve the existing supervision duty.
+  The authoritative wait cannot exceed its observation or finalization.
+  The tests reject 130/120/121 and 130/130/121 and accept 130/130/131.
+  The orchestrator separately rebuilt and reran the offline handoff suite
+  including 2048 histories. Accept this exact simulated revision only.
+  The review series is closed.
 
 ## Limits and next decision
 
@@ -67,5 +73,5 @@ launch constraint, protected clock, AppKit seat, Keychain ACL, bookmark
 revocation or installed runtime behavior was demonstrated. Inert deployment
 fixtures must never be loaded. The diagnostic profile has no admission.
 No extension of the real Supervisor or production trust boundary follows.
-Keep platform work separate and preserve refusal until independently
-qualified and explicitly authorized.
+Continue with the [Gate 4 plan](C5B19_GATE4_V2_PLAN.md). Preserve refusal
+until independently qualified and explicitly authorized.

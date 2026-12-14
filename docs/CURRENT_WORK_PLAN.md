@@ -1,7 +1,10 @@
-# Current work plan — scoped Gate 1 and 2 review
+# Current work plan — Gate 4 planning for C5b19 v2
 
-[Gate 3](C5B19_GATE3_HANDOFF.md) is **PASSED** for offline implementation
-through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
+[Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) **PASSED** for simulated effects.
+[Gate 4 planning](C5B19_GATE4_V2_PLAN.md) is **IN_PROGRESS — TRENDING_GOOD**.
+Start with the read-only launch identity matrix before proposing native work.
+
+[Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)
 **PASSED**. Gate 4B and 4C acceptance, first-run
 authorization, live testing and product admission remain **BLOCKED**.
@@ -28,9 +31,8 @@ authorization, live testing and product admission remain **BLOCKED**.
 - [Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** at b1cf218 for
   the successor specification. [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
   is accepted for C5b19 alone. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md)
-  offline verification **PASSED** at archive 443cb17. Independent acceptance
-  remains **BLOCKED** at the review limit pending a scoped recheck of the
-  custody and clock corrections. Live work remains **BLOCKED**.
+  **PASSED** at archive 443cb17 after the owner-authorized fourth review
+  cleared the custody and clock corrections. Live work remains **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

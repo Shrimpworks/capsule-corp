@@ -181,6 +181,21 @@ or backend configuration:
 3. Add an attack-corpus case where appropriate.
 4. Update the threat model or an ADR if the trust boundary changes.
 
+## Preview two proposals offline
+
+Run `pnpm preview` after installation. The test builds the TypeScript planner
+and sends two fixed public proposals through simulated submission, atomic
+registration and separate Broker fetch. Look for two **SIMULATED REVIEW ONLY**
+sections with distinct plan and input digests, escaped source and the same
+resolved limits for each.
+The second source includes a less-than sign displayed as `\x3c`. The tests
+also show refusals, restoration and a lost response followed by a fresh retry.
+
+This command accepts no user proposal. The Go test starts a fixed Node
+helper over an internal pipe. No submitted JavaScript runs. There is no
+installed peer, trusted UI, signature, approval, attempt or receipt.
+See [Milestone 1](OFFLINE_BROKER_PREVIEW.md) for the evidence boundary.
+
 ## Simulate one proposal without a guest
 
 Run `pnpm simulate` after installation. This test builds the protocol package,

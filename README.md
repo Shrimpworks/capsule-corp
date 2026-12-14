@@ -176,6 +176,9 @@ pnpm install
 make ci
 ```
 
+Run `pnpm preview` to [preview two fixed proposals offline](docs/DEVELOPMENT.md#preview-two-proposals-offline).
+The test stops before approval and never runs the proposed JavaScript.
+
 See [Development](docs/DEVELOPMENT.md). Before publishing or transferring the repository, follow
 the [GitHub repository setup checklist](docs/REPOSITORY_SETUP.md).
 

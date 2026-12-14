@@ -18,6 +18,10 @@ checkpoint is a separate engineering experiment, not product alpha. See the full
 | Hostile owner-only internal alpha | `IN_PROGRESS — TRENDING_GOOD` | One named owner Mac, manual Apple Development installation, exact `main.mjs` plus bounded inline JSON, and one fresh guest per attempt. Product admission remains `BLOCKED`. |
 | Later external alpha | `BLOCKED` | Developer ID/notarization/update, clean-host/minimum-OS, F6/restore/continuity, and public-distribution evidence are absent. |
 
+[Milestone 1](OFFLINE_BROKER_PREVIEW.md) **PASSED** for the offline
+integration of submission, planning, registration and review. The
+installed boundaries below remain **BLOCKED**.
+
 ## What exists and what is missing
 
 | Stage | Retained contract or mechanic | Scoped status | Missing product boundary |

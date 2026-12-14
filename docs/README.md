@@ -85,6 +85,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 42. [Launch identity research](C5B19_LAUNCH_IDENTITY_RESEARCH.md) — origin, replacement and XPC sender evidence
 43. [Gate 4R](C5B19_GATE4R.md) — launch authority, teardown evidence and independent review
 44. [Product work after Gate 4R](PRODUCT_WORK_AFTER_GATE4R.md) — offline submission and Broker preview recommendation
+45. [Milestone 1](OFFLINE_BROKER_PREVIEW.md) — offline submission through Broker preview
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

@@ -7,9 +7,11 @@ or an independently rooted parent with protected child binding.
 The [Gate 4 plan](C5B19_GATE4_V2_PLAN.md) is retained for reentry only.
 
 [Independent product assessment](PRODUCT_WORK_AFTER_GATE4R.md) **PASSED**.
-The recommended next milestone is offline submission through Broker
-preview for public single-file proposals. Implementation is not part
-of the recovery decision. Internal alpha is **IN_PROGRESS — TRENDING_GOOD**.
+[Milestone 1](OFFLINE_BROKER_PREVIEW.md) **PASSED** through P6 for
+offline submission through Broker preview of two public single-file
+proposals. Run `pnpm preview` for the test-only demonstration.
+Installed CLI authentication, live approval and execution remain outside
+that scope. Internal alpha is **IN_PROGRESS — TRENDING_GOOD**.
 Installed authentication, product admission and live work remain **BLOCKED**.
 
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.

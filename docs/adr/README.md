@@ -99,4 +99,7 @@ its core conclusion.
 - [ADR-0048: Separate C5b19 evidence custody and owner freshness](0048-separate-c5b19-evidence-custody.md)
   — Accepted for C5b19 offline work only. Live work remains `BLOCKED`.
 
+- [ADR-0049: Park the C5b19 native candidate pending launch evidence](0049-park-c5b19-native-candidate.md)
+  — Accepted for Gate 4R R6. Native qualification remains **BLOCKED**.
+
 Use [the ADR template](TEMPLATE.md) for new decisions.

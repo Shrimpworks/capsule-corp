@@ -2,16 +2,11 @@
 
 December 14, 2026 · Capsule maintainer decision packet · base 6ac9a8b
 
-R1–R4 **PASSED** for offline analysis. R5 **PASSED** for paper review. Gate 4 planning
-**IN_PROGRESS — TRENDING_GOOD**. R6 adoption, Gate 4B/4C and live work
-**BLOCKED**. No ADR, threat model, gate acceptance or permission changes.
-
-**Recommendation for R6.** Preserve the XPC baseline. Prioritize one
-documentary test of OS-enforced exclusive launch. The fallback is a
-trusted parent that can prove its own origin and bind a particular child
-before authority. Neither qualifies today. Park native selection if both
-lack a documented root. R4 records the passive comparison. Resume
-trace work only for an identified coverage gap. No new native experiment is proposed for approval.
+R1–R6 **PASSED** for the recovery decision. The maintainer accepted
+[ADR-0049](adr/0049-park-c5b19-native-candidate.md) on December 14, 2026.
+The current native candidate is parked. Gate 4B/4C, native timing and
+live work remain **BLOCKED**. Preserve the XPC baseline. Resume trace
+work only for an identified coverage gap.
 
 ## R1. What each requirement protects
 
@@ -180,9 +175,9 @@ outcome, specified unauthorized replacement, cited the history count
 and added the paired arithmetic check. No second review of those edits
 or independent platform validation is claimed.
 
-**R6 decision requested from the maintainer.** Keep the current design
+**R6 maintainer decision — PASSED.** Keep the current design
 frozen and park the native candidate until new evidence meets A or B.
 The reviewed documents currently establish neither. Reopen on a specific
 enforcement contract or independently rooted parent design, not a repeat
 of the same inventory. Evidence of origin allows feasibility review only.
-Adoption, implementation, installation and live grants remain separate.
+Any successor adoption, implementation, installation and live grants remain separate.

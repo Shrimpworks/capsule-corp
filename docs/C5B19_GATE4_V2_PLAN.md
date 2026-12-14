@@ -1,7 +1,10 @@
 # C5b19 Gate 4 plan for the offline successor
 
 December 14, 2026. Owner is the Capsule maintainer.
-Planning **IN_PROGRESS — TRENDING_GOOD**. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md)
+[Gate 4R](C5B19_GATE4R.md) **PASSED** through owner acceptance.
+[ADR-0049](adr/0049-park-c5b19-native-candidate.md) parks this native
+candidate. The remaining plan records conditional requirements only.
+Native qualification is **BLOCKED**. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md)
 **PASSED** for the simulated implementation at
 [443cb17](https://github.com/Shrimpworks/capsule-experiments/tree/443cb17a2dad55d8ba6070bc013ca46fb606a993/experiments/typed-guest-transport-c5b19-custody-v2).
 **BLOCKED** for Gate 4B and 4C acceptance, installation, operational keys,
@@ -18,8 +21,6 @@ The [independent admission review](C5B19_ADMISSION_REVIEW.md) **PASSED**
 for the paper comparison. Keep the XPC baseline. Require evidence of
 launch origin before considering transport changes.
 
-[Gate 4R](C5B19_GATE4R.md) **PASSED** through R5 for offline analysis
-and independent paper review. R6 owner adoption remains **BLOCKED**.
 Neither exclusive launch nor an independently trusted initiating parent
 has been established. No change to the frozen gates or live authority.
 The baseline below retains the signed launch constraints in the

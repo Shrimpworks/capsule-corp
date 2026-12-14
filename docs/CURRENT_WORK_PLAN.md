@@ -1,20 +1,16 @@
-# Current work plan — Gate 4 planning for C5b19 v2
+# Current work plan — independent product work
 
-[Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) **PASSED** for simulated effects.
-[Gate 4 planning](C5B19_GATE4_V2_PLAN.md) is **IN_PROGRESS — TRENDING_GOOD**.
-[Launch identity research](C5B19_LAUNCH_IDENTITY_RESEARCH.md) **PASSED**
-for the desk studies. Native work remains **BLOCKED**. Resolve job origin
-and per-message sender identity before selecting a revised launch model.
-The [controlled deployment and XPC comparison](C5B19_CONTROLLED_LAUNCH.md)
-identifies the remaining decisions before message 1 and at message 4.
-The [independent admission review](C5B19_ADMISSION_REVIEW.md) **PASSED**
-for the paper comparison. Keep the XPC baseline. Require evidence of
-launch origin before considering transport changes.
+[Gate 4R](C5B19_GATE4R.md) **PASSED** through R6. The maintainer
+accepted [ADR-0049](adr/0049-park-c5b19-native-candidate.md). Native
+C5b19 is parked and **BLOCKED** pending an exclusive OS launch contract
+or an independently rooted parent with protected child binding.
+The [Gate 4 plan](C5B19_GATE4_V2_PLAN.md) is retained for reentry only.
 
-[Gate 4R](C5B19_GATE4R.md) **PASSED** through R5 for offline analysis
-and independent paper review. R6 owner adoption remains **BLOCKED**.
-Neither exclusive launch nor an independently trusted initiating parent
-has been established. No change to the frozen gates or live authority.
+[Independent product assessment](PRODUCT_WORK_AFTER_GATE4R.md) **PASSED**.
+The recommended next milestone is offline submission through Broker
+preview for public single-file proposals. Implementation is not part
+of the recovery decision. Internal alpha is **IN_PROGRESS — TRENDING_GOOD**.
+Installed authentication, product admission and live work remain **BLOCKED**.
 
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)

@@ -54,11 +54,9 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 23. [Current work plan](CURRENT_WORK_PLAN.md) — reconciled merged baseline, dependency graph,
     Codex/Claude/ChatGPT task groups, blockers, and the next orchestration checkpoint
 24. [C5b19 benign teardown experiment plan](C5B19_BENIGN_TEARDOWN_EXPERIMENT_PLAN.md) —
-    documentation-only proposed Supervisor stop/custody mechanism, bounded fault matrix, and
-    review/authorization gates before any runnable experiment
+    bounded fault matrix and review gates
 
-25. [C5b19 Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) — implemented/partial/
-    missing inventory, four planned deliverables, measurable exits and child-run gate
+25. [C5b19 Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) — scope and acceptance criteria
 
 26. [C5b19 D1 offline checkpoint](C5B19_D1_OFFLINE_CHECKPOINT.md) — synthetic scenarios,
     timing and admission corrections, independent acceptance and reproduction instructions
@@ -72,7 +70,8 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 29. [D3 morning report](C5B19_D3_MORNING_REPORT.md) — simulation results,
     independent findings, timing corrections and acceptance decision
 
-30. [Gate 3 handoff](C5B19_GATE3_HANDOFF.md) — offline acceptance and remaining decisions
+30. [Gate 3 handoff](C5B19_GATE3_HANDOFF.md) — scoped D4 acceptance
+31. [Gate 4 review](C5B19_GATE4_REVIEW.md) — build evidence and outstanding conditions
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

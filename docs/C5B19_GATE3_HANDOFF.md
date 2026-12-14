@@ -2,12 +2,11 @@
 
 ## Decision
 
-D1, D2 and D3 are **PASSED** for their offline scopes. The
-[D3 acceptance update](C5B19_D3_MORNING_REPORT.md) closes the last
-timestamp findings. D4 implementation checks **PASSED** offline. Independent D4
-acceptance and Gate 3 completion are **BLOCKED**. The next decision is
-whether to authorize one narrowly scoped independent check of the final
-two corrections. The three-round review limit has been reached.
+**Gate 3 — PASSED** for implementation and offline evidence at
+`8b40c2c3fb5e7be6c7be2ae5a81d67e171cfb0db`. D1 through D4 are accepted.
+The [D3 acceptance update](C5B19_D3_MORNING_REPORT.md) closes the timing
+findings. The [Gate 4 review](C5B19_GATE4_REVIEW.md) controls the next
+decision. Live execution remains **BLOCKED**.
 
 The implementation is retained in
 [experiment PR 38](https://github.com/Shrimpworks/capsule-experiments/pull/38).
@@ -41,19 +40,25 @@ together. The product has no experiment imports.
   Astra High found two blockers. The follow-up `8b40c2c` closes the duplicate
   pipe reader and writer before the oracle takes over, and packages a separate
   verifier pinned to the instrumented images. Both clean builds matched all
-  42 retained output hashes. These final changes have local verification
-  only. Limit further review to descriptor lifetime, matching image pairs
-  and direct regressions.
+  42 retained output hashes. The owner authorized one additional
+  scoped verification. A fresh GPT-6.3 Astra High reviewer returned **PASSED**
+  on December 14 for these two fixes and direct regressions. This decision
+  supersedes the pending acceptance note in the pinned archive plan.
 
-## Gate 4 and later
+## Final verification
 
-**BLOCKED** for actual-byte acceptance and first-run permission. Independent
-review must cover the exact generated and linked bytes, runtime waiters and
-signal behavior, descriptor allowlist, immutable image custody, clock and lock
-paths, authorization and cleanup. Preserve any uncertain attempt. Any changed
-bytes require a fresh readback and the applicable review before a separate
-owner decision. No live execution, timing claim, guest admission or product
-security claim follows from these simulations.
+The reviewer ran `scripts/check.sh` in a private copy of all 20 tracked
+files with an isolated Go cache, Go 1.25.13 and module downloads off.
+It exited successfully. All 125 simulated histories, 14 mutation rejections
+and 46 packaged classifications passed. All 42 portable hashes matched.
+A separate build produced the same eight images and generated verifier sources.
+
+The reviewer checked that both pipe ends have close-on-exec, that the
+harness releases the original reader and all four duplicate spawn sources,
+and that it closes the writer before replacing itself. Cleanup errors
+prevent success without skipping supervision. Each verifier embeds the
+matching fixture and Supervisor digests. Close-error handling and actual
+descriptor inheritance remain untested in live processes.
 
 The separate [archive recovery issue](https://github.com/Shrimpworks/capsule-corp/issues/309)
 remains **BLOCKED** pending an owner backup of the original v19/v27 evidence

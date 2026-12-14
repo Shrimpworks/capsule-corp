@@ -5,16 +5,16 @@ Date: 2026-11-13. Owner: Brain orchestrator.
 This reset replaces the open-ended sequence of public validation micro-slices with
 four deliverables for the existing [frozen Gate-2 packet](C5B19_GATE2_IMPLEMENTATION_PACKET.md).
 It changes scheduling and acceptance reporting, not architecture, ABI, dependencies
-or execution authority. D1 now supplies the integrated offline verdict. The native experiment
-remains incomplete.
+or execution authority. The four implementation deliverables
+were accepted offline on December 14, 2026.
 
 ## Status and evidence boundary
 
 | Scope | Work status | Meaning / next action |
 | --- | --- | --- |
 | Gate-3 owner implementation authorization | `PASSED` | Existing implementation-only authority for the integrated exact packet; no new authorization is claimed here. |
-| Implementation under that authority | `IN_PROGRESS — TRENDING_GOOD` | D1 through D3 accepted offline. D4 acceptance is blocked after the third review. See the [handoff](C5B19_GATE3_HANDOFF.md). |
-| Gate 4 implemented-byte review and first-run authorization | `BLOCKED` | Depends on the complete candidate and independent actual-byte review, then a separate owner first-run decision. |
+| Implementation under that authority | `PASSED` | D1 through D4 accepted offline. See the [handoff](C5B19_GATE3_HANDOFF.md). |
+| Gate 4 implemented-byte acceptance and first-run permission | `BLOCKED` | See the [Gate 4 review](C5B19_GATE4_REVIEW.md). Separate owner permission is required. |
 | Gates 5–6, child execution and product admission | `BLOCKED` | No fixture has been run by this reset; this plan grants no run or product authority. |
 
 The reset's inventory and requirements audits are `PASSED` for read-only source
@@ -174,7 +174,8 @@ and inspectable implementation, not actual native custody or timing.
 
 ### D4 — Containment, build closure and Gate-4 handoff
 
-Offline checks `PASSED`. Independent acceptance `BLOCKED` pending scoped verification. Owns fixture/harness/scripts/provenance paths
+**PASSED** after [scoped independent verification](C5B19_GATE3_HANDOFF.md#final-verification).
+Owns fixture/harness/scripts/provenance paths
 and integrates all twenty manifest entries, generated headers and executables.
 
 Exit criteria:

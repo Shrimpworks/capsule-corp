@@ -1,11 +1,9 @@
-# Current work plan — Gate 3
+# Current work plan — Gate 4
 
-[D1 offline oracle](C5B19_D1_OFFLINE_CHECKPOINT.md) and
-[D2 wire, bridge and worker](C5B19_D2_OFFLINE_CHECKPOINT.md) are `PASSED`
-for the accepted synthetic scope. Gate 3 completion is `BLOCKED` on D4 acceptance.
-[D3 control and timing](C5B19_D3_MORNING_REPORT.md) is `PASSED` after
-scoped independent verification. See the [Gate 3 handoff](C5B19_GATE3_HANDOFF.md)
-for D4, current review evidence and remaining decisions.
+[Gate 3](C5B19_GATE3_HANDOFF.md) is **PASSED** for offline implementation
+through D4. The [Gate 4 review](C5B19_GATE4_REVIEW.md) records the exact
+build, first review and outstanding conditions. First-run authorization,
+live testing and product admission remain **BLOCKED**.
 
 ## Recovery and next action
 
@@ -20,11 +18,10 @@ for D4, current review evidence and remaining decisions.
   to check plan custody, projection, one-use approval, interruption, recovery
   and replay. The two fixture stores share a known answer. No proposal code
   executes and no job output, receipt or execution permission is issued.
-- **Integration** brings together #417 (simulation), #418 (fast-uri 3.1.9)
-  and #419–421 (offline evidence). The combined dependency audit reported
-  no known findings. Review unrelated dependency upgrades separately.
-- **Next** verify the final pipe cleanup and sanitizer verifier pairing under the [Gate 3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md).
-  Gate 4, child execution and product admission remain **BLOCKED**.
+- **Integration — PASSED** at `20efae8` via #422, including #417–421,
+  the fast-uri 3.1.9 patch and the fixed public simulation.
+- **Next** address the [Gate 4 findings](C5B19_GATE4_REVIEW.md) and verify
+  the exact resulting bytes before requesting a separate owner decision.
 
 ## Historical recovery and increment evidence
 

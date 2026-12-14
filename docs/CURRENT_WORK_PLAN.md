@@ -2,7 +2,9 @@
 
 [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) **PASSED** for simulated effects.
 [Gate 4 planning](C5B19_GATE4_V2_PLAN.md) is **IN_PROGRESS — TRENDING_GOOD**.
-Start with the read-only launch identity matrix before proposing native work.
+[Launch identity research](C5B19_LAUNCH_IDENTITY_RESEARCH.md) **PASSED**
+for the desk studies. Native work remains **BLOCKED**. Resolve job origin
+and per-message sender identity before selecting a revised launch model.
 
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)

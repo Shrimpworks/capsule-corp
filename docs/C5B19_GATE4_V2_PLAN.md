@@ -9,7 +9,10 @@ live execution and product admission. This plan grants no such authority.
 
 ## First decision — can the exact launch model work?
 
-Start with a read-only review of the signed launch constraints in the
+The [read-only investigation](C5B19_LAUNCH_IDENTITY_RESEARCH.md)
+**PASSED** for the static comparison. The exact mapping remains **BLOCKED**.
+Resolve job origin and message identity before proposing a native candidate.
+The baseline below retains the signed launch constraints in the
 [reviewed specification](https://github.com/Shrimpworks/capsule-corp/blob/b1cf21853de968e73290653494f4a593a7ff8496/docs/C5B19_GATE2_SUCCESSOR.md#role-enforcement).
 A single mismatch in how the platform identifies a launcher across exec
 can make the candidate ineligible before any runtime work. Resolve this

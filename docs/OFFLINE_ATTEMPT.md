@@ -6,6 +6,9 @@ Live work, installed trust and product admission remain **BLOCKED**.
 
 ## Try it
 
+[Milestone 4](OFFLINE_RESULTS.md) extends this page with **Inspect outcome**
+and a damaged-copy comparison. The acceptance record below covers Milestone 3.
+
 Run `pnpm walkthrough` after installation. Open `dist/offline-attempt.html`
 directly after a successful build. An earlier file may survive a failed
 build. On each proposal choose **Start review** then **Simulate approval**.

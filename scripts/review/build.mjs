@@ -40,7 +40,7 @@ export function generateWalkthrough() {
   const pair = run("TestOfflineAttemptInput", "authorityplane", "OFFLINE_INPUT_V1");
   return renderWalkthrough(
     Buffer.from(
-      run("TestOfflineWalkthrough", "registeredlifecycle", "OFFLINE_ATTEMPT_V1", pair),
+      run("TestOfflineWalkthrough", "registeredlifecycle", "OFFLINE_ATTEMPT_V2", pair),
       "base64",
     ),
   );
@@ -49,7 +49,7 @@ export function generateWalkthrough() {
 export function renderWalkthrough(raw) {
   if (
     createHash("sha256").update(raw).digest("hex") !==
-    "1ea87c98b8283eae706ee11fcd8457763a86a17663200e2a56f2ef676c783810"
+    "7cc3d3062982dd49723b7359a36edd3bbfa4c74447e7cbebf6b7d3d7f1aa54e9"
   )
     throw new Error("Unexpected walkthrough");
   return page(raw, true);
@@ -62,6 +62,12 @@ function page(raw, walkthrough) {
     ? `${app}\nconst report=JSON.parse(atob("${raw.toString("base64")}"));\nmount(report.Views,report);\n`
     : `${app}\nmount(JSON.parse(atob("${raw.toString("base64")}")));\n`;
   return local("template.html")
+    .replace(
+      "<!--INSPECT-->",
+      walkthrough
+        ? '<button type="button" id="inspect" class="primary" hidden>Inspect outcome</button>'
+        : "",
+    )
     .replace("<!--TRACE-->", walkthrough ? local("trace.html") : "")
     .replace(
       "Offline approval review",
@@ -70,7 +76,7 @@ function page(raw, walkthrough) {
     .replace(
       "Explore what the Broker would show.",
       walkthrough
-        ? "Simulate approval to reveal a precomputed recovery trace or refusal."
+        ? "Simulate approval, then inspect a recorded result or refusal."
         : "Explore what the Broker would show.",
     )
     .replace("SCRIPT_HASH", sha(script))

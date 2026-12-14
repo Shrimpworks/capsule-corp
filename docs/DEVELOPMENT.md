@@ -196,6 +196,8 @@ Run `pnpm walkthrough` and open `dist/offline-attempt.html` directly.
 Choose **Start review** and **Simulate approval** on each proposal.
 Compare the [recorded recovery and refusal](OFFLINE_ATTEMPT.md).
 All checks run at build time with public fixtures and a no-guest backend.
+Select **Inspect outcome**. For proposal 01, compare **Original record**
+with **Damaged copy**. See [offline results](OFFLINE_RESULTS.md).
 
 ## Preview two proposals offline
 

@@ -92,45 +92,96 @@ function showProjection(view) {
   field("Ineligibility", view.ApprovalIneligibilityCode);
 }
 
-// Only a terminal practice approval selects precomputed evidence.
-export function walkthroughSteps(view, status, report) {
-  if (status !== "approve") return [];
+// Only a terminal practice approval selects evidence from the pinned report.
+export function auditOutcome(view, status, report, damaged = false) {
+  if (status !== "approve") return null;
   const matches = (v) =>
     v.RegistrationIDHex === view.RegistrationIDHex && v.PlanDigestHex === view.PlanDigestHex;
   if (matches(report.Views[1]))
-    return [
-      "Approval refused. The public signature belongs to proposal 01. No attempt was created for proposal 02.",
-    ];
+    return {
+      title: "Approval refused",
+      description: "No attempt was created. There is no result or receipt.",
+      steps: [
+        "The public approval belongs to proposal 01.",
+        "The Supervisor test rejected the different registration for proposal 02.",
+      ],
+    };
   if (!matches(report.Views[0])) throw new Error("Unknown registration");
-  return [
-    "One approval consumed. After two lost replies the same attempt was recovered by ID.",
-    "Early completion refused. Recovery resumed after the lifecycle record and the first fake operation lost their replies.",
+  const receipt = report.Receipt;
+  if (
+    receipt.Registration !== view.RegistrationIDHex ||
+    receipt.Plan !== view.PlanDigestHex ||
+    receipt.Manifest !== view.Source.ManifestDigestHex
+  )
+    throw new Error("Mismatched receipt");
+  const steps = [
+    "One approval was consumed. After two lost replies the same attempt was recovered.",
+    "Early completion was refused. Recovery resumed after lost replies for lifecycle creation and the first fake operation.",
     `Each simulated operation applied once: ${report.Operations.join(" → ")}.`,
-    "Cleanup confirmed. A synthetic JSON result was committed last. Reopening after a lost reply recovered the same completion. A changed result was refused.",
+    "Cleanup was confirmed. The synthetic result was committed last. A lost reply blocked reads until recovery.",
   ];
+  if (damaged)
+    return {
+      title: "Recovery failed",
+      description:
+        "The copy failed validation. The result and receipt preview are withheld. Return to the original record to compare.",
+      steps: [
+        ...steps,
+        "The test changed the stored result in a separate copy. Reopening failed before a reader was available.",
+      ],
+    };
+  return {
+    title: "Simulated completion",
+    description:
+      "The original record reopened successfully. The test recovered one completion without repeating any operation.",
+    steps: [
+      ...steps,
+      "An identical retry returned the same digest. A changed result was refused.",
+      "Restoring the damaged copy from the original bytes reproduced the same completion.",
+    ],
+    receipt,
+  };
 }
 
-function showWalkthrough(view, status, report) {
-  const steps = walkthroughSteps(view, status, report);
-  const list = byId("steps");
-  list.replaceChildren();
-  for (const text of steps) {
-    const li = document.createElement("li");
-    li.textContent = text;
-    list.append(li);
-  }
-  const completed = steps.length > 1;
-  byId("evidence").hidden = !completed;
-  byId("attempt").textContent = completed ? report.Attempt : "";
-  byId("completion").textContent = completed ? report.Completion : "";
-  byId("trace").hidden = steps.length === 0;
-  byId("traceTitle").textContent = completed ? "Simulated completion" : "No attempt";
+function showWalkthrough(view, status, report, damaged) {
+  const outcome = auditOutcome(view, status, report, damaged);
+  const r = outcome?.receipt;
+  byId("trace").hidden = !outcome;
+  byId("inspect").hidden = !outcome;
+  byId("copies").hidden = !outcome || view !== report.Views[0];
+  byId("original").setAttribute("aria-pressed", String(!damaged));
+  byId("damaged").setAttribute("aria-pressed", String(damaged));
+  byId("auditLabel").textContent =
+    view === report.Views[0] ? "Proposal 01 · Recovery tests" : "Proposal 02 · Binding test";
+  byId("traceTitle").textContent = outcome?.title ?? "";
+  byId("disposition").textContent = outcome?.description ?? "";
+  byId("steps").replaceChildren(...(outcome?.steps ?? []).map((text) => element("li", text)));
+  byId("evidence").hidden = !r;
+  byId("result").textContent = r?.Result ?? "";
+  byId("size").textContent = r
+    ? `${r.Bytes} bytes · Fixed JSON fixture · SHA-256 checked at build time`
+    : "";
+  const bindings = byId("bindings");
+  bindings.replaceChildren();
+  if (!r) return;
+  for (const [key, value] of [
+    ["Registration ID", r.Registration],
+    ["Plan digest", r.Plan],
+    ["Source manifest digest", r.Manifest],
+    ["Attempt ID", report.Attempt],
+    ["Commit sequence", r.Sequence],
+    ["Result digest", r.ResultDigest],
+    ["Unsigned transcript digest", r.TranscriptDigest],
+    ["Completion digest", report.Completion],
+  ])
+    bindings.append(element("dt", key), element("dd", String(value)));
 }
 
 export function mount(views, report) {
   const choices = [...document.querySelectorAll("#choices button")];
   const sessions = views.map((view) => reviewSession(view, Date.now));
   let selected = 0;
+  let damaged = false;
   let timer;
   let stopped = false;
   const observer = new MutationObserver(disable);
@@ -158,7 +209,7 @@ export function mount(views, report) {
     const message = ready ? "Ready to review" : pending ? "Review in progress" : outcomes[status];
     const heading = byId("status");
     if (heading.textContent !== message) heading.textContent = message;
-    if (report && !pending) showWalkthrough(views[selected], status, report);
+    if (report && !pending) showWalkthrough(views[selected], status, report, damaged);
     byId("final").hidden = ready || pending;
     if (
       focus ||
@@ -173,6 +224,7 @@ export function mount(views, report) {
     sessions[selected]("cancel");
     clearInterval(timer);
     selected = index;
+    damaged = false;
     observer.disconnect();
     showProjection(views[index]);
     byId("caseLabel").textContent = `Practice decision · Proposal 0${index + 1}`;
@@ -186,6 +238,20 @@ export function mount(views, report) {
     button.addEventListener("click", () => {
       if (selected !== i) select(i);
     });
+  }
+  if (report) {
+    byId("inspect").addEventListener("click", () => {
+      if (stopped || byId("trace").hidden) return;
+      byId("traceTitle").focus();
+      byId("trace").scrollIntoView();
+    });
+    for (const choice of ["original", "damaged"]) {
+      byId(choice).addEventListener("click", () => {
+        if (stopped || byId("copies").hidden) return;
+        damaged = choice === "damaged";
+        update("tick");
+      });
+    }
   }
   byId("start").addEventListener("click", () => {
     if (!document.hasFocus() || document.hidden || stopped) return;

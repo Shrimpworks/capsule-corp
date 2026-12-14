@@ -23,6 +23,9 @@ Product user presence, signing and execution remain **BLOCKED**.
 the offline attempt walkthrough. Run `pnpm walkthrough` and open
 `dist/offline-attempt.html` to compare recovery with refusal.
 
+[Milestone 4](OFFLINE_RESULTS.md) **PASSED** for offline result inspection,
+unsigned receipt preview and audit trail in the same walkthrough.
+
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)
 **PASSED**. Gate 4B and 4C acceptance, first-run

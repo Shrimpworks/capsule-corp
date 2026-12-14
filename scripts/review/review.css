@@ -264,11 +264,39 @@ footer.wrap {
     outline: 3px solid Highlight;
   }
 }
-aside:has(#trace:not([hidden])) {
-  position: static;
-}
 #trace {
-  border-top: 1px solid #d6deea;
+  margin-top: 24px;
+  scroll-margin-top: 12px;
+}
+#trace h2 {
+  margin-top: 18px;
+}
+#copies:not([hidden]) {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.audit-layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 365px), 1fr));
+  gap: 24px;
+}
+.audit-layout section {
+  min-width: 0;
+  margin-top: 0;
+}
+#bindings dd {
+  font:
+    14px / 1.6 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+#steps li {
+  padding-left: 6px;
 }
 #steps {
   padding-left: 22px;

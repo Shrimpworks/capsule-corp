@@ -1,6 +1,7 @@
 package registeredlifecycle
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
@@ -88,12 +89,19 @@ func TestOfflineWalkthrough(t *testing.T) {
 		t.Fatal("missing early completion check")
 	}
 	sources := cc.ProducerSources{Attempts: attempts, Lifecycles: lifecycle, Store: store}
-	digest := recoverCompletion(t, path, store, sources, id, h.registrationA)
+	saved := recoverCompletion(t, path, store, sources, id, h.registrationA)
+	digest := saved.Digest()
 	report := struct {
 		Views               []brokerapproval.Projection
 		Attempt, Completion string
 		Operations          []string
-	}{Views: []brokerapproval.Projection{inputs[0].View, inputs[1].View}, Attempt: fmt.Sprintf("%x", id[:]), Completion: digest}
+		Receipt             receiptPreview
+	}{
+		Views:      []brokerapproval.Projection{inputs[0].View, inputs[1].View},
+		Attempt:    fmt.Sprintf("%x", id[:]),
+		Completion: fmt.Sprintf("%x", digest[:]),
+		Receipt:    previewReceipt(t, saved, inputs[0].View),
+	}
 	for _, op := range durableOperations {
 		if h.backend.Snapshot(id).ApplicationCounts[op] != 1 {
 			t.Fatal("unexpected effect count")
@@ -104,7 +112,7 @@ func TestOfflineWalkthrough(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	fmt.Println("OFFLINE_ATTEMPT_V1", base64.StdEncoding.EncodeToString(raw))
+	fmt.Println("OFFLINE_ATTEMPT_V2", base64.StdEncoding.EncodeToString(raw))
 }
 
 func fixtureResult(id approvalattempt.AttemptID) cc.CommitRequest {
@@ -118,7 +126,7 @@ func requireCompletionError(t *testing.T, err error, want cc.Classification) {
 	}
 }
 
-func recoverCompletion(t *testing.T, path string, store *cc.FixedFileCompletionStore, sources cc.ProducerSources, id approvalattempt.AttemptID, r v0.PlanRegistration) string {
+func recoverCompletion(t *testing.T, path string, store *cc.FixedFileCompletionStore, sources cc.ProducerSources, id approvalattempt.AttemptID, r v0.PlanRegistration) cc.DurableCompletion {
 	t.Helper()
 	ctx := t.Context()
 	p, err := cc.NewProducer(sources)
@@ -128,6 +136,9 @@ func recoverCompletion(t *testing.T, path string, store *cc.FixedFileCompletionS
 	req := fixtureResult(id)
 	_, err = p.Complete(ctx, req)
 	requireCompletionError(t, err, cc.ClassificationRecoveryRequired)
+	if _, err := store.ReadDurableCompletion(ctx, id); !errors.Is(err, cc.ErrCompletionCommitIndeterminate) {
+		t.Fatal("expected fenced store")
+	}
 	store.Close()
 	reopened, err := cc.OpenFixedFileCompletionStore(path, nil)
 	if err != nil {
@@ -158,6 +169,92 @@ func recoverCompletion(t *testing.T, path string, store *cc.FixedFileCompletionS
 	if err != nil || final.Digest() != saved.Digest() {
 		t.Fatal("completion changed")
 	}
-	digest := saved.Digest()
-	return fmt.Sprintf("%x", digest[:])
+	checkDamagedCopy(t, path, fixtureResult(id), saved.Digest())
+	return final
+}
+
+// This disclosure is limited to the fixed synthetic result and public
+// identifiers. Never serialize the store, envelope or transcript into HTML.
+type receiptPreview struct {
+	Registration, Plan, Manifest           string
+	Result, ResultDigest, TranscriptDigest string
+	Bytes, Sequence                        uint64
+}
+
+func previewReceipt(t *testing.T, record cc.DurableCompletion, broker brokerapproval.Projection) receiptPreview {
+	t.Helper()
+	if err := record.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	v := record.View()
+	p := v.Projection
+	result := v.Completion.View()
+	if v.Terminal != cc.TerminalCompletedFakeLocal || v.RunnerIdentity != cc.RunnerIdentityUnresolvedFake ||
+		v.Teardown != cc.TeardownFakeDestroyConfirmed || v.DescendantAbsence != cc.DescendantsFakeAbsent ||
+		v.ResultIntegrity != cc.ResultIntegrityTypedJSONSHA256 || p.CleanupRequired ||
+		p.AttemptID != result.AttemptID || p.PlanDigest != result.PlanDigest || p.RegistrationID != result.RegistrationID ||
+		!bytes.Equal(result.ResultJSON, fixtureResult(p.AttemptID).ResultJSON) ||
+		sha256.Sum256(result.ResultJSON) != result.ResultJSONDigest ||
+		sha256.Sum256(v.Transcript) != v.TranscriptDigest {
+		t.Fatal("unexpected offline evidence")
+	}
+	out := receiptPreview{
+		Registration: fmt.Sprintf("%x", p.RegistrationID[:]), Plan: fmt.Sprintf("%x", p.PlanDigest[:]),
+		Manifest: fmt.Sprintf("%x", p.SourceManifestDigest[:]),
+		Result:   string(result.ResultJSON), Bytes: uint64(result.ResultJSONByteLength), Sequence: uint64(v.CommitSequence),
+		ResultDigest: fmt.Sprintf("%x", result.ResultJSONDigest[:]), TranscriptDigest: fmt.Sprintf("%x", v.TranscriptDigest[:]),
+	}
+	if out.Registration != broker.RegistrationIDHex || out.Plan != broker.PlanDigestHex || out.Manifest != broker.Source.ManifestDigestHex {
+		t.Fatal("receipt does not match reviewed proposal")
+	}
+	return out
+}
+
+// Vary only the stored result, then restore the exact snapshot and reopen.
+func checkDamagedCopy(t *testing.T, path string, req cc.CommitRequest, want cc.DurableCompletionDigest) {
+	t.Helper()
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	encode := base64.StdEncoding.EncodeToString
+	original := []byte(encode(req.ResultJSON))
+	if bytes.Count(raw, original) != 1 {
+		t.Fatal("expected one stored fixture result")
+	}
+	changed := bytes.Replace(raw, original, []byte(encode([]byte(`{"fixture":null}`))), 1)
+	dir := t.TempDir()
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() {
+		if err := root.Close(); err != nil {
+			t.Error(err)
+		}
+	}()
+	const name = "damaged.json"
+	copyPath := filepath.Join(dir, name)
+	write := func(b []byte) {
+		if err := root.WriteFile(name, b, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(changed)
+	bad, err := cc.OpenFixedFileCompletionStore(copyPath, nil)
+	if bad != nil {
+		bad.Close()
+		t.Fatal("damaged store returned a reader")
+	}
+	requireCompletionError(t, err, cc.ClassificationRecoveryRequired)
+	write(raw)
+	restored, err := cc.OpenFixedFileCompletionStore(copyPath, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer restored.Close()
+	found, err := restored.ReadDurableCompletion(t.Context(), req.AttemptID)
+	if err != nil || found.Digest() != want {
+		t.Fatal("restored copy mismatch")
+	}
 }

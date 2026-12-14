@@ -17,14 +17,15 @@ and every stronger refusal. Any conflict or unavailable prerequisite stops work.
 
 In the archive use a new sibling typed-guest-transport-c5b19-custody-v2
 based on the [20 frozen inputs](https://github.com/Shrimpworks/capsule-experiments/tree/5efead56ab41a960ba9f2983d0b908fb7a89ea68/experiments/typed-guest-transport-c5b19-benign-teardown).
-Add only inputs/{custodian.c,peer.c,peer.h,scope.m,envelope.c,envelope.h},
+Add only inputs/{custodian.c,peer.c,peer.h,scope.m,envelope.c,envelope.h,ceremony.m},
 deployment/{job.plist,harness.entitlements,child.entitlements,custodian.entitlements,release.bin},
 station/witness.c, tests/{handoff.c,vectors.bin}. release.bin is offline
 generated data, excluded from its own inputs. No private material in source.
-Build using inherited flags, Objective-C ARC for scope, Security, Foundation,
+Build using inherited flags, Objective-C ARC for scope and ceremony, Security, Foundation,
 libSystem and CommonCrypto. Link peer only to harness and custodian, scope to
 custodian and Supervisor worker, envelope to these roles, station and verifier
 (via bounded C interface in tests/oracle.go). No Foundation work in control.
+Link ceremony and AppKit only into harness and station.
 Fixture unchanged. Station is a separate offline build on the same pinned
 profile, never installed on the experiment host. No new Go modules.
 Keep scripts/run.sh refusal-only until separately approved. Gate 3 v2
@@ -108,8 +109,12 @@ length, name, u64 size and SHA-256 per file. Exclude generated release,
 evidence and signatures over R from inputs. Build closure includes generated
 units, flags, OS dependencies, requirements, loaded image and runtime pins
 per configuration. Host profile binds boot, mount and owner context.
-Pin H(R) out of band under protected publication at both sites before
-the ceremony, independent of mutable host inputs. No embedded self-hash.
+Use new purpose keys for this one release only. Prepublish H(R) under
+independent protection to station, service and harness after all images
+are built. Each must compare the protected pin before signing or accepting.
+Supervisor and verifier authenticate that same digest via both signatures
+using the independently embedded release-specific public keys. Enforce
+actual image identity before entry. Never embed H(R) into a hashed image.
 
 T = H(R), owner session[16], serial[16], AttemptID[16], original case ID
 ASCII[16] right zero-filled (exact inherited table), UTC start and exclusive
@@ -119,7 +124,12 @@ evidence and cleanup policy), O of protected parent, attempt, lanes, store,
 owner and eight lane files in order below. Policy hash is H(exact reviewed
 packet bytes followed by original packet bytes and Gate 1 supplement bytes
 at the reviewed revision). Case hash is H(case field || exact frozen
-240-byte case input). Session, serial, window and case come from the
+240-byte fixed Bindings from the inherited build script). Require
+T.AttemptID equal Bindings[80:96]. This inherited public vector stays
+fixed across cases. Never use it for freshness. The unique session,
+epoch and serial bind one authorized instantiation of the vector.
+Synthetic installation, trust epoch and image fields in Bindings never
+replace actual deployment checks in R. Session, serial, window and case come from the
 prepublished owner grant. Preassign exact paths relative to private
 container as epoch hex/serial hex/{attempt,snapshot}, with lanes and store
 beneath attempt. Reserve empty identities exclusively before request,
@@ -154,7 +164,8 @@ copies without retry. No error response or authority restoration.
 5. Harness sends station receipt D = H(4) || 01 (one byte approving)
    and Sig(5,D). Owner transcribes 4 and 5 as exact lowercase hex via
    dedicated trusted offline display/input before spawn, bounded to 16384
-   characters each, no clipboard, file, shell, device forwarding or IPC.
+   characters each. No clipboard, files, shell, device forwarding or
+   application-to-application IPC. Use the ceremony below.
    Station validates 4, release, window and intended tuple, renders every
    field for comparison with the independent grant, records serial, epoch
    and H(4) as spent in the original paper register before signing.
@@ -180,6 +191,33 @@ copies without retry. No error response or authority restoration.
    descriptors. Require exact order, no aliases. Drop rights and retire
    state permanently. Snapshot identity equals attempt. No subsequent RPC.
 
+## Owner interface
+
+Only the original foreground harness and separate offline station use
+NSApplication on their main threads in physically controlled, dedicated
+local console sessions. Use one NSWindow and a custom NSView drawing
+grouped hex and decoded fields from bounded memory, with direct keyDown
+handling for ASCII hex, backspace, confirm and abort. No editable text
+services, paste, drag, menus, restoration, external events as authority
+or alternate input. Require a second explicit confirmation over exact
+decoded bytes before submission. Only the station signs. The harness
+renders 4 and accepts 5, station accepts 4 and renders 5. No UI from
+the service or descendants.
+
+Allow normal sandboxed AppKit console interaction with OS display and
+event services only. No accessibility, automation, capture, input monitoring
+or new Mach exceptions. Include these system dependencies in the loaded
+closure and FD budget. Require exclusive trusted seat, disabled remote
+access, input injection and untrusted overlays. Abort on loss of focus,
+session switch, unavailable console or uncertain input. End the bounded
+modal loop before harness sends 5, close window, invalidate observers,
+erase exchange buffers after protected copies, drain callbacks and require
+no further event servicing through replacement. No UI right or session
+handle transfers to children. Qualification must exercise focus loss,
+injected and malformed input, residual callbacks, inherited handles,
+denied UI in descendants and clock expiry during transcription. Refuse
+if these premises cannot be established. No interactive fallback.
+
 ## Ownership, time and budgets
 
 Only service creates directories 0700 and empty single-link regular files
@@ -194,12 +232,24 @@ and sidecar checks, using T's O(attempt) for origin and supervision.
 Replace textual inventory with H(4), O(attempt), case[16], Supervisor
 PID u32, spawn tick u64 and success u8=1. Cross-check against original
 24-byte origin, 64-byte custody, 81-byte observed, 48-byte supervision
-and 256-byte harness entry. Keep observed image hashes and 32768-entry
-maximum per control and worker lane. No directory writes by harness.
+and 256-byte harness entry. Require observed fixture and Supervisor
+digests in order. Preserve scripts/build.sh lane layout including its
+1550-byte trailer (3×397 + 3×98 + 57 + 8), zero-fill and count checks.
+Control has 32768 slots and worker 1024, each slot 256 bytes. Require
+exact file lengths 8390158 and 263694 respectively. Inventory is 77
+bytes. Update the generated verifier entry in scripts/build.sh for
+descriptor reads, time origin and envelope checks. Preserve the pure
+oracle and all classification predicates. No directory writes by harness.
 
-Bootstrap and verifier pipes carry raw b frames, each prefixed u16 size,
+Both pipes start with u16 length and R. Embed both public key pins
+and reviewed policy hash in generated trusted role builds before computing
+R. Verify against those pins and both signed bindings to H(R), never
+trust supplied keys alone. Bootstrap and verifier pipes then carry raw
+b frames, each prefixed u16 size,
 in order 4,5,6 and 4,5,7,8 respectively. Cap complete pipe payload at
-8192 bytes. Pre-fill nonblocking with F_SETNOSIGPIPE, require demonstrated
+8192 bytes. R is 767 bytes, T 386, P 80 and Q 642. Messages
+4–8 are 707, 98, 164–4259, 106 and 805 bytes. Maximum complete
+bootstrap and verifier lengths are 5839 and 2493. Pre-fill nonblocking with F_SETNOSIGPIPE, require demonstrated
 capacity, exact write, writer closure before spawn, exact read then EOF.
 No streaming or retries. Supervisor verifies all signatures, grant, release,
 case, inherited bindings and descriptor identities before preparation.
@@ -273,7 +323,7 @@ acceptance, unobserved effect or missing proof blocks the configuration.
 
 | Control | Required negatives and acceptance oracle |
 | --- | --- |
-| Release | Substitute each input, job, ancestor, boot, UID, session, grant or configuration separately. Refuse before authority. Restore exact baseline between mutations. |
+| Release | Substitute R, independent keys, protected pin, each input, job, ancestor, boot, UID, session, grant or configuration separately. Refuse before authority. Restore exact baseline between mutations. |
 | Activation | Count from registration through disposition. Race lookups, lose service before hello, during exchange, idle, custody and each redemption edge. At most one instance, no fallback, no pass on incomplete transfer, unchanged reap. |
 | Authentication | Wrong role, stale image, invalid sender, alternate entry, replay, wrong signature purpose, high-S, length ±1, extra key or FD, each reordered message. Refuse without new authority. |
 | Witness | Concurrent serial, torn row, lost reply, spent rollback, restored disk with fresh challenges, uncertain clock, reused nonce, missing station. No second transfer. Reject memory-clone environments. |

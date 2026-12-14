@@ -21,6 +21,8 @@ identifies an invocation.
 Prioritize a design review of job-bound admission and message-bound
 identity. Require both to have credible public interfaces before reopening
 implementation. Keep the current Gate 2 packet and all denials in force.
+The [controlled deployment and XPC comparison](C5B19_CONTROLLED_LAUNCH.md)
+identifies the remaining decisions before message 1 and at message 4.
 A different role count, extra activation surface or different process
 binding requires a scoped Gates 1–2 decision and affected replay review.
 This report proposes no change to [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md).

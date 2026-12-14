@@ -5,6 +5,8 @@
 [Launch identity research](C5B19_LAUNCH_IDENTITY_RESEARCH.md) **PASSED**
 for the desk studies. Native work remains **BLOCKED**. Resolve job origin
 and per-message sender identity before selecting a revised launch model.
+The [controlled deployment and XPC comparison](C5B19_CONTROLLED_LAUNCH.md)
+identifies the remaining decisions before message 1 and at message 4.
 
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)

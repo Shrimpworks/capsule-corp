@@ -11,6 +11,11 @@ The [independent admission review](C5B19_ADMISSION_REVIEW.md) **PASSED**
 for the paper comparison. Keep the XPC baseline. Require evidence of
 launch origin before considering transport changes.
 
+[Gate 4R](C5B19_GATE4R.md) **PASSED** through R5 for offline analysis
+and independent paper review. R6 owner adoption remains **BLOCKED**.
+Neither exclusive launch nor an independently trusted initiating parent
+has been established. No change to the frozen gates or live authority.
+
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)
 **PASSED**. Gate 4B and 4C acceptance, first-run

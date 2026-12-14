@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/asn1"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"math/big"
 	"os"
@@ -21,13 +22,6 @@ import (
 	"capsule.local/capsule/internal/execution/registrationstate"
 	"capsule.local/capsule/internal/protocol/v0candidate"
 )
-
-// This known answer was produced once by the explicitly authorized local
-// fixture-generation task. Only the public P-256 coordinates and signed
-// envelope are retained; no private key or signer is present in the repository.
-const productionIntegrationPublicXHex = "d5bca91fa7a3f3af865093e3f6f9cf6fb9e21a528c961ce4e1b2742fbfd58660"
-const productionIntegrationPublicYHex = "f8e52aece2aebe079e3cd20bc3a4cf43d8dd6ab05b3de3dda4c9e94b419024f8"
-const productionIntegrationEnvelopeHex = "d2845854a3012603782b6170706c69636174696f6e2f63617073756c652e617070726f76616c2d6772616e742b63626f723b763d30045820854430da1c275d31ff9afa888be6ff420fcc5d955c68470d611d11a8aac5fd2fa058eaac017663617073756c652e617070726f76616c2d6772616e7402000350111111111111111111111111111111110458202222222222222222222222222222222222222222222222222222222222222222055033333333333333333333333333333333065820ef268a0b829adc1ce1307203f4b805f63379954ccf41e8e20a7487b6e5acf241075055555555555555555555555555555555085066666666666666666666666666666666097463617073756c652e706c616e2e617070726f76650a781c63617073756c652e657865637574696f6e2d73757065727669736f720b1a6a6be5800c1a6a6be6ac584028ab827a3338baef1edce5362f8b70b9523436122ef1a2f228978f7da32721851cab905555302628c6642500bf6d73e643ac1f1ecda59d952677f3ee8a6f30b8"
 
 type productionRegistrationIDSequence struct {
 	mu    sync.Mutex
@@ -145,9 +139,13 @@ func integrationWithPair(t *testing.T, loseCommitResponses bool, plan, other []b
 		}
 		return result
 	}
+	var fixture struct{ X, Y, Envelope string }
+	if err := json.Unmarshal(mustRead(t, "../testdata/public-approval.json"), &fixture); err != nil {
+		t.Fatal(err)
+	}
 	var publicKey approvalattempt.ApprovalP256PublicKey
-	copy(publicKey.X[:], decode(productionIntegrationPublicXHex))
-	copy(publicKey.Y[:], decode(productionIntegrationPublicYHex))
+	copy(publicKey.X[:], decode(fixture.X))
+	copy(publicKey.Y[:], decode(fixture.Y))
 	authorization, err := approvalattempt.NewPassiveApprovalKeyAuthorization(
 		publicKey, initial.InstallationID, initial.EpochSequence, initial.EpochDigest,
 		1_785_455_900, 1_785_456_400,
@@ -180,7 +178,7 @@ func integrationWithPair(t *testing.T, loseCommitResponses bool, plan, other []b
 	harness := &productionIntegrationHarness{
 		path: path, clock: clock, store: store, verifier: verifier, backend: backend,
 		registrationA: registrationA, registrationB: registrationB,
-		envelope:    decode(productionIntegrationEnvelopeHex),
+		envelope:    decode(fixture.Envelope),
 		approvalIDs: &approvalIDSequence{next: 1}, attemptIDs: &attemptIDSequence{next: 1},
 		effectIDs: &effectIDSequence{next: 1}, checkpointSeen: make(map[registrationstate.ApprovalAttemptCheckpoint]int),
 	}

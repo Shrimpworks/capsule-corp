@@ -48,10 +48,13 @@ function plan(bytes) {
     createTrustedUserPolicyContext({ wallTimeMs: { trustedDefault: 5_000, ceiling: 10_000 } }),
   );
   if (!resolution.ok) return { refusal: "resolve" };
-  const { source, planInputs } = resolution.resolved;
+  const { source, planInputs, inlineInput } = resolution.resolved;
   const result = constructExecutionPlan(planInputs, bindings);
   if (!result.ok) return { refusal: "construct" };
   return {
+    ...(process.argv[2] === "--custody-v1"
+      ? { input: Buffer.from(inlineInput.exactBytes.bytes).toString("base64") }
+      : {}),
     inlineDigest: Buffer.from(planInputs.inlineInputDigest, "hex").toString("base64"),
     plan: Buffer.from(result.plan.copyExactBytes()).toString("base64"),
     manifest: Buffer.from(source.manifest.exactBytes.bytes).toString("base64"),

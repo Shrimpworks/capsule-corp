@@ -1,8 +1,10 @@
 # Current work plan — independent product work
 
 [Milestone 5](ALPHA_INTEGRATION_ASSESSMENT.md) **PASSED** for integration
-and readiness assessment. The recommended next offline milestone is
-canonical inline-input custody from registration through attempt selection.
+and readiness assessment. [Milestone 6](OFFLINE_INPUT_CUSTODY.md)
+**PASSED** for exact input custody and attempt selection.
+[Milestone 7 preparation](INSTALLATION_TRUST_READINESS.md) **PASSED**.
+Installed evidence and Milestone 7 acceptance remain **BLOCKED**.
 Installed identity evidence and qualifying teardown remain separate gates.
 
 [Gate 4R](C5B19_GATE4R.md) **PASSED** through R6. The maintainer

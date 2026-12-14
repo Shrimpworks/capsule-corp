@@ -11,6 +11,10 @@ See the [combined integration assessment](ALPHA_INTEGRATION_ASSESSMENT.md)
 for the two-fixture walkthrough, remaining production gaps and proposed
 input custody work before any product wiring.
 
+[Offline custody](OFFLINE_INPUT_CUSTODY.md) exercises a single test image
+through attempt selection. It does not change the V0 readback, active
+store, or [installed identity prerequisites](INSTALLATION_TRUST_READINESS.md).
+
 The earlier fake-backend vertical flow remains useful integration work, but it is not a separate
 release milestone and no longer waits on the host Source Validator. The fixed benign owned-guest
 checkpoint is a separate engineering experiment, not product alpha. See the full

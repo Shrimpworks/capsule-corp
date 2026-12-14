@@ -3,7 +3,8 @@
 [Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** for the prospective
 design only at 54c8787 on December 14, 2026. The original verdict below
 is historical for the [reopened premises](C5B19_GATE12_OPTIONS.md).
-Revised Gate 2 acceptance, implementation and execution remain **BLOCKED**.
+[Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** for specification only.
+Successor implementation and execution remain **BLOCKED**.
 
 Date: 2026-09-19. Owner: Capsule maintainer. Gate-1 prospective design review: `PASSED` at reviewed head `5cc312907acbb7a74af009891f1089d4f73f57b0` (independent instance 2 of 3: **Ready**). The parent C5b19 experiment remains `IN_PROGRESS — TRENDING_GOOD`; gates 2–6 and runnable/product admission remain `BLOCKED`. This is a documentation-only decision packet, not implementation or child-run authorization.
 

@@ -24,10 +24,12 @@ authorization, live testing and product admission remain **BLOCKED**.
 - **PASSED** for [Gate 1A and 1B offline feasibility checks](C5B19_GATE1_FEASIBILITY.md).
 - **PASSED** for the isolated lock-entry and writer-transfer corrections.
 - [Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** at 54c8787 for
-  design after dual independent review. Draft the successor Gate 2 packet
-  for one separate custodian and an offline owner witness. Resolve
-  [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md) before implementation.
-  Gate 2 acceptance and execution remain **BLOCKED**. Preserve both offline builds.
+  design after dual independent review. Preserve both offline builds.
+- [Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** at b1cf218 for
+  the successor specification. Resolve [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
+  and obtain separate maintainer authorization
+  for Gate 3 v2 in the archive. Start with passive vectors and simulated
+  effects only. Implementation and live work remain **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

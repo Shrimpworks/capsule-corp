@@ -3,7 +3,9 @@
 [Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** for the prospective
 design only at 54c8787 on December 14, 2026. The original verdict below
 is historical for the [reopened premises](C5B19_GATE12_OPTIONS.md).
-Revised Gate 2 acceptance, implementation and execution remain **BLOCKED**.
+[Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** for specification only.
+Successor implementation and execution remain **BLOCKED**. Prior permissions
+below apply only to the original offline tree.
 
 See the [Gate 4A amendment](#gate-4a-amendment--separate-configuration-decisions) for the later configuration split.
 

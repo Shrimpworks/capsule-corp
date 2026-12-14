@@ -1,7 +1,29 @@
 # C5b19 revised Gate 2 implementation specification
 
-December 14, 2026. **IN_PROGRESS — TRENDING_GOOD** for independent packet review.
+December 14, 2026. **PASSED** for the prospective Gate 2 specification only.
 Owner is the Capsule maintainer. Implementation and live work remain **BLOCKED**.
+
+## Independent Gate 2 review
+
+- Review instance 1 of 3, GPT-6.3 Astra High, **BLOCKED** at 091a16a.
+  Accepted both findings. Revision 0358b53 supplies the release to
+  the verifier with independent key pins, specifies the owner console
+  and reconciles lane sizes with the frozen reader.
+- Review instance 2 of 3, GPT-6.2 Sol High, **BLOCKED** at 0358b53.
+  Accepted all three findings. Revision b1cf218 adds the authenticated
+  writer closure exchange, fixes launch and protected input requirements
+  and separates diagnostic release from combined offline output.
+- Review instance 3 of 3, fresh GPT-6.3 Astra High and GPT-6.1 Sol High,
+  independently reviewed [b1cf218](https://github.com/Shrimpworks/capsule-corp/commit/b1cf21853de968e73290653494f4a593a7ff8496).
+  Both returned **Ready — PASSED**. Accept only the exact packet and
+  inherited documents at that revision for all policy and release hashes.
+  This entry records the outcome without changing the reviewed inputs.
+
+The parent experiment remains **IN_PROGRESS — TRENDING_GOOD**. Before
+implementation require explicit ADR adoption and separate authorization
+for the exact successor. No installed proof or live permission follows.
+Gate 4 must verify actual launch constraints, console and scope confinement,
+service activation and writer disposal, clock behavior and runtime closure.
 
 ## Frozen scope and precedence
 

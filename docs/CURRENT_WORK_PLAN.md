@@ -1,8 +1,8 @@
 # Current work plan — Gate 4
 
 [Gate 3](C5B19_GATE3_HANDOFF.md) is **PASSED** for offline implementation
-through D4. The [Gate 4 review](C5B19_GATE4_REVIEW.md) records the exact
-build, first review and outstanding conditions. First-run authorization,
+through D4. The [Gate 4 remediation report](C5B19_GATE4_REMEDIATION.md) records
+the revised build, independent reviews and outstanding conditions. First-run authorization,
 live testing and product admission remain **BLOCKED**.
 
 ## Recovery and next action
@@ -20,8 +20,8 @@ live testing and product admission remain **BLOCKED**.
   executes and no job output, receipt or execution permission is issued.
 - **Integration — PASSED** at `20efae8` via #422, including #417–421,
   the fast-uri 3.1.9 patch and the fixed public simulation.
-- **Next** address the [Gate 4 findings](C5B19_GATE4_REVIEW.md) and verify
-  the exact resulting bytes before requesting a separate owner decision.
+- **Next** resolve the [Gate 4 decision](C5B19_GATE4_REMEDIATION.md) before
+  any request for first-run permission. Keep both configurations offline.
 
 ## Historical recovery and increment evidence
 

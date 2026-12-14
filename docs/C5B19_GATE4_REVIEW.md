@@ -2,6 +2,9 @@
 
 December 14, 2026 · First independent inspection of the built experiment
 
+See the [remediation and subsequent reviews](C5B19_GATE4_REMEDIATION.md)
+for the current candidate. The findings below describe the original build.
+
 **BLOCKED** for implemented-byte acceptance and first-run authorization.
 [Gate 3 passed](C5B19_GATE3_HANDOFF.md) for offline implementation.
 A fresh GPT-6.3 Astra High review of the linked images and sources found

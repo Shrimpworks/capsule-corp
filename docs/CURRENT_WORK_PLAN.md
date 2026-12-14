@@ -1,9 +1,14 @@
 # Current work plan — independent product work
 
+[Integrated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) **PASSED**
+locally across #423–431. Combined PR review remains open.
+[E1 synthetic readiness](E1_OFFLINE_HANDOFF.md) **PASSED** independent
+review. Establish E1-15 observer feasibility before considering signing.
+
 [Milestone 7 offline design](MILESTONE_7_DESIGN.md) **PASSED**.
 ADR-0050 is Accepted for the custody principle only. The [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md)
-is ungranted. The [draft manifest](E1_READINESS.md) needs a reviewed
-probe revision and a new no-launch evidence plan before any run request. Installed evidence and C3c remain **BLOCKED**.
+is ungranted. The [draft manifest](E1_READINESS.md) still requires a reviewed
+native revision and fresh signed evidence before any run request. Installed evidence and C3c remain **BLOCKED**.
 
 [Milestone 5](ALPHA_INTEGRATION_ASSESSMENT.md) **PASSED** for integration
 and readiness assessment. [Milestone 6](OFFLINE_INPUT_CUSTODY.md)

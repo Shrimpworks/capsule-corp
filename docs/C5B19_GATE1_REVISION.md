@@ -1,7 +1,8 @@
 # C5b19 Gate 1 revision — protected publication and handoff
 
 December 14, 2026. Capsule maintainer owns this prospective decision.
-**BLOCKED** for Gate 1 prospective acceptance after independent review.
+Round one was **BLOCKED**. The [custodian supplement](C5B19_GATE1_CUSTODIAN.md)
+**PASSED** prospective Gate 1 and supersedes conflicting requirements here.
 Gate 2 successor approval, implementation, platform evidence, Gate 4
 admission and execution remain **BLOCKED**.
 

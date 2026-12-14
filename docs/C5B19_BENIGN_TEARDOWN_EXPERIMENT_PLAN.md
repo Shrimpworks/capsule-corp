@@ -13,7 +13,7 @@ Evidence or reason: [C5b16](C5B_TIMING_FAULT_CHECKPOINT.md) found a controlled
 publication delay that exceeded the total teardown bound; [C5b18](C5B18_PASSIVE_SUCCESSOR_SPECIFICATION.md)
 passed a no-effect ordering model; [ADR-0047](adr/0047-prepare-teardown-obligation-before-launch.md)
 is Accepted as architecture only.
-Resolve the [reopened custody decisions](C5B19_GATE12_OPTIONS.md) and Gate 4 review before requesting
+Resolve [successor Gate 2 requirements](C5B19_GATE1_CUSTODIAN.md) and Gate 4 review before requesting
 separate first-run authorization. No live evidence has been collected.
 The [independently reviewed Gate-2 exact packet](C5B19_GATE2_IMPLEMENTATION_PACKET.md)
 was integrated by PR #378. The [Gate 4A amendment](C5B19_GATE2_IMPLEMENTATION_PACKET.md#gate-4a-amendment--separate-configuration-decisions) governs the order below.
@@ -383,9 +383,9 @@ trace and checker output, then restore the exact clean source.
 
 ## Ordered gates and acceptance
 
-**BLOCKED** after [review of the reopened Gate 1 mechanism](C5B19_GATE1_REVISION.md).
+[Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** at 54c8787 for design.
 The original verdicts below are historical for the affected premises.
-Acceptance of their replacements and any new implementation are **BLOCKED**.
+Revised Gate 2 acceptance and any new implementation are **BLOCKED**.
 Gate 3 remains closed for the original offline bytes.
 
 1. **Mechanism review — `PASSED` for the prospective design only at reviewed

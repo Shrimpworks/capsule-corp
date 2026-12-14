@@ -23,10 +23,11 @@ authorization, live testing and product admission remain **BLOCKED**.
   the fast-uri 3.1.9 patch and the fixed public simulation.
 - **PASSED** for [Gate 1A and 1B offline feasibility checks](C5B19_GATE1_FEASIBILITY.md).
 - **PASSED** for the isolated lock-entry and writer-transfer corrections.
-  [Gate 1 revision review](C5B19_GATE1_REVISION.md) is **BLOCKED** on
-  role isolation and an independent grant freshness checkpoint. A material
-  change to the no-service design needs maintainer direction. Preserve
-  the existing process cap, release refusals and both offline configurations.
+- [Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** at 54c8787 for
+  design after dual independent review. Draft the successor Gate 2 packet
+  for one separate custodian and an offline owner witness. Resolve
+  [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md) before implementation.
+  Gate 2 acceptance and execution remain **BLOCKED**. Preserve both offline builds.
 
 ## Historical recovery and increment evidence
 

@@ -1,8 +1,25 @@
 # C5b19 Gate 1 supplement — separate evidence custody
 
-December 14, 2026. **IN_PROGRESS — TRENDING_GOOD** for prospective
-decision review. Owner is the Capsule maintainer. [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
+December 14, 2026. **PASSED** for prospective Gate 1 at
+[54c8787](https://github.com/Shrimpworks/capsule-corp/commit/54c8787a2e179f5e45881c2d68f7452d5879907e). Owner is the Capsule maintainer. [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
 is proposed only. Gate 2, implementation and live admission are **BLOCKED**.
+
+## Independent decision
+
+- Round one, GPT-6.3 Astra High, **BLOCKED** at d769adb on inherited
+  static rights and rollback of the local ledger.
+- Round two, GPT-6.2 Sol High, **BLOCKED** at 1de0ecb. The separate
+  custodian and physical register addressed those premises conditionally.
+  A named lookup after service loss could still activate a second instance.
+- Round three, fresh GPT-6.3 Astra High and GPT-6.1 Sol High, independently
+  **PASSED** the same revision 54c8787 after sections 4 and 5 changed.
+  Accept that design only. This closes the bounded review series.
+
+The parent experiment remains **IN_PROGRESS — TRENDING_GOOD**.
+Next draft the revised [Gate 2 packet](C5B19_GATE2_IMPLEMENTATION_PACKET.md)
+and resolve ADR adoption before implementation. Preserve the frozen
+offline tree. Gate 4B and 4C, release and first-run authority remain
+**BLOCKED**. No installed behavior has been demonstrated by this review.
 
 ## Scope of the change
 

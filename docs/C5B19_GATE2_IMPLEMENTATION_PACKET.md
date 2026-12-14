@@ -1,5 +1,10 @@
 # C5b19 gate-2 exact implementation packet candidate
 
+**IN_PROGRESS — TRENDING_GOOD** on December 14, 2026. The maintainer reopened
+layout, image and grant binding, evidence handoff and inherited limits for [design review](C5B19_GATE12_OPTIONS.md).
+The original verdict below applies to the historical proposal only.
+Revised acceptance and execution remain **BLOCKED**.
+
 See the [Gate 4A amendment](#gate-4a-amendment--separate-configuration-decisions) for the later configuration split.
 
 Date: 2026-09-19. Decision owner: Capsule maintainer. Gate 2: `PASSED`

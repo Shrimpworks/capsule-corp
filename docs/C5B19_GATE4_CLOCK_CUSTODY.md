@@ -106,6 +106,9 @@ The fixture, harness and Supervisor match the prior ordinary pins.
 
 ## Independent review and next decision
 
+The [scoped reopening](C5B19_GATE12_OPTIONS.md) records the subsequent
+comparison and proposed direction.
+
 Review instance 1 of 3. Fresh GPT-6.3 Astra High **PASSED** the ordinary
 clock, generated units, direct wait and descriptor paths at `5efead5`.
 The reviewer independently matched the 20 sources, 37 outputs, 73

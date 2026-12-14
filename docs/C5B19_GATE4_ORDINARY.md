@@ -4,6 +4,9 @@ December 14, 2026. **PASSED** for Gate 4A scope and ordinary offline
 reproduction. **BLOCKED** for Gate 4B acceptance, Gate 4C, live work
 and product admission. [Gate 3](C5B19_GATE3_HANDOFF.md) remains closed.
 
+The [continuous clock and custody assessment](C5B19_GATE4_CLOCK_CUSTODY.md)
+supersedes the clock findings and next steps below.
+
 ## Decision
 
 A fresh GPT-6.3 Astra High reviewer compared the [exact amendment](https://github.com/Shrimpworks/capsule-corp/commit/2f19114b9388df2c226b8417eb80b5b2998cadd7)

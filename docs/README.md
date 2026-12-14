@@ -74,6 +74,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 31. [Gate 4 first review](C5B19_GATE4_REVIEW.md) — original findings
 32. [Gate 4 remediation](C5B19_GATE4_REMEDIATION.md) — corrected build and remaining conditions
 33. [Gate 4 ordinary review](C5B19_GATE4_ORDINARY.md) — split decision and offline reproduction
+34. [Verifier clock and custody](C5B19_GATE4_CLOCK_CUSTODY.md) — ordinary checks and admission blockers
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

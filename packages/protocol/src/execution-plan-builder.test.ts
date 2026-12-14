@@ -609,3 +609,40 @@ function runGoRegistrationHandoff(
   assert.equal(result.status, 0, result.stderr || result.stdout);
   return JSON.parse(result.stdout) as GoRegistrationHandoffResponse;
 }
+
+test("simulate the fixed main.mjs approval and recovery workflow", async (t) => {
+  const plan = constructExecutionPlan(await ordinaryPlanInputs(), ordinaryTrustedBindings());
+  assert.equal(plan.ok, true);
+  if (!plan.ok) return;
+  const proposal = decodeJobProposal(
+    await readFile(new URL("job-proposal/ordinary.json", corpusRoot)),
+  );
+  assert.equal(proposal.ok, true);
+  if (!proposal.ok) return;
+  const run = spawnSync(
+    "go",
+    [
+      "test",
+      "-count=1",
+      "-v",
+      "-run",
+      "^TestSimulatedLifecycle$",
+      "./internal/execution/registeredlifecycle",
+    ],
+    {
+      cwd: fileURLToPath(new URL("../../../", import.meta.url)),
+      encoding: "utf8",
+      env: {
+        ...process.env,
+        CAPSULE_TEST_PLAN: Buffer.from(plan.plan.copyExactBytes()).toString("hex"),
+        CAPSULE_TEST_SOURCE: proposal.proposal.source.files["main.mjs"],
+      },
+      maxBuffer: 1 << 20,
+    },
+  );
+  assert.ifError(run.error);
+  assert.equal(run.status, 0, run.stderr || run.stdout);
+  assert.match(run.stdout, /PASS: TestSimulatedLifecycle/);
+  assert.match(run.stdout, /Simulated cleanup confirmed/);
+  t.diagnostic(run.stdout);
+});

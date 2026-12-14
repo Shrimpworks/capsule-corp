@@ -1,19 +1,30 @@
-# Current work plan
+# Current work plan — Gate 3
 
-Date: 2026-11-13
+[D1 offline oracle](C5B19_D1_OFFLINE_CHECKPOINT.md) and
+[D2 wire, bridge and worker](C5B19_D2_OFFLINE_CHECKPOINT.md) are `PASSED`
+for the accepted synthetic scope. Gate 3 completion is `BLOCKED` on D4 acceptance.
+[D3 control and timing](C5B19_D3_MORNING_REPORT.md) is `PASSED` after
+scoped independent verification. See the [Gate 3 handoff](C5B19_GATE3_HANDOFF.md)
+for D4, current review evidence and remaining decisions.
 
-## Current C5b19 delivery checkpoint
+## Recovery and next action
 
-Gate-3 implementation authorization is `PASSED`; implementation is
-`IN_PROGRESS — TRENDING_BAD` at the reset because repeated partial-validator
-increments have not closed integrated lifecycle or native implementation.
-The [Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) is the authoritative
-remaining-work schedule: **D1 integrated offline oracle; D2 wire/bridge/store;
-D3 native control/clocks/trace; D4 containment/build/Gate-4 handoff**.
-D1 is next. Each has explicit tests, independent review and exit criteria.
-Six of twenty required source paths exist, mostly partially; this is inventory,
-not a completion percentage. Gate 4, child execution and admission remain `BLOCKED`.
-PR #410 was open at reset; this documentation reset is stacked on its branch.
+- **Baseline — PASSED** for the integration of #410, the Go 1.26.12 scan
+  correction in #416 and the four-deliverable reset in #411 at `3347263`.
+  The original guest archive remains **BLOCKED** under
+  [#309](https://github.com/Shrimpworks/capsule-corp/issues/309). Its recorded
+  commit was unavailable in both checked local repositories and on the archive
+  remote. Recovery requires an owner backup or separately authorized replacement.
+- **No-guest workflow — PASSED** for the fixed public test vector.
+  [Run pnpm simulate](DEVELOPMENT.md#simulate-one-proposal-without-a-guest)
+  to check plan custody, projection, one-use approval, interruption, recovery
+  and replay. The two fixture stores share a known answer. No proposal code
+  executes and no job output, receipt or execution permission is issued.
+- **Integration** brings together #417 (simulation), #418 (fast-uri 3.1.9)
+  and #419–421 (offline evidence). The combined dependency audit reported
+  no known findings. Review unrelated dependency upgrades separately.
+- **Next** verify the final pipe cleanup and sanitizer verifier pairing under the [Gate 3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md).
+  Gate 4, child execution and product admission remain **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

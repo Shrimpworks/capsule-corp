@@ -180,3 +180,19 @@ or backend configuration:
 2. Add positive and negative tests.
 3. Add an attack-corpus case where appropriate.
 4. Update the threat model or an ADR if the trust boundary changes.
+
+## Simulate one proposal without a guest
+
+Run `pnpm simulate` after installation. This test builds the protocol package,
+decodes the repository's fixed proposal with a 50-byte `main.mjs` and sends its exact
+plan and source to a Go test. Only the public known answer is accepted.
+The passive authority store retains source and plan for Broker projection.
+The separate durable test store registers the same readback and checks the
+registration ID, sequence and digest against that projection.
+
+The test refuses the public approval on another registration, verifies it
+on the original, simulates lost responses, reopens the store and checks that
+replay converges on one attempt. FakeBackend recovery checks each effect was
+applied once. The cleanup diagnostic reports simulated cleanup only. No proposal
+JavaScript runs, no live signing or installed IPC occurs, and the simulation issues no
+job result, receipt or execution authority.

@@ -2,7 +2,7 @@
 
 [D1 offline oracle](C5B19_D1_OFFLINE_CHECKPOINT.md) and
 [D2 wire, bridge and worker](C5B19_D2_OFFLINE_CHECKPOINT.md) are `PASSED`
-for the accepted synthetic scope. Gate 3 is `IN_PROGRESS — TRENDING_GOOD`.
+for the accepted synthetic scope. Gate 3 completion is `BLOCKED` on D4 acceptance.
 [D3 control and timing](C5B19_D3_MORNING_REPORT.md) is `PASSED` after
 scoped independent verification. See the [Gate 3 handoff](C5B19_GATE3_HANDOFF.md)
 for D4, current review evidence and remaining decisions.
@@ -23,7 +23,7 @@ for D4, current review evidence and remaining decisions.
 - **Integration** brings together #417 (simulation), #418 (fast-uri 3.1.9)
   and #419–421 (offline evidence). The combined dependency audit reported
   no known findings. Review unrelated dependency upgrades separately.
-- **Next** follow the [Gate 3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md).
+- **Next** verify the final pipe cleanup and sanitizer verifier pairing under the [Gate 3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md).
   Gate 4, child execution and product admission remain **BLOCKED**.
 
 ## Historical recovery and increment evidence

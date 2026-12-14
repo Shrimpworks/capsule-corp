@@ -4,12 +4,15 @@
 
 D1, D2 and D3 are **PASSED** for their offline scopes. The
 [D3 acceptance update](C5B19_D3_MORNING_REPORT.md) closes the last
-timestamp findings. D4 is **IN_PROGRESS — TRENDING_GOOD**. Gate 3 acceptance awaits final review.
+timestamp findings. D4 implementation checks **PASSED** offline. Independent D4
+acceptance and Gate 3 completion are **BLOCKED**. The next decision is
+whether to authorize one narrowly scoped independent check of the final
+two corrections. The three-round review limit has been reached.
 
 The implementation is retained in
 [experiment PR 38](https://github.com/Shrimpworks/capsule-experiments/pull/38).
-Review the [exact experiment plan](https://github.com/Shrimpworks/capsule-experiments/blob/d39a50bd849259b03d67f2e1db704d3af286e509/experiments/typed-guest-transport-c5b19-benign-teardown/PLAN.md)
-and [source and image inventory](https://github.com/Shrimpworks/capsule-experiments/blob/d39a50bd849259b03d67f2e1db704d3af286e509/experiments/typed-guest-transport-c5b19-benign-teardown/inputs/ORIGINS.json)
+Review the [exact experiment plan](https://github.com/Shrimpworks/capsule-experiments/blob/8b40c2c3fb5e7be6c7be2ae5a81d67e171cfb0db/experiments/typed-guest-transport-c5b19-benign-teardown/PLAN.md)
+and [source and image inventory](https://github.com/Shrimpworks/capsule-experiments/blob/8b40c2c3fb5e7be6c7be2ae5a81d67e171cfb0db/experiments/typed-guest-transport-c5b19-benign-teardown/inputs/ORIGINS.json)
 together. The product has no experiment imports.
 
 ## Evidence
@@ -34,7 +37,13 @@ together. The product has no experiment imports.
   requires exact build inputs, and distinguishes 46 packaged classifications
   from permission to claim a successful run. The watchdog boundary regression
   failed on the earlier comparison and passed after correction.
-- The third and final review pairs fresh GPT-6.3 Astra High and GPT-6.1 Sol High reviewers.
+- At `d39a50b`, GPT-6.1 Sol High passed the source review and GPT-6.3
+  Astra High found two blockers. The follow-up `8b40c2c` closes the duplicate
+  pipe reader and writer before the oracle takes over, and packages a separate
+  verifier pinned to the instrumented images. Both clean builds matched all
+  42 retained output hashes. These final changes have local verification
+  only. Limit further review to descriptor lifetime, matching image pairs
+  and direct regressions.
 
 ## Gate 4 and later
 

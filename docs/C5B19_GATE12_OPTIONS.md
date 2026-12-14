@@ -99,6 +99,9 @@ would reproduce the old problem there. These are explicit stop conditions.
 
 ## Proposed next checkpoint
 
+The [Gate 1A and 1B results](C5B19_GATE1_FEASIBILITY.md) record the
+subsequent checks. The two custody premises remain **BLOCKED**.
+
 1. **Validate the authority table before coding.** Name the trusted staging
    authority, unprivileged executor, evidence writer and verifier. Specify
    who can create, update, rename, delete and retain handles in each area.

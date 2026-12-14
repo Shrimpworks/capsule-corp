@@ -3,7 +3,8 @@
 **IN_PROGRESS — TRENDING_GOOD** on December 14, 2026. The maintainer reopened
 layout, image and grant binding, evidence handoff and inherited limits for [design review](C5B19_GATE12_OPTIONS.md).
 The original verdict below applies to the historical proposal only.
-Revised acceptance and execution remain **BLOCKED**.
+Revised acceptance and execution remain **BLOCKED**. See the
+[Gate 1 feasibility results](C5B19_GATE1_FEASIBILITY.md).
 
 See the [Gate 4A amendment](#gate-4a-amendment--separate-configuration-decisions) for the later configuration split.
 

@@ -21,10 +21,11 @@ authorization, live testing and product admission remain **BLOCKED**.
   executes and no job output, receipt or execution permission is issued.
 - **Integration — PASSED** at `20efae8` via #422, including #417–421,
   the fast-uri 3.1.9 patch and the fixed public simulation.
-- **IN_PROGRESS — TRENDING_GOOD** for [reopened Gates 1 and 2](C5B19_GATE12_OPTIONS.md).
-  Evaluate separately protected deployment and writable evidence first.
-  Require a lifetime waiter argument and stable inherited limits in parallel.
-  Keep both configurations offline. No successor implementation is approved.
+- **PASSED** for [Gate 1A and 1B offline feasibility checks](C5B19_GATE1_FEASIBILITY.md).
+  Both custody premises remain **BLOCKED**. Continue evaluating option 2.
+  Resolve the lock entry and original writer lifetime in the proposed handoff.
+  Require protected writable evidence and a runtime argument for both parents
+  before successor approval. Keep both configurations offline.
 
 ## Historical recovery and increment evidence
 

@@ -264,3 +264,16 @@ footer.wrap {
     outline: 3px solid Highlight;
   }
 }
+aside:has(#trace:not([hidden])) {
+  position: static;
+}
+#trace {
+  border-top: 1px solid #d6deea;
+}
+#steps {
+  padding-left: 22px;
+}
+#steps li::marker {
+  color: #244aa5;
+  font-weight: 700;
+}

@@ -146,6 +146,10 @@ type previewFlow struct {
 }
 
 func newPreviewFlow(t *testing.T) *previewFlow {
+	return previewFlowWithIDs(t, new(previewIDs))
+}
+
+func previewFlowWithIDs(t *testing.T, ids IdentifierSource) *previewFlow {
 	t.Helper()
 	if !*offlinePreview {
 		t.Skip("pnpm preview builds the TypeScript planner first")
@@ -176,7 +180,7 @@ func newPreviewFlow(t *testing.T) *previewFlow {
 	allowed := previewRoles{roles, second}
 	store := &FixedStore{}
 	s := passiveProductSupervisor()
-	facade, err := NewFacade(store, allowed, new(previewIDs), s)
+	facade, err := NewFacade(store, allowed, ids, s)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -226,7 +230,27 @@ func (r PreviewRecord) ResolvedRoleBindingBytes() []byte { return r.RoleBindingB
 // PreviewRecords drives the private adapter without changing product visibility.
 func PreviewRecords(t *testing.T) (SupervisorContext, []PreviewRecord) {
 	t.Helper()
-	f := newPreviewFlow(t)
+	return previewRecords(t, newPreviewFlow(t))
+}
+
+type walkthroughIDs byte
+
+func (n *walkthroughIDs) NewRegistrationID(context.Context) (v0.RegistrationID, error) {
+	var id v0.RegistrationID
+	for i := range id {
+		id[i] = byte(*n)
+	}
+	*n++
+	return id, nil
+}
+
+// WalkthroughRecords uses the public envelope's fixed registration sequence.
+func WalkthroughRecords(t *testing.T) (SupervisorContext, []PreviewRecord) {
+	ids := walkthroughIDs(0x33)
+	return previewRecords(t, previewFlowWithIDs(t, &ids))
+}
+
+func previewRecords(t *testing.T, f *previewFlow) (SupervisorContext, []PreviewRecord) {
 	var records []PreviewRecord
 	for i, raw := range [][]byte{f.ordinary, f.alternate} {
 		reply, err := f.submit(t.Context(), raw)

@@ -190,6 +190,13 @@ switching proposals cancel a pending review. Reload for a new simulation.
 The page never signs, sends, saves or runs a proposal. See the
 [offline review contract](OFFLINE_APPROVAL_EXPERIENCE.md).
 
+## Follow a simulated attempt offline
+
+Run `pnpm walkthrough` and open `dist/offline-attempt.html` directly.
+Choose **Start review** and **Simulate approval** on each proposal.
+Compare the [recorded recovery and refusal](OFFLINE_ATTEMPT.md).
+All checks run at build time with public fixtures and a no-guest backend.
+
 ## Preview two proposals offline
 
 Run `pnpm preview` after installation. The test builds the TypeScript planner

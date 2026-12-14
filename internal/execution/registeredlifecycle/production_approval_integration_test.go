@@ -47,6 +47,7 @@ func (source *productionRegistrationIDSequence) NewRegistrationID(context.Contex
 }
 
 type productionIntegrationHarness struct {
+	beforeRecovery func(approvalattempt.AttemptID, *registrationstate.ApprovalAttemptComponent, *registrationstate.FixedFileStoreV1)
 	path           string
 	clock          *testClock
 	store          *registrationstate.FixedFileStore
@@ -86,6 +87,11 @@ func newProductionIntegrationHarness(t *testing.T, loseCommitResponses bool) *pr
 
 func integrationWithPlan(t *testing.T, loseCommitResponses bool, plan []byte) *productionIntegrationHarness {
 	t.Helper()
+	return integrationWithPair(t, loseCommitResponses, plan, mustRead(t, "../../../schemas/conformance/v0/execution-plan/expires-one-second.cbor"), ordinaryBindings())
+}
+
+func integrationWithPair(t *testing.T, loseCommitResponses bool, plan, other []byte, otherRoles v0candidate.ExecutionPlanRoleBindings) *productionIntegrationHarness {
+	t.Helper()
 	path := filepath.Join(t.TempDir(), "supervisor-state.json")
 	initial := registrationstate.InitialState{
 		InstallationID:           repeated16[v0candidate.InstallationID](0x11),
@@ -110,23 +116,23 @@ func integrationWithPlan(t *testing.T, loseCommitResponses bool, plan []byte) *p
 	if err != nil {
 		t.Fatal(err)
 	}
-	register := func(path string, raw []byte) v0candidate.PlanRegistration {
+	register := func(path string, raw []byte, roles v0candidate.ExecutionPlanRoleBindings) v0candidate.PlanRegistration {
 		issued, registerErr := registrations.RegisterPlan(
 			context.Background(),
 			registrationstate.AuthenticatedCallContext{
 				Authenticated: true, Role: registrationstate.CallerDaemon,
 				Purpose: registrationstate.RegisterPlanPurpose,
 			},
-			raw, ordinaryBindings(),
+			raw, roles,
 		)
 		if registerErr != nil {
 			t.Fatalf("register %s: %v", path, registerErr)
 		}
 		return issued.View()
 	}
-	registrationA := register(ordinaryPlanPath, plan)
-	const other = "../../../schemas/conformance/v0/execution-plan/expires-one-second.cbor"
-	registrationB := register(other, mustRead(t, other))
+	registrationA := register(ordinaryPlanPath, plan, ordinaryBindings())
+
+	registrationB := register("alternate", other, otherRoles)
 	if registrationA.PlanDigest != v0candidate.ExecutionPlanDigest(sha256.Sum256(mustRead(t, ordinaryPlanPath))) ||
 		registrationA.PlanDigest == registrationB.PlanDigest {
 		t.Fatal("production integration plans did not retain distinct exact-byte digests")
@@ -347,7 +353,7 @@ func TestProductionVerifiedApprovalCommitAndRestartConvergeBeforeFakeEffects(t *
 	exerciseRecovery(t, newProductionIntegrationHarness(t, true))
 }
 
-func exerciseRecovery(t *testing.T, harness *productionIntegrationHarness) {
+func exerciseRecovery(t *testing.T, harness *productionIntegrationHarness) (approvalattempt.AttemptID, *registrationstate.ApprovalAttemptComponent, *registrationstate.FixedFileStoreV1) {
 	t.Helper()
 	lowS, highS := productionSignatureForms(t, harness.envelope)
 	_, err := harness.attempts.SubmitApproval(
@@ -505,6 +511,9 @@ func exerciseRecovery(t *testing.T, harness *productionIntegrationHarness) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if harness.beforeRecovery != nil {
+		harness.beforeRecovery(attemptID, restartedAttempts, reopenedV1)
+	}
 	recovered, err := restartedLifecycle.Recover(context.Background(), attemptID)
 	if err != nil || recovered.State != StateDestroyed || recovered.CleanupRequired ||
 		recovered.AttemptID != attemptID || harness.backend.CreatesGuest() {
@@ -525,6 +534,7 @@ func exerciseRecovery(t *testing.T, harness *productionIntegrationHarness) {
 			t.Fatalf("terminal replay redrove %s", operation)
 		}
 	}
+	return attemptID, restartedAttempts, reopenedV1
 }
 
 // This test joins two passive stores using an identical public known answer.

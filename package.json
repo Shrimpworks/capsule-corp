@@ -9,6 +9,7 @@
     "node": ">=22.22.0"
   },
   "scripts": {
+    "walkthrough": "pnpm --filter @capsule-corp/protocol build && node scripts/review/build.mjs --walkthrough",
     "review:offline": "pnpm --filter @capsule-corp/protocol build && node scripts/review/build.mjs",
     "preview": "pnpm --filter @capsule-corp/protocol build && pnpm preview:built",
     "preview:built": "go test -count=1 -v -run ^TestOfflinePreview ./internal/execution/authorityplane -args -offline-preview",

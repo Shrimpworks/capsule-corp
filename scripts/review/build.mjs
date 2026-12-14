@@ -16,10 +16,63 @@ export function renderBundle(raw) {
   ) {
     throw new Error("Unexpected offline projections");
   }
+  return page(raw, false);
+}
+
+export function generateWalkthrough() {
+  const run = (name, pkg, marker, input) => {
+    const args = ["test", "-count=1", "-v", "-run", `^${name}$`, `./internal/execution/${pkg}`];
+    if (!input) args.push("-args", "-offline-preview");
+    const output = execFileSync("go", args, {
+      cwd: root,
+      encoding: "utf8",
+      maxBuffer: 65536,
+      timeout: 120000,
+      env: { ...process.env, CAPSULE_TEST_WALKTHROUGH: input },
+    });
+    const records = output.split(/\r?\n/).filter((line) => line.startsWith(`${marker} `));
+    if (records.length !== 1) throw new Error("Expected a single walkthrough record");
+    const encoded = records[0].slice(marker.length + 1);
+    if (!encoded || Buffer.from(encoded, "base64").toString("base64") !== encoded)
+      throw new Error("Invalid walkthrough encoding");
+    return encoded;
+  };
+  const pair = run("TestOfflineAttemptInput", "authorityplane", "OFFLINE_INPUT_V1");
+  return renderWalkthrough(
+    Buffer.from(
+      run("TestOfflineWalkthrough", "registeredlifecycle", "OFFLINE_ATTEMPT_V1", pair),
+      "base64",
+    ),
+  );
+}
+
+export function renderWalkthrough(raw) {
+  if (
+    createHash("sha256").update(raw).digest("hex") !==
+    "1ea87c98b8283eae706ee11fcd8457763a86a17663200e2a56f2ef676c783810"
+  )
+    throw new Error("Unexpected walkthrough");
+  return page(raw, true);
+}
+
+function page(raw, walkthrough) {
   const app = local("app.mjs").replaceAll("\r\n", "\n");
   const style = local("review.css").replaceAll("\r\n", "\n");
-  const script = `${app}\nmount(JSON.parse(atob("${raw.toString("base64")}")));\n`;
+  const script = walkthrough
+    ? `${app}\nconst report=JSON.parse(atob("${raw.toString("base64")}"));\nmount(report.Views,report);\n`
+    : `${app}\nmount(JSON.parse(atob("${raw.toString("base64")}")));\n`;
   return local("template.html")
+    .replace("<!--TRACE-->", walkthrough ? local("trace.html") : "")
+    .replace(
+      "Offline approval review",
+      walkthrough ? "Offline attempt walkthrough" : "Offline approval review",
+    )
+    .replace(
+      "Explore what the Broker would show.",
+      walkthrough
+        ? "Simulate approval to reveal a precomputed recovery trace or refusal."
+        : "Explore what the Broker would show.",
+    )
     .replace("SCRIPT_HASH", sha(script))
     .replace("STYLE_HASH", sha(style))
     .replace("/*STYLE_CONTENT*/", () => style)
@@ -47,11 +100,13 @@ export function generate() {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const html = generate();
+  const walkthrough = process.argv[2] === "--walkthrough";
+  if (process.argv.length !== (walkthrough ? 3 : 2)) throw new Error("Unexpected arguments");
+  const html = walkthrough ? generateWalkthrough() : generate();
   const dir = new URL("dist/", root);
   mkdirSync(dir, { recursive: true });
   const temp = new URL(`.review-${process.pid}.tmp`, dir);
-  const file = new URL("offline-review.html", dir);
+  const file = new URL(walkthrough ? "offline-attempt.html" : "offline-review.html", dir);
   writeFileSync(temp, html, { flag: "wx" });
   renameSync(temp, file);
   console.log("Open the offline simulation locally", fileURLToPath(file));

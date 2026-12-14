@@ -92,7 +92,42 @@ function showProjection(view) {
   field("Ineligibility", view.ApprovalIneligibilityCode);
 }
 
-export function mount(views) {
+// Only a terminal practice approval selects precomputed evidence.
+export function walkthroughSteps(view, status, report) {
+  if (status !== "approve") return [];
+  const matches = (v) =>
+    v.RegistrationIDHex === view.RegistrationIDHex && v.PlanDigestHex === view.PlanDigestHex;
+  if (matches(report.Views[1]))
+    return [
+      "Approval refused. The public signature belongs to proposal 01. No attempt was created for proposal 02.",
+    ];
+  if (!matches(report.Views[0])) throw new Error("Unknown registration");
+  return [
+    "One approval consumed. After two lost replies the same attempt was recovered by ID.",
+    "Early completion refused. Recovery resumed after the lifecycle record and the first fake operation lost their replies.",
+    `Each simulated operation applied once: ${report.Operations.join(" → ")}.`,
+    "Cleanup confirmed. A synthetic JSON result was committed last. Reopening after a lost reply recovered the same completion. A changed result was refused.",
+  ];
+}
+
+function showWalkthrough(view, status, report) {
+  const steps = walkthroughSteps(view, status, report);
+  const list = byId("steps");
+  list.replaceChildren();
+  for (const text of steps) {
+    const li = document.createElement("li");
+    li.textContent = text;
+    list.append(li);
+  }
+  const completed = steps.length > 1;
+  byId("evidence").hidden = !completed;
+  byId("attempt").textContent = completed ? report.Attempt : "";
+  byId("completion").textContent = completed ? report.Completion : "";
+  byId("trace").hidden = steps.length === 0;
+  byId("traceTitle").textContent = completed ? "Simulated completion" : "No attempt";
+}
+
+export function mount(views, report) {
   const choices = [...document.querySelectorAll("#choices button")];
   const sessions = views.map((view) => reviewSession(view, Date.now));
   let selected = 0;
@@ -123,6 +158,7 @@ export function mount(views) {
     const message = ready ? "Ready to review" : pending ? "Review in progress" : outcomes[status];
     const heading = byId("status");
     if (heading.textContent !== message) heading.textContent = message;
+    if (report && !pending) showWalkthrough(views[selected], status, report);
     byId("final").hidden = ready || pending;
     if (
       focus ||

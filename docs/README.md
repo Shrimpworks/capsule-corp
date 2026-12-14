@@ -87,6 +87,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 44. [Product work after Gate 4R](PRODUCT_WORK_AFTER_GATE4R.md) — offline submission and Broker preview recommendation
 45. [Milestone 1](OFFLINE_BROKER_PREVIEW.md) — offline submission through Broker preview
 46. [Milestone 2](OFFLINE_APPROVAL_EXPERIENCE.md) — offline approval experience
+47. [Milestone 3](OFFLINE_ATTEMPT.md) — simulated attempt, completion and recovery
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

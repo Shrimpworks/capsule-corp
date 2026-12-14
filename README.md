@@ -183,6 +183,9 @@ Run `pnpm review:offline` and open `dist/offline-review.html` to
 [practice an approval decision](docs/DEVELOPMENT.md#practice-an-approval-decision-offline)
 without signing or executing anything.
 
+Run `pnpm walkthrough` and open `dist/offline-attempt.html` to follow a
+[simulated attempt through recovery](docs/OFFLINE_ATTEMPT.md).
+
 See [Development](docs/DEVELOPMENT.md). Before publishing or transferring the repository, follow
 the [GitHub repository setup checklist](docs/REPOSITORY_SETUP.md).
 

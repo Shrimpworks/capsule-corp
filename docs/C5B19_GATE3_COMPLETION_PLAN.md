@@ -79,9 +79,10 @@ packages may be small; a new helper is not automatically a new public milestone.
 
 ### D1 — Integrated offline oracle and finite scenario corpus
 
-Status: `IN_PROGRESS — TRENDING_GOOD` for reusable foundations and the now-bounded
-integration target; acceptance remains open. Dependency: existing frozen packet
-and audited helpers. This is the next highest-priority deliverable.
+[D1 offline checkpoint](C5B19_D1_OFFLINE_CHECKPOINT.md) records the corrected
+candidate and finite scenario results. Synthetic verification is `PASSED`.
+Independent acceptance is `BLOCKED` pending review of the timing correction.
+Keep D2 on hold until D1 acceptance.
 
 Owns `tests/model_test.go`, `tests/oracle.go`, `tests/oracle_test.go`: one bounded,
 read-only input contract and independent verdict for a complete supplied attempt,

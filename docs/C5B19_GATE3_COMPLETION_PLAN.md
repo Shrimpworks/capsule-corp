@@ -5,15 +5,15 @@ Date: 2026-11-13. Owner: Brain orchestrator.
 This reset replaces the open-ended sequence of public validation micro-slices with
 four deliverables for the existing [frozen Gate-2 packet](C5B19_GATE2_IMPLEMENTATION_PACKET.md).
 It changes scheduling and acceptance reporting, not architecture, ABI, dependencies
-or execution authority. The earlier parser and correspondence work remains useful;
-it has not yet produced a complete experiment or an integrated evidence verdict.
+or execution authority. D1 now supplies the integrated offline verdict. The native experiment
+remains incomplete.
 
 ## Status and evidence boundary
 
 | Scope | Work status | Meaning / next action |
 | --- | --- | --- |
 | Gate-3 owner implementation authorization | `PASSED` | Existing implementation-only authority for the integrated exact packet; no new authorization is claimed here. |
-| Implementation under that authority | `IN_PROGRESS — TRENDING_BAD` at reset | Useful partial checks, but repeated fragmentation left lifecycle integration and all native components unfinished. Execute D1–D4 against their exits; revise trend when integrated evidence demonstrates progress. |
+| Implementation under that authority | `IN_PROGRESS — TRENDING_GOOD` | D1 and D2 accepted after independent review. D3 simulations passed. Independent D3 acceptance and D4 are outstanding. |
 | Gate 4 implemented-byte review and first-run authorization | `BLOCKED` | Depends on the complete candidate and independent actual-byte review, then a separate owner first-run decision. |
 | Gates 5–6, child execution and product admission | `BLOCKED` | No fixture has been run by this reset; this plan grants no run or product authority. |
 
@@ -32,11 +32,11 @@ retains exact source/test anchors; the [requirements audit](../.planning/c5b19-g
 maps packet obligations and review-reopening conditions. The graph did not cover
 the archive; immutable Git tree and source reads establish this map.
 
-## Implemented, partial and missing
+## Historical inventory at reset
 
-There are **six present and fourteen absent paths** in the packet's twenty-path
-manifest. This is file inventory, not a completion percentage. Only `go.mod` is
-complete for its narrow declaration role; none of D1–D4 is complete.
+At reset there were **six present and fourteen absent paths** in the packet's twenty-path
+manifest. This is file inventory, not a completion percentage. Only `go.mod` was
+complete for its narrow declaration role; none of D1–D4 was complete.
 All paths below are relative to the pinned experiment directory.
 
 | Required paths | Assessment | Delivery owner |
@@ -79,9 +79,11 @@ packages may be small; a new helper is not automatically a new public milestone.
 
 ### D1 — Integrated offline oracle and finite scenario corpus
 
-Status: `IN_PROGRESS — TRENDING_GOOD` for reusable foundations and the now-bounded
-integration target; acceptance remains open. Dependency: existing frozen packet
-and audited helpers. This is the next highest-priority deliverable.
+`PASSED` at [`b69950d`](https://github.com/Shrimpworks/capsule-experiments/commit/b69950dae787d73642bb345c6b5484babc5d51d7)
+after independent review 5 returned Ready. The
+[D1 offline checkpoint](C5B19_D1_OFFLINE_CHECKPOINT.md) records acceptance,
+the timing and start/cancel corrections, verification and scope limits.
+Native behavior and standalone packaging remain open.
 
 Owns `tests/model_test.go`, `tests/oracle.go`, `tests/oracle_test.go`: one bounded,
 read-only input contract and independent verdict for a complete supplied attempt,
@@ -114,9 +116,10 @@ not credited here. All process and store effects in these tests are simulated.
 
 ### D2 — Frozen wire, bridge and sole-worker durable implementation
 
-Status: `BLOCKED` for acceptance on D1's byte/state contract. Owns the six D2 paths
-in the inventory; depends on D1 conformance vectors. Internal implementation can
-proceed once those contracts are fixed; acceptance includes their integration.
+`PASSED` at [`b470951`](https://github.com/Shrimpworks/capsule-experiments/commit/b470951d6f4d55f95d561547a4d8df5a2ae00af8)
+after independent review 2. See the [D2 checkpoint](C5B19_D2_OFFLINE_CHECKPOINT.md)
+for the six source paths, simulated coverage, review correction and limits.
+The live store path was compiled only.
 
 Exit criteria:
 
@@ -138,7 +141,13 @@ Worker transport integration belongs to D3; full linked-byte admission belongs t
 
 ### D3 — Native control, clocks and trace production
 
-Status: `BLOCKED` for acceptance on D1 oracle/corpus and D2 worker contract. Owns
+D1 and D2 prerequisites are `PASSED`. D3 simulation is `PASSED` on
+[`8d4fa7e`](https://github.com/Shrimpworks/capsule-experiments/commit/8d4fa7e8ee3958d348acf7440cf1f4bca7d8bc0d).
+Independent acceptance is `BLOCKED`. Both reviewers in the final round
+found timing issues. The corrected bytes have local regression evidence.
+The three-round review cap is exhausted. See the
+[morning report](C5B19_D3_MORNING_REPORT.md) for the decision and reproduction.
+D3 owns
 `inputs/supervisor.c`, `inputs/clock.h`, `inputs/clock.c` and native worker plumbing.
 
 Exit criteria:

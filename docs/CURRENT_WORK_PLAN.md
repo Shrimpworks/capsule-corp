@@ -1,4 +1,13 @@
-# Current work plan
+# Current work plan — Gate 3
+
+**D1 — `PASSED`** after independent review 5. The
+[acceptance record](C5B19_D1_OFFLINE_CHECKPOINT.md) supersedes earlier D1
+status and next steps below. Gate 3 is `IN_PROGRESS — TRENDING_GOOD`.
+D2 is next. Verify the frozen wire formats, bridge and single storage worker
+against the accepted offline corpus using simulated effects. Gate 4, fixture
+execution and product admission remain `BLOCKED`.
+
+## Earlier planning checkpoints
 
 Date: 2026-11-13
 

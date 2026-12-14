@@ -58,10 +58,10 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
     review/authorization gates before any runnable experiment
 
 25. [C5b19 Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) — implemented/partial/
-    missing inventory, four remaining deliverables, measurable exits and child-run gate
+    missing inventory, four planned deliverables, measurable exits and child-run gate
 
 26. [C5b19 D1 offline checkpoint](C5B19_D1_OFFLINE_CHECKPOINT.md) — synthetic scenarios,
-    timing correction, independent review status and reproduction instructions
+    timing and admission corrections, independent acceptance and reproduction instructions
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

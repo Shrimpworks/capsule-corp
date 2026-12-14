@@ -1,10 +1,13 @@
 # C5b19 D1 offline checkpoint
 
-D1 synthetic verification is `PASSED` on the corrected revision. Independent
-acceptance is `BLOCKED` pending fresh review of the material timing correction.
-Gate 3 implementation remains `IN_PROGRESS — TRENDING_BAD` under the
-[completion plan](C5B19_GATE3_COMPLETION_PLAN.md). D2 is on hold. Gate 4,
-child execution and product admission remain `BLOCKED`.
+**D1 — `PASSED`** for the integrated offline checker and finite synthetic
+corpus at `b69950dae787d73642bb345c6b5484babc5d51d7`.
+The orchestrator accepts the exact [archive revision](https://github.com/Shrimpworks/capsule-experiments/commit/b69950dae787d73642bb345c6b5484babc5d51d7)
+after independent review 5 of 6 returned **Ready**. The remaining review
+pass was unnecessary. Gate 3 implementation is `IN_PROGRESS — TRENDING_GOOD`
+under the [completion plan](C5B19_GATE3_COMPLETION_PLAN.md). D2 may now
+use this contract for conformance tests. D2–D4 remain outstanding.
+Gate 4, child execution and product admission remain `BLOCKED`.
 
 ## Independent review and disposition
 
@@ -23,9 +26,30 @@ at blocked A–C and dropped D, independently isolating 1,000 ms force and
 one millisecond) now match expectations. The combined verdict flags a breach.
 Inspect the supplied ticks to distinguish the two bounds.
 
+Pass 4 confirmed the timing correction and returned `BLOCKED` on
+`6785afd2a6d1a3929bf240fdf5114e0a998ca385`.
+**P1 disposition — Accept.** The initial cancellation test coincided with
+reply application. An isolated run with an earlier reply returned ordinary
+cleanup for a start and cancellation at the same tick. Under the
+[experiment plan](C5B19_BENIGN_TEARDOWN_EXPERIMENT_PLAN.md), D1 now treats
+that ambiguous tie conservatively. Control sequence orders observations but
+cannot establish when cancellation became available. The finite checker
+rejects the tie without changing the native packet. In
+`TestAdmissionCancellationTie`, identity settles at tick 100, admission
+occurs at 101, and cancellation at 101 fails while 102 succeeds.
+
+Pass 5 returned **Ready** with no actionable findings. The reviewer checked
+the five changed paths since the partial implementation, both corrections,
+the implementation hashes and the names, verdicts, size and digest of the
+23 decoded captures. The independent Go tests, race tests, vet and build
+passed. The implementation task separately replayed all 23 negative inputs
+and reran all 18 selected mutants at the accepted revision. The reviewer did
+not repeat those two exercises. No native scheduling, storage or custody
+claim follows from these results.
+
 ## Offline D1 evidence
 
-The [candidate source](https://github.com/Shrimpworks/capsule-experiments/tree/6785afd2a6d1a3929bf240fdf5114e0a998ca385/experiments/typed-guest-transport-c5b19-benign-teardown)
+The [accepted source](https://github.com/Shrimpworks/capsule-experiments/tree/b69950dae787d73642bb345c6b5484babc5d51d7/experiments/typed-guest-transport-c5b19-benign-teardown)
 is the continuation of the partial checker at `74b1e7e` in
 [archive PR #38](https://github.com/Shrimpworks/capsule-experiments/pull/38).
 Only the synthetic Go tests and offline checker ran. No fixture executable, guest, native
@@ -71,10 +95,10 @@ go vet ./...
 go build ./...
 ```
 
-These four checks passed on the candidate. Initial tests failed before the new
+These four checks passed on the accepted revision. Initial tests failed before the new
 verdict types existed. The expanded tests then exposed acceptance of a reply
 before setup expiry was latched, an impossible early control receipt relative
-to the configured worker delay, and same-tick cancellation behind admission.
+to the configured worker delay, and same-tick cancellation behind reply application.
 All three are regression cases.
 
 The 23 raw captures are a gzip-compressed, base64-encoded JSON map in
@@ -89,5 +113,6 @@ The recorded second edit removed that guard and the test failed. This
 is selected mutation evidence, with no exhaustive coverage claim.
 
 The archive's `d1_v1` source hashes apply to the pass 3 candidate.
-`d1_review_correction` records the corrected source hashes and regression.
+`d1_review_correction` records the pass 4 source hashes and timing regression.
+`d1_admission_correction` records the pass 5 hashes and isolated admission test.
 Replay and mutation checks were repeated after the correction.

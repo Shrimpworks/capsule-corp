@@ -7,6 +7,9 @@ for the desk studies. Native work remains **BLOCKED**. Resolve job origin
 and per-message sender identity before selecting a revised launch model.
 The [controlled deployment and XPC comparison](C5B19_CONTROLLED_LAUNCH.md)
 identifies the remaining decisions before message 1 and at message 4.
+The [independent admission review](C5B19_ADMISSION_REVIEW.md) **PASSED**
+for the paper comparison. Keep the XPC baseline. Require evidence of
+launch origin before considering transport changes.
 
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)

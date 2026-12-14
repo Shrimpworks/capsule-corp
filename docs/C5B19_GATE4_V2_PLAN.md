@@ -14,6 +14,9 @@ The [read-only investigation](C5B19_LAUNCH_IDENTITY_RESEARCH.md)
 Resolve job origin and message identity before proposing a native candidate.
 The [controlled deployment and XPC comparison](C5B19_CONTROLLED_LAUNCH.md)
 identifies the remaining decisions before message 1 and at message 4.
+The [independent admission review](C5B19_ADMISSION_REVIEW.md) **PASSED**
+for the paper comparison. Keep the XPC baseline. Require evidence of
+launch origin before considering transport changes.
 The baseline below retains the signed launch constraints in the
 [reviewed specification](https://github.com/Shrimpworks/capsule-corp/blob/b1cf21853de968e73290653494f4a593a7ff8496/docs/C5B19_GATE2_SUCCESSOR.md#role-enforcement).
 A single mismatch in how the platform identifies a launcher across exec

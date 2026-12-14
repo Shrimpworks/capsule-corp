@@ -69,6 +69,9 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 28. [Overnight recovery plan](C5B19_OVERNIGHT_PLAN.md) — D3 priorities, stop
     conditions and morning handoff
 
+29. [D3 morning report](C5B19_D3_MORNING_REPORT.md) — simulation results,
+    independent findings, timing corrections and acceptance decision
+
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.
 

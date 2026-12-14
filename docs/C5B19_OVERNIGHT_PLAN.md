@@ -1,5 +1,8 @@
 # Capsule overnight recovery plan
 
+For the outcome see the [D3 morning report](C5B19_D3_MORNING_REPORT.md).
+The work window below is the original plan. All review rounds have been used.
+
 Use one eight-hour work window. Times are elapsed from kickoff. This is a
 sequence of work and decision points, with no scheduled start or live-run
 authority. Record the actual start and finish in America/Toronto time in

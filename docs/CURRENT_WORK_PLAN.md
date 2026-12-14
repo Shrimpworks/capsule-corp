@@ -3,9 +3,11 @@
 [D1 offline oracle](C5B19_D1_OFFLINE_CHECKPOINT.md) and
 [D2 wire, bridge and worker](C5B19_D2_OFFLINE_CHECKPOINT.md) are `PASSED`
 for the accepted synthetic scope. Gate 3 is `IN_PROGRESS — TRENDING_GOOD`.
-The [overnight plan](C5B19_OVERNIGHT_PLAN.md) starts D3 with simulated control
-and D1 evidence replay. These decisions supersede earlier next steps below.
-Gate 4, fixture execution and product admission remain `BLOCKED`.
+The [D3 morning report](C5B19_D3_MORNING_REPORT.md) supersedes the
+[overnight plan](C5B19_OVERNIGHT_PLAN.md). D3 simulation is `PASSED` for
+125 histories. Independent acceptance is `BLOCKED` after three review rounds.
+The final timing fixes are verified locally. Keep D4, Gate 4, fixture
+execution and product admission `BLOCKED` pending their respective gates.
 
 ## Earlier planning checkpoints
 

@@ -72,6 +72,8 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 29. [D3 morning report](C5B19_D3_MORNING_REPORT.md) — simulation results,
     independent findings, timing corrections and acceptance decision
 
+30. [Gate 3 handoff](C5B19_GATE3_HANDOFF.md) — offline acceptance and remaining decisions
+
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.
 

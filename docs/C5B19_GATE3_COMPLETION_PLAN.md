@@ -13,7 +13,7 @@ remains incomplete.
 | Scope | Work status | Meaning / next action |
 | --- | --- | --- |
 | Gate-3 owner implementation authorization | `PASSED` | Existing implementation-only authority for the integrated exact packet; no new authorization is claimed here. |
-| Implementation under that authority | `IN_PROGRESS — TRENDING_GOOD` | D1 and D2 accepted after independent review. D3 simulations passed. Independent D3 acceptance and D4 are outstanding. |
+| Implementation under that authority | `IN_PROGRESS — TRENDING_GOOD` | D1 through D3 accepted offline. D4 review is outstanding. |
 | Gate 4 implemented-byte review and first-run authorization | `BLOCKED` | Depends on the complete candidate and independent actual-byte review, then a separate owner first-run decision. |
 | Gates 5–6, child execution and product admission | `BLOCKED` | No fixture has been run by this reset; this plan grants no run or product authority. |
 
@@ -143,9 +143,7 @@ Worker transport integration belongs to D3; full linked-byte admission belongs t
 
 D1 and D2 prerequisites are `PASSED`. D3 simulation is `PASSED` on
 [`8d4fa7e`](https://github.com/Shrimpworks/capsule-experiments/commit/8d4fa7e8ee3958d348acf7440cf1f4bca7d8bc0d).
-Independent acceptance is `BLOCKED`. Both reviewers in the final round
-found timing issues. The corrected bytes have local regression evidence.
-The three-round review cap is exhausted. See the
+Independent acceptance is `PASSED` after scoped verification. See the
 [morning report](C5B19_D3_MORNING_REPORT.md) for the decision and reproduction.
 D3 owns
 `inputs/supervisor.c`, `inputs/clock.h`, `inputs/clock.c` and native worker plumbing.
@@ -176,7 +174,7 @@ and inspectable implementation, not actual native custody or timing.
 
 ### D4 — Containment, build closure and Gate-4 handoff
 
-Status: `BLOCKED` on D1–D3 completion. Owns fixture/harness/scripts/provenance paths
+Status: `IN_PROGRESS — TRENDING_GOOD` after D1–D3 acceptance. Owns fixture/harness/scripts/provenance paths
 and integrates all twenty manifest entries, generated headers and executables.
 
 Exit criteria:

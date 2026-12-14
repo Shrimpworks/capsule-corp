@@ -2,6 +2,20 @@
 
 December 14, 2026 · America/Toronto · Started 00:06
 
+## Acceptance update
+
+**D3 — PASSED** for offline simulation at
+[8d4fa7e](https://github.com/Shrimpworks/capsule-experiments/commit/8d4fa7e8ee3958d348acf7440cf1f4bca7d8bc0d).
+A fresh GPT-6.3 Astra High reviewer verified the corrected timestamps and
+regressions. The fatal service tick was 24000101 after setup at 24000100.
+Preparation and pre-spawn ingress at 100 and 101 yielded stop ticks 101 and
+102 respectively. Neither case spawned. Exact setup remained timely and the
+next tick was late. All 125 histories and 14 mutation rejections matched.
+This closes the scoped follow-up to the overnight rounds. Live custody and
+timing remain untested.
+
+## Historical morning decision
+
 **D3 simulation — `PASSED`. Independent acceptance — `BLOCKED`.**
 Gate 3 remains `IN_PROGRESS — TRENDING_GOOD`. Both final reviewers found
 issues at `18c99bd`. The corrections at `8d4fa7e` passed local verification

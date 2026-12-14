@@ -3,15 +3,9 @@
 [D1 offline oracle](C5B19_D1_OFFLINE_CHECKPOINT.md) and
 [D2 wire, bridge and worker](C5B19_D2_OFFLINE_CHECKPOINT.md) are `PASSED`
 for the accepted synthetic scope. Gate 3 is `IN_PROGRESS — TRENDING_GOOD`.
-The [D3 morning report](C5B19_D3_MORNING_REPORT.md) supersedes the
-[overnight plan](C5B19_OVERNIGHT_PLAN.md). D3 simulation is `PASSED` for
-125 histories. Independent acceptance is `BLOCKED` after three review rounds.
-The final timing fixes are verified locally. Keep D4, Gate 4, fixture
-execution and product admission `BLOCKED` pending their respective gates.
-
-## Earlier planning checkpoints
-
-Date: 2026-12-13
+[D3 control and timing](C5B19_D3_MORNING_REPORT.md) is `PASSED` after
+scoped independent verification. See the [Gate 3 handoff](C5B19_GATE3_HANDOFF.md)
+for D4, current review evidence and remaining decisions.
 
 ## Recovery and next action
 
@@ -26,21 +20,11 @@ Date: 2026-12-13
   to check plan custody, projection, one-use approval, interruption, recovery
   and replay. The two fixture stores share a known answer. No proposal code
   executes and no job output, receipt or execution permission is issued.
-- **D1 — IN_PROGRESS — TRENDING_GOOD** for the
-  [offline integration checkpoint](https://github.com/Shrimpworks/capsule-experiments/blob/74b1e7eae2d5ba558a35aae021c10f7000c63172/experiments/typed-guest-transport-c5b19-benign-teardown/PLAN.md#d1-offline-integration-checkpoint-december-13-2026)
-  in draft archive PR #38. The checker now joins synthetic preparation refusal,
-  wall stop and cancellation before or after start. Review caught a missing
-  live observation before the signal latch. The corrected tests require it
-  and check terminal status independently.
-- **Next** extend the same D1 checker through pending identity publication
-  during stop and same-tick stop/reply ordering. Retain fault, timing,
-  readiness, capacity and restoration cases before seeking D1 acceptance.
-  Keep these experiments separate from the application simulation.
-
-The [Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) governs D1–D4.
-Gate 3 remains **IN_PROGRESS — TRENDING_BAD** against the reset until the
-integrated deliverables meet their exits. First-run review, child execution,
-installed execution and product admission remain **BLOCKED**.
+- **Integration** brings together #417 (simulation), #418 (fast-uri 3.1.9)
+  and #419–421 (offline evidence). The combined dependency audit reported
+  no known findings. Review unrelated dependency upgrades separately.
+- **Next** follow the [Gate 3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md).
+  Gate 4, child execution and product admission remain **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

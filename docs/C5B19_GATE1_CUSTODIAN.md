@@ -75,8 +75,8 @@ Use a private, experiment-only XPC contract with kernel code requirements
 and message-derived audit-token identity checked both ways. Bind the
 exact image, installation, epoch, role and session to each connection.
 No PID, UID, pathname or bootstrap name alone authenticates. Only the
-enrolled harness can request preflight. Only the exact replacement
-verifier can request readback. Deny the Supervisor, fixture, stale
+original enrolled harness can request preflight and later redeem its
+one-use readback. The replacement verifier makes no service calls. Deny the Supervisor, fixture, stale
 versions, duplicates and other methods. No generic file operations,
 caller-supplied paths, arbitrary descriptors or changes to product IPC.
 Gate 2 must bind bounded typed messages, peer checks and rights inventory.
@@ -180,42 +180,76 @@ preparation clock and one pending operation. No new timers or deadline
 resets. Audit any added Foundation initializers and callbacks as part
 of the Supervisor runtime. End all access on shutdown.
 
-Quiesce the preflight connection before Supervisor creation. Retain no
-outgoing call, asynchronous delivery obligation or service right in
-descendants. The custodian passively retains its own anchors and volatile
-session. No request from either parent until custody ends. Loss of the
-custodian cannot delay a stop or invalidate the existing duty to reap.
-A restarted service cannot restore pending authority or certify results.
+### 4. Original instance only
 
-### 4. Retirement and readback
+Round two identified a second activation risk on named verifier lookup.
+Allow a single named bootstrap at preflight, solely to obtain the
+authenticated original service's anonymous listener endpoint. Bind that
+listener to this harness and the service's volatile instance challenge.
+Drain and invalidate the named connection before the witness request.
+Never resume an interrupted connection. Require a deployment with no
+automatic relaunch, retries, queued activation or replacement on loss,
+including during bootstrap. A second instance even if it refuses is a
+qualification failure. If the platform cannot enforce this, stop.
 
-After clean exact reap, channel shutdown and evidence finalization,
-the harness closes all remaining writers. Replace it using SETEXEC,
-close-by-default, null standard streams and a single bounded, sealed,
-read-only handoff on stdin carrying the attempt and one-use readback
-challenge. Issue this secret during preflight to the harness alone.
-No directory stdin or working-directory lookup. The verifier inherits
-no writable evidence, token or service session. No supervisor or
-fixture can initiate retirement. Direct verifier launch cannot supply
-the exact replacement identity plus the secret.
+Use only direct connections to that listener for the ceremony and
+readback (SDK xpc/connection.h, anonymous listener and
+xpc_connection_create_from_endpoint). Recheck both original audit
+identities, instance challenges and phase on every message. The planned
+readback connection is a distinct phase, never a resumed grant.
+Quiesce and cancel preflight traffic before Supervisor creation. Only
+the harness retains the opaque endpoint and private readback nonce.
+No pending callbacks, calls, service rights in descendants or Mach
+rights transfer across replacement. The custodian passively retains
+anchors and volatile state. No service interaction during custody.
+Death, expiry or interruption loses verification without lookup,
+retry or interference with stop, shutdown or authoritative reap.
 
-The original custodian authenticates the replacement, same unreused PID and original kernel process birth identity
-across exec (revalidate the new image and audit token separately), dedicated role and challenge, consumes readback once and
-requires authoritative reap, exhaustive closure, worker shutdown and
-no outstanding writable access. It checks all bound identities, owner
-metadata, no candidate, no extra links or occupants, fixed sizes and
-record structure. The service alone creates and syncs record.digest from
-the closed record at this point. The verifier recomputes it. Retire by exclusive rename of the same attempt directory
-within the protected parent, preserving both subdirectories. Sync and
-recheck identities. Return only newly opened read-only descriptors for
-the exact eleven logical entries in round one, plus authenticated
-inventory and status. The verifier independently checks types, access
-modes, membership, identities and all trace, timing and custody evidence.
-An owner file alone proves no lock or shutdown. No service verdict can
-produce a pass. Keep the nine-second continuous verifier budget, covering
-the readback. Ambiguous, late or interrupted steps preserve evidence
-under the actual name, deny success and never retry. Manual outcomes
-never obtain a successful snapshot. Retain existing containment duties.
+### 5. Retirement and readback
+
+Only after clean exact reap, worker and channel shutdown, evidence
+finalization and exhaustive writer closure may the authenticated
+harness attest those conditions to the original custodian. Require
+all transfer and message copies accounted for, no pending writes,
+writable mappings or remaining writers at either end. Verify this
+property of both pinned programs in qualification. Begin the continuous
+nine-second budget immediately at final closure, before any readback.
+Include connection, response, replacement, loader and verification.
+Bound waits by remaining time and resample through final decision.
+Never reset at verifier entry. Preserve all earlier timing limits.
+
+Consume the original readback nonce once before retirement. Reject
+any missing condition, manual outcome or uncertain custody. The service
+checks all bound identities, owner metadata, no candidate, no extra
+links or occupants, fixed sizes and record structure. It alone creates,
+syncs and closes record.digest over the closed record. Exclusively
+rename the same attempt directory within the protected parent, preserving
+both subdirectories. Sync and recheck identities. Freeze mutation through
+last read, including by service code with static access. Return only
+eleven newly opened read-only descriptors for the round-one inventory
+and a purpose-signed manifest binding each role, identity, size and hash,
+exact membership, status, original witnessed request and receipt, both
+instances, process birth identity, nonce and budget origin. No further
+requests. Loss before complete validated transfer denies success.
+Preserve evidence under the actual name on any failure. Never retry.
+
+Drain and drop all service rights. Replace the harness by SETEXEC
+with close-by-default, null outputs, eleven fixed read-only slots and
+a bounded prefilled read-only stdin pipe sealed by writer closure for
+the signed handoff. No directory, bookmark, writable evidence or service
+session crosses exec. Require trusted replacement-only launch, continuous
+kernel birth identity and same unreused PID, checking the new image and
+launch constraints independently. Refuse standalone entry and replay.
+Verifier checks pinned signatures, witness and session bindings, clock,
+inventory, descriptor modes, types, identities, hashes, record.digest
+and all original trace, timing and custody requirements independently.
+No service verdict or owner file proves success. Retain containment duties.
+
+Gate 2 must recalculate descriptor headroom including message copies,
+pipe capacity and exec slots. Gate 4 must force original loss and idle
+expiry before and during redemption, count activations from bootstrap,
+prove no named fallback or inherited rights, preserved evidence and
+unaffected reap, and reject duplicate, partial, stale and late handoffs.
 
 ## Qualification and stopping rules
 

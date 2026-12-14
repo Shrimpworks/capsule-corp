@@ -22,6 +22,10 @@ checkpoint is a separate engineering experiment, not product alpha. See the full
 integration of submission, planning, registration and review. The
 installed boundaries below remain **BLOCKED**.
 
+[Milestone 2](OFFLINE_APPROVAL_EXPERIENCE.md) **PASSED** for local
+practice with the two public projections. The browser is outside the
+trusted approval boundary. Native UI and signing remain **BLOCKED**.
+
 ## What exists and what is missing
 
 | Stage | Retained contract or mechanic | Scoped status | Missing product boundary |

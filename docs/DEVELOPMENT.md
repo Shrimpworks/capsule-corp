@@ -181,6 +181,15 @@ or backend configuration:
 3. Add an attack-corpus case where appropriate.
 4. Update the threat model or an ADR if the trust boundary changes.
 
+## Practice an approval decision offline
+
+Run `pnpm review:offline` and open `dist/offline-review.html` directly.
+Compare the two public proposals and select **Start review**. Practice
+approval, decline, cancellation or expiry. Escape, losing focus and
+switching proposals cancel a pending review. Reload for a new simulation.
+The page never signs, sends, saves or runs a proposal. See the
+[offline review contract](OFFLINE_APPROVAL_EXPERIENCE.md).
+
 ## Preview two proposals offline
 
 Run `pnpm preview` after installation. The test builds the TypeScript planner

@@ -14,6 +14,11 @@ Installed CLI authentication, live approval and execution remain outside
 that scope. Internal alpha is **IN_PROGRESS — TRENDING_GOOD**.
 Installed authentication, product admission and live work remain **BLOCKED**.
 
+[Milestone 2](OFFLINE_APPROVAL_EXPERIENCE.md) **PASSED** through A6
+for the offline approval experience. Run `pnpm review:offline` and open
+`dist/offline-review.html` locally. Simulated decisions stay in the page.
+Product user presence, signing and execution remain **BLOCKED**.
+
 [Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
 Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)
 **PASSED**. Gate 4B and 4C acceptance, first-run

@@ -1,0 +1,266 @@
+* {
+  box-sizing: border-box;
+}
+body [hidden] {
+  display: none;
+}
+body {
+  margin: 0;
+  background: #f4f6fa;
+  color: #18283f;
+  font:
+    16px / 1.55 system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+header {
+  background: #fff;
+  border-bottom: 1px solid #d6deea;
+}
+.bar,
+.row,
+#choices {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.bar {
+  min-height: 76px;
+  padding: 12px 0;
+}
+.bar strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.mark {
+  display: inline-block;
+  width: 30px;
+  height: 16px;
+  border: 3px solid #234bb7;
+  border-radius: 20px;
+  transform: rotate(-40deg);
+  background: linear-gradient(90deg, #234bb7 50%, white 50%);
+}
+.tag,
+.kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #1e509c;
+}
+.tag {
+  padding: 6px 12px;
+  background: #eaf1ff;
+  border-radius: 8px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+h1 {
+  margin: 38px 0 10px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+h2 {
+  font-size: 22px;
+  margin: 0;
+}
+h3 {
+  font-size: 18px;
+  margin: 24px 0 6px;
+}
+p,
+.row span,
+footer,
+li {
+  color: #43546b;
+}
+p {
+  margin: 8px 0 16px;
+}
+.intro {
+  font-size: 17px;
+}
+#choices {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 24px 0 18px;
+}
+button,
+summary {
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  color: #234bb7;
+}
+button {
+  border: 1px solid #8494ad;
+  background: white;
+  border-radius: 9px;
+  min-height: 46px;
+  padding: 9px 17px;
+}
+button:hover {
+  background: #edf3ff;
+}
+button[aria-pressed="true"],
+.primary {
+  color: white;
+  background: #244bb6;
+  border-color: #244bb6;
+}
+.primary:hover {
+  background: #14378f;
+}
+:focus-visible,
+#status:focus,
+#failure:focus {
+  outline: 3px solid #a3490c;
+  outline-offset: 4px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.panel {
+  background: white;
+  border: 1px solid #d6deea;
+  border-radius: 16px;
+  padding: clamp(16px, 2.4vw, 28px);
+  min-width: 0;
+}
+section + section {
+  margin-top: 18px;
+}
+pre,
+code,
+:where(#facts dd) {
+  font:
+    14px / 1.65 ui-monospace,
+    monospace;
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+  padding: 20px;
+  border-radius: 10px;
+  background: #13233d;
+  color: #d8f6ee;
+  margin: 18px 0 10px;
+}
+pre + p,
+.row span,
+footer {
+  font-size: 14px;
+}
+dl {
+  margin: 16px 0;
+}
+dt {
+  font-weight: 650;
+  margin-top: 12px;
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.limits {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 24px;
+}
+.limits dt {
+  margin: 0;
+}
+.notice,
+#final,
+#failure {
+  padding: 16px;
+  background: #fff4df;
+  color: #613d06;
+  border-radius: 10px;
+}
+.notice p {
+  color: inherit;
+  margin: 4px 0 10px;
+}
+aside {
+  position: sticky;
+  top: 14px;
+  box-shadow: 0 8px 30px #17284709;
+}
+aside h2 {
+  margin: 12px 0;
+}
+aside button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+.subtle {
+  border-color: transparent;
+  text-decoration: underline;
+}
+#clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+li + li {
+  margin-top: 10px;
+}
+ul {
+  padding-left: 22px;
+  margin-bottom: 0;
+}
+summary {
+  padding: 14px 0;
+  border-top: 1px solid #d6deea;
+}
+footer.wrap {
+  padding: 28px 0;
+}
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    position: static;
+  }
+}
+@media (max-width: 520px) {
+  .limits {
+    display: block;
+  }
+  .limits dt {
+    margin-top: 12px;
+  }
+  #choices button {
+    padding: 8px 10px;
+  }
+}
+@media (max-height: 710px) {
+  aside {
+    position: static;
+  }
+}
+@media (forced-colors: active) {
+  button[aria-pressed="true"] {
+    outline: 3px solid Highlight;
+  }
+}

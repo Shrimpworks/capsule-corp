@@ -1,5 +1,11 @@
 # Development
 
+Start with the [active product slice](CURRENT_WORK_PLAN.md#m11-product-delivery).
+After installing dependencies, run `pnpm rehearse` for the existing offline
+baseline. Open the printed file only after success. The recorded walkthrough
+is separate from the integration checks. Neither requires identity setup,
+a signing key or a guest.
+
 For a sequenced fresh-machine walkthrough (including Apple identity/credential setup and a
 machine-loss recovery drill), see
 [Development machine setup and recovery](DEV_MACHINE_SETUP_AND_RECOVERY.md). This page remains the

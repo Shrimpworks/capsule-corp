@@ -1,5 +1,8 @@
 # Documentation
 
+Start with [what to build next](CURRENT_WORK_PLAN.md#m11-product-delivery)
+and [what works today](STATUS_LANGUAGE.md#current-workstream-dashboard).
+
 Capsule is a security boundary under design. Read these documents before changing protocol,
 policy, execution, identity, content, runtimes, backends, updates, or evidence:
 
@@ -51,8 +54,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 22. [Public-key approval to FakeBackend integration](APPROVAL_FAKE_LIFECYCLE_INTEGRATION.md) —
     unwired public-fixture verification, durable one-attempt creation, response-loss/restart
     convergence, and `AttemptID`-only no-guest fake lifecycle evidence
-23. [Current work plan](CURRENT_WORK_PLAN.md) — reconciled merged baseline, dependency graph,
-    Codex/Claude/ChatGPT task groups, blockers, and the next orchestration checkpoint
+23. [Current work plan](CURRENT_WORK_PLAN.md) — product priorities, acceptance criteria, blockers and historical assignments
 24. [C5b19 benign teardown experiment plan](C5B19_BENIGN_TEARDOWN_EXPERIMENT_PLAN.md) —
     bounded fault matrix and review gates
 

@@ -33,6 +33,14 @@ exact fixtures or targets, and authorized environment. Recommended framing:
 
 ## Start here
 
+For product work, start with [the current implementation priority](docs/CURRENT_WORK_PLAN.md#m11-product-delivery)
+and [workstream status](docs/STATUS_LANGUAGE.md#current-workstream-dashboard).
+Use the current plan to choose the next user-visible change. Identify which
+capability a missing prerequisite blocks and continue independent work.
+Keep inactive controls unavailable. Report what changed for the owner,
+what was verified and what remains blocked. A planning entry grants no
+permission for live work.
+
 Read these documents before changing behavior:
 
 1. `docs/PROJECT.md`

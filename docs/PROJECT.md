@@ -11,8 +11,12 @@ The task—not the container, VM, shell, or development environment—is the pub
 
 ## Current status
 
-Capsule is an architecture and buildable scaffold. It does not yet implement the intended security
-boundary and must not be used to execute hostile code without another trusted sandbox.
+Capsule is a pre-alpha scaffold with an offline workflow on public fixtures.
+The [current implementation plan](CURRENT_WORK_PLAN.md#m11-product-delivery)
+prioritizes a native macOS application and a local draft CLI. The existing
+daemon and SDK provide read-only diagnostics. The MCP tool catalog does
+not run tasks. Native review, trusted approval and guest execution are
+unavailable in the product. Do not rely on Capsule to isolate hostile code.
 
 Current work uses the [canonical status language](STATUS_LANGUAGE.md). In short: the passive
 single-file `.mjs` foundation, bounded Oxc parser/process selection, no-guest Supervisor lifecycle,

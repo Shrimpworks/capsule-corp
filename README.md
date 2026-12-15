@@ -176,6 +176,20 @@ pnpm install
 make ci
 ```
 
+Run `pnpm preview` to [preview two fixed proposals offline](docs/DEVELOPMENT.md#preview-two-proposals-offline).
+The test stops before approval and never runs the proposed JavaScript.
+
+Run `pnpm review:offline` and open `dist/offline-review.html` to
+[practice an approval decision](docs/DEVELOPMENT.md#practice-an-approval-decision-offline)
+without signing or executing anything.
+
+Run `pnpm custody` to verify [exact input custody](docs/OFFLINE_INPUT_CUSTODY.md)
+through attempt selection on two public proposals, without running either.
+
+Run `pnpm walkthrough` and open `dist/offline-attempt.html` to follow a
+[simulated attempt through recovery](docs/OFFLINE_ATTEMPT.md).
+Select **Inspect outcome** to compare the [result, unsigned receipt preview and audit trail](docs/OFFLINE_RESULTS.md) with a failed recovery.
+
 See [Development](docs/DEVELOPMENT.md). Before publishing or transferring the repository, follow
 the [GitHub repository setup checklist](docs/REPOSITORY_SETUP.md).
 

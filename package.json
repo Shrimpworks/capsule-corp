@@ -9,6 +9,12 @@
     "node": ">=22.22.0"
   },
   "scripts": {
+    "custody": "pnpm --filter @capsule-corp/protocol build && pnpm custody:built",
+    "custody:built": "go test -count=1 -v -run ^TestOfflineCustody$ ./internal/execution/registrationstate -args -offline-custody",
+    "walkthrough": "pnpm --filter @capsule-corp/protocol build && node scripts/review/build.mjs --walkthrough",
+    "review:offline": "pnpm --filter @capsule-corp/protocol build && node scripts/review/build.mjs",
+    "preview": "pnpm --filter @capsule-corp/protocol build && pnpm preview:built",
+    "preview:built": "go test -count=1 -v -run ^TestOfflinePreview ./internal/execution/authorityplane -args -offline-preview",
     "simulate": "pnpm --filter @capsule-corp/protocol build && node --test --test-name-pattern=^simulate packages/protocol/dist/execution-plan-builder.test.js",
     "audit:dependencies": "pnpm audit --audit-level high",
     "build": "pnpm --recursive build",
@@ -28,7 +34,7 @@
     "verify:adrs": "node scripts/verify-adr-index.mjs",
     "verify:schemas": "node scripts/verify-schemas.mjs && node scripts/verify-cddl-fixtures.mjs && node scripts/generate-contract-conformance-fixtures.mjs --check && node scripts/generate-authority-plane-conformance.mjs --check && node scripts/verify-authority-plane-conformance.mjs && node scripts/generate-authenticated-local-ipc-conformance.mjs --check && node scripts/verify-authenticated-local-ipc-conformance.mjs && node scripts/verify-contract-conformance.mjs && node scripts/generate-typescript-approved-byte-conformance.mjs --check && node scripts/generate-i2b-bootstrap-conformance.mjs --check && node scripts/generate-macos-i2b2-profile.mjs --check && node scripts/generate-typed-guest-transport-fixtures.mjs --check && node scripts/verify-typed-guest-transport-fixtures.mjs && node scripts/verify-field-authority-manifest.mjs",
     "check:built": "pnpm --recursive check",
-    "test:built": "pnpm --recursive test:built && node --test scripts/*.test.mjs && node scripts/verify-control-evidence-matrix.mjs && node scripts/verify-typed-guest-transport-fixtures.mjs && pnpm verify:i2b-bootstrap",
+    "test:built": "pnpm --recursive test:built && pnpm preview:built && pnpm custody:built && node --test scripts/*.test.mjs && node scripts/verify-control-evidence-matrix.mjs && node scripts/verify-typed-guest-transport-fixtures.mjs && pnpm verify:i2b-bootstrap",
     "verify:jsdoc": "node scripts/verify-exported-jsdoc.mjs"
   },
   "devDependencies": {

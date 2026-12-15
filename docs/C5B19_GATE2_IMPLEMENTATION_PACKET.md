@@ -1,5 +1,14 @@
 # C5b19 gate-2 exact implementation packet candidate
 
+[Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** for the prospective
+design only at 54c8787 on December 14, 2026. The original verdict below
+is historical for the [reopened premises](C5B19_GATE12_OPTIONS.md).
+[Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** for specification only.
+[Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) records the offline outcome. Execution remains **BLOCKED**. Prior permissions
+below apply only to the original offline tree.
+
+See the [Gate 4A amendment](#gate-4a-amendment--separate-configuration-decisions) for the later configuration split.
+
 Date: 2026-09-19. Decision owner: Capsule maintainer. Gate 2: `PASSED`
 for prospective design only at exact reviewed head
 `e7b68c57d59abe66c68d849473e21fe74f4e31b7`; parent workstream:
@@ -465,6 +474,59 @@ restarted/rounded clock or premature terminal release. Independent oracle must
 kill each relevant mutant and retain its failing raw trace. Run only fixed
 finite cases; a true suspend/wake or Supervisor-restart probe is **excluded**
 from first run because it needs a separately reviewed containment packet.
+
+## Gate 4A amendment — separate configuration decisions
+
+December 14, 2026. **PASSED** for planning after independent GPT-6.3 Astra
+High review of [2f19114](https://github.com/Shrimpworks/capsule-corp/commit/2f19114b9388df2c226b8417eb80b5b2998cadd7). The owner approved this direction for offline work only.
+This amendment reopens the scheduling and evidence dependency in the
+run matrix above and the [experiment plan](C5B19_BENIGN_TEARDOWN_EXPERIMENT_PLAN.md).
+All other Gate 1 and Gate 2 requirements stand. No permission to run follows from acceptance.
+
+The first three Gate 4 reviews found that the sanitizer runtime initializes
+before the fixture alarm and has additional subprocess and waiter paths.
+Ordinary admission need not depend on resolving a library that is absent
+from the exact ordinary images. Establish absence from those images and
+their dependency closure. A filename or a build option alone is insufficient.
+
+| Decision | Evidence and dependency |
+| --- | --- |
+| 4A, scope | An independent reviewer checks this amendment against Gates 1–2, including retained matrix coverage, evidence separation and fail-closed authorization. Record the exact reviewed project commit and decision. |
+| 4B, ordinary | After 4A, build and test only the ordinary configuration offline from a pinned tree without needing a sanitizer library or artifact. Independently review exact source, generated units, runtime, host and images under the criteria below. |
+| 4C, diagnostic | Separately review the instrumented C images, matching verifier, sanitizer runtime identity, initializers, signal interposition, diagnostics, subprocesses and pre-alarm containment. Keep compile-only until every common criterion also holds. |
+| 5A, first ordinary attempt | Requires 4A and 4B acceptance, integration of the reviewed packet, and a separate explicit owner grant. Only the zero-delay normal case, one attempt in one fresh owned directory. No sanitizer dependency, retry or expansion. |
+| 5B, remaining evidence | Requires a reviewed 5A result and explicit finite campaign authorization per configuration. Instrumented attempts also require 4C. Preserve the original matrix, all negative cases, mutants and clean second-directory reproduction for each applicable configuration. |
+| 6, conclusion | Report each configuration separately. Missing diagnostic evidence remains outstanding. A change to supported configurations requires explicit packet reconsideration. No full conclusion while required evidence is missing. |
+
+### Common requirements for 4B and 4C
+
+- Freeze the exact source revision, approved host and toolchain, flags,
+  generated sources, linked runtimes, image hashes, matching verifier and
+  test results per configuration. Keep reviewed artifacts and disposable
+  roots separate. Refuse mixed, missing, changed or extra inputs. Never
+  fall back to another configuration. No selection through the run or
+  execution interfaces. A combined offline build may still support
+  diagnostics. Its output directory is never an approved deployment.
+- Independently establish loaded executable identity, continuous exclusive
+  ownership, immutable deployment, descriptor allowlists, sole same-parent
+  waiters, default SIGCHLD without automatic reaping, worker isolation,
+  storage-independent stop, clock bounds, evidence integrity and cleanup.
+  Review all prior open findings including the two final corrections at
+  [0bf4f96](https://github.com/Shrimpworks/capsule-experiments/commit/0bf4f96f50ece3fc901602c11a8479a983a283d9).
+  Offline tests must use simulated effects. Neither passing tests nor
+  owner consent substitutes for actual-byte review.
+- Keep the exact process tree, one-attempt caps, timing limits, authority,
+  transport and source manifest. A shared change invalidates affected
+  decisions in both configurations. Re-review changed bytes, including any
+  release mechanism, before requesting permission. A new helper, authority,
+  process tree, host or ABI reopens the original gates.
+- A grant must bind the reviewed configuration and packet, source and
+  executable digests, runtime and host, exact directory, case and attempt
+  budget, time limits, expected child count, evidence and cleanup. Refuse
+  absent, stale, reused or mismatched grants before any child path.
+  Stop on unexpected behavior or uncertainty and preserve evidence.
+  Never transfer a grant or a result between configurations. Neither
+  configuration admits guest execution or product use.
 
 ## Gate-2 review questions and stop rules
 

@@ -1,0 +1,21 @@
+<section id="trace" class="panel" hidden aria-labelledby="traceTitle">
+<div class="row"><div class="kicker" id="auditLabel">Recorded simulation</div>
+<fieldset id="copies" aria-label="Compare recovery tests">
+<button type="button" id="original" aria-pressed="true">Original record</button>
+<button type="button" id="damaged" aria-pressed="false">Damaged copy</button>
+</fieldset></div>
+<h2 id="traceTitle" tabindex="-1" aria-live="polite">Simulation outcome</h2>
+<p id="disposition"></p>
+<div class="audit-layout">
+<section><h3>Audit trail</h3><ol id="steps"></ol></section>
+<section id="evidence" hidden>
+<h3>Synthetic result</h3>
+<pre><code id="result"></code></pre>
+<p id="size"></p>
+<h3>Unsigned receipt preview</h3>
+<p>Registration, plan and source manifest matched the Broker review during the test build. There is no signed Supervisor transcript or verifiable execution receipt.</p>
+<dl id="bindings"></dl>
+</section>
+</div>
+<p class="notice">Public test evidence only. No guest, runner or submitted code ran. Digests identify fixture bytes and cannot authenticate this page.</p>
+</section>

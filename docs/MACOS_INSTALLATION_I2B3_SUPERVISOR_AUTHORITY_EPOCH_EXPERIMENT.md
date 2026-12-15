@@ -90,6 +90,11 @@ profiles remain outside Git. No bundle or Coordinator was launched, and no conta
 service, Keychain item, LocalAuthentication prompt, root/store, runtime, backend, VM, or guest was
 accessed.
 
+**December 14 qualification.** The historical result stands as reported.
+The [receipt reconciliation](E1_READINESS.md) found an incomplete
+entitlement digest and no retained launchable signed tree. Exact new
+input matching remains **BLOCKED**. No prior permission carries forward.
+
 ## Frozen identities and packet contents
 
 E0 uses authority sequence one and these exact candidate identifiers from Proposed ADR-0045:

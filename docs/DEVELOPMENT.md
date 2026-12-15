@@ -181,6 +181,39 @@ or backend configuration:
 3. Add an attack-corpus case where appropriate.
 4. Update the threat model or an ADR if the trust boundary changes.
 
+## Practice an approval decision offline
+
+Run `pnpm review:offline` and open `dist/offline-review.html` directly.
+Compare the two public proposals and select **Start review**. Practice
+approval, decline, cancellation or expiry. Escape, losing focus and
+switching proposals cancel a pending review. Reload for a new simulation.
+The page never signs, sends, saves or runs a proposal. See the
+[offline review contract](OFFLINE_APPROVAL_EXPERIENCE.md).
+
+## Follow a simulated attempt offline
+
+Run `pnpm walkthrough` and open `dist/offline-attempt.html` directly.
+Choose **Start review** and **Simulate approval** on each proposal.
+Compare the [recorded recovery and refusal](OFFLINE_ATTEMPT.md).
+All checks run at build time with public fixtures and a no-guest backend.
+Select **Inspect outcome**. For proposal 01, compare **Original record**
+with **Damaged copy**. See [offline results](OFFLINE_RESULTS.md).
+
+## Preview two proposals offline
+
+Run `pnpm preview` after installation. The test builds the TypeScript planner
+and sends two fixed public proposals through simulated submission, atomic
+registration and separate Broker fetch. Look for two **SIMULATED REVIEW ONLY**
+sections with distinct plan and input digests, escaped source and the same
+resolved limits for each.
+The second source includes a less-than sign displayed as `\x3c`. The tests
+also show refusals, restoration and a lost response followed by a fresh retry.
+
+This command accepts no user proposal. The Go test starts a fixed Node
+helper over an internal pipe. No submitted JavaScript runs. There is no
+installed peer, trusted UI, signature, approval, attempt or receipt.
+See [Milestone 1](OFFLINE_BROKER_PREVIEW.md) for the evidence boundary.
+
 ## Simulate one proposal without a guest
 
 Run `pnpm simulate` after installation. This test builds the protocol package,

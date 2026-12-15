@@ -54,11 +54,9 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 23. [Current work plan](CURRENT_WORK_PLAN.md) — reconciled merged baseline, dependency graph,
     Codex/Claude/ChatGPT task groups, blockers, and the next orchestration checkpoint
 24. [C5b19 benign teardown experiment plan](C5B19_BENIGN_TEARDOWN_EXPERIMENT_PLAN.md) —
-    documentation-only proposed Supervisor stop/custody mechanism, bounded fault matrix, and
-    review/authorization gates before any runnable experiment
+    bounded fault matrix and review gates
 
-25. [C5b19 Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) — implemented/partial/
-    missing inventory, four planned deliverables, measurable exits and child-run gate
+25. [C5b19 Gate-3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md) — scope and acceptance criteria
 
 26. [C5b19 D1 offline checkpoint](C5B19_D1_OFFLINE_CHECKPOINT.md) — synthetic scenarios,
     timing and admission corrections, independent acceptance and reproduction instructions
@@ -72,7 +70,33 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 29. [D3 morning report](C5B19_D3_MORNING_REPORT.md) — simulation results,
     independent findings, timing corrections and acceptance decision
 
-30. [Gate 3 handoff](C5B19_GATE3_HANDOFF.md) — offline acceptance and remaining decisions
+30. [Gate 3 handoff](C5B19_GATE3_HANDOFF.md) — scoped D4 acceptance
+31. [Gate 4 first review](C5B19_GATE4_REVIEW.md) — original findings
+32. [Gate 4 remediation](C5B19_GATE4_REMEDIATION.md) — corrected build and remaining conditions
+33. [Gate 4 ordinary review](C5B19_GATE4_ORDINARY.md) — split decision and offline reproduction
+34. [Verifier clock and custody](C5B19_GATE4_CLOCK_CUSTODY.md) — ordinary checks and admission blockers
+35. [Reopened Gates 1 and 2](C5B19_GATE12_OPTIONS.md) — deployment and custody recommendation
+36. [Gate 1A and 1B feasibility](C5B19_GATE1_FEASIBILITY.md) — handoff discrepancies and runtime evidence
+37. [Gate 1 revision review](C5B19_GATE1_REVISION.md) — handoff corrections and two initial design blockers
+38. [Gate 1 acceptance](C5B19_GATE1_CUSTODIAN.md) — separate custody, owner witness and remaining proof
+39. [Gate 2 successor packet](C5B19_GATE2_SUCCESSOR.md) — deployment, messages, handoff and qualification
+40. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md) — simulated successor and independent review
+41. [Gate 4 v2 plan](C5B19_GATE4_V2_PLAN.md) — launch identity and ordinary qualification evidence
+42. [Launch identity research](C5B19_LAUNCH_IDENTITY_RESEARCH.md) — origin, replacement and XPC sender evidence
+43. [Gate 4R](C5B19_GATE4R.md) — launch authority, teardown evidence and independent review
+44. [Product work after Gate 4R](PRODUCT_WORK_AFTER_GATE4R.md) — offline submission and Broker preview recommendation
+45. [Milestone 1](OFFLINE_BROKER_PREVIEW.md) — offline submission through Broker preview
+46. [Milestone 2](OFFLINE_APPROVAL_EXPERIENCE.md) — offline approval experience
+47. [Milestone 3](OFFLINE_ATTEMPT.md) — simulated attempt, completion and recovery
+48. [Milestone 4](OFFLINE_RESULTS.md) — offline results, unsigned receipt preview and audit trail
+49. [Milestone 5](ALPHA_INTEGRATION_ASSESSMENT.md) — integration assessment and recommended path to owner-only alpha
+50. [Milestone 6](OFFLINE_INPUT_CUSTODY.md) — offline registration and canonical input custody
+51. [Milestone 7 preparation](INSTALLATION_TRUST_READINESS.md) — installed identity and trust evidence plan
+52. [Milestone 7 design](MILESTONE_7_DESIGN.md) — custody adoption review, authority, storage and IPC
+53. [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md) — scope and decision record for a later grant
+54. [E1 readiness](E1_READINESS.md) — prerequisite reconciliation and ungranted manifest
+55. [Integrated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) — PR audit and integration path
+56. [E1 offline handoff](E1_OFFLINE_HANDOFF.md) — synthetic decisions and future no-launch scope
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

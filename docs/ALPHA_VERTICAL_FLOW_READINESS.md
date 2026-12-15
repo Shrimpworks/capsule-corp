@@ -7,6 +7,14 @@ The owner-only hostile-`.mjs` internal alpha is `IN_PROGRESS — TRENDING_GOOD`;
 target to one exact `main.mjs`, bounded inline JSON, native human approval, one fresh governed
 guest per `AttemptID`, concurrency one, and a deliberately limited fixed-store posture.
 
+See the [combined integration assessment](ALPHA_INTEGRATION_ASSESSMENT.md)
+for the two-fixture walkthrough, remaining production gaps and proposed
+input custody work before any product wiring.
+
+[Offline custody](OFFLINE_INPUT_CUSTODY.md) exercises a single test image
+through attempt selection. It does not change the V0 readback, active
+store, or [installed identity prerequisites](INSTALLATION_TRUST_READINESS.md).
+
 The earlier fake-backend vertical flow remains useful integration work, but it is not a separate
 release milestone and no longer waits on the host Source Validator. The fixed benign owned-guest
 checkpoint is a separate engineering experiment, not product alpha. See the full
@@ -17,6 +25,14 @@ checkpoint is a separate engineering experiment, not product alpha. See the full
 | First fixed benign owned guest | `PASSED` | One separately authorized [v19 experimental successor](FIRST_OWNED_GUEST_EXECUTION_CHECKPOINT.md) booted and ran the fixed known answer, matched its bounded console proof, exited/reaped normally, and completed unlinked-root teardown. It is not product alpha, accepts no user source, and does not close typed transport or admission. |
 | Hostile owner-only internal alpha | `IN_PROGRESS — TRENDING_GOOD` | One named owner Mac, manual Apple Development installation, exact `main.mjs` plus bounded inline JSON, and one fresh guest per attempt. Product admission remains `BLOCKED`. |
 | Later external alpha | `BLOCKED` | Developer ID/notarization/update, clean-host/minimum-OS, F6/restore/continuity, and public-distribution evidence are absent. |
+
+[Milestone 1](OFFLINE_BROKER_PREVIEW.md) **PASSED** for the offline
+integration of submission, planning, registration and review. The
+installed boundaries below remain **BLOCKED**.
+
+[Milestone 2](OFFLINE_APPROVAL_EXPERIENCE.md) **PASSED** for local
+practice with the two public projections. The browser is outside the
+trusted approval boundary. Native UI and signing remain **BLOCKED**.
 
 ## What exists and what is missing
 

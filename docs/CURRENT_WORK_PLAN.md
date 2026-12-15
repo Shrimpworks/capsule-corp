@@ -1,11 +1,52 @@
-# Current work plan — Gate 3
+# Current work plan — independent product work
 
-[D1 offline oracle](C5B19_D1_OFFLINE_CHECKPOINT.md) and
-[D2 wire, bridge and worker](C5B19_D2_OFFLINE_CHECKPOINT.md) are `PASSED`
-for the accepted synthetic scope. Gate 3 completion is `BLOCKED` on D4 acceptance.
-[D3 control and timing](C5B19_D3_MORNING_REPORT.md) is `PASSED` after
-scoped independent verification. See the [Gate 3 handoff](C5B19_GATE3_HANDOFF.md)
-for D4, current review evidence and remaining decisions.
+[Integrated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) **PASSED**
+locally across #423–431. Combined PR review remains open.
+[E1 synthetic readiness](E1_OFFLINE_HANDOFF.md) **PASSED** independent
+review. Establish E1-15 observer feasibility before considering signing.
+
+[Milestone 7 offline design](MILESTONE_7_DESIGN.md) **PASSED**.
+ADR-0050 is Accepted for the custody principle only. The [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md)
+is ungranted. The [draft manifest](E1_READINESS.md) still requires a reviewed
+native revision and fresh signed evidence before any run request. Installed evidence and C3c remain **BLOCKED**.
+
+[Milestone 5](ALPHA_INTEGRATION_ASSESSMENT.md) **PASSED** for integration
+and readiness assessment. [Milestone 6](OFFLINE_INPUT_CUSTODY.md)
+**PASSED** for exact input custody and attempt selection.
+[Milestone 7 preparation](INSTALLATION_TRUST_READINESS.md) **PASSED**.
+Installed evidence and Milestone 7 acceptance remain **BLOCKED**.
+Installed identity evidence and qualifying teardown remain separate gates.
+
+[Gate 4R](C5B19_GATE4R.md) **PASSED** through R6. The maintainer
+accepted [ADR-0049](adr/0049-park-c5b19-native-candidate.md). Native
+C5b19 is parked and **BLOCKED** pending an exclusive OS launch contract
+or an independently rooted parent with protected child binding.
+The [Gate 4 plan](C5B19_GATE4_V2_PLAN.md) is retained for reentry only.
+
+[Independent product assessment](PRODUCT_WORK_AFTER_GATE4R.md) **PASSED**.
+[Milestone 1](OFFLINE_BROKER_PREVIEW.md) **PASSED** through P6 for
+offline submission through Broker preview of two public single-file
+proposals. Run `pnpm preview` for the test-only demonstration.
+Installed CLI authentication, live approval and execution remain outside
+that scope. Internal alpha is **IN_PROGRESS — TRENDING_GOOD**.
+Installed authentication, product admission and live work remain **BLOCKED**.
+
+[Milestone 2](OFFLINE_APPROVAL_EXPERIENCE.md) **PASSED** through A6
+for the offline approval experience. Run `pnpm review:offline` and open
+`dist/offline-review.html` locally. Simulated decisions stay in the page.
+Product user presence, signing and execution remain **BLOCKED**.
+
+[Milestone 3](OFFLINE_ATTEMPT.md) **PASSED** for
+the offline attempt walkthrough. Run `pnpm walkthrough` and open
+`dist/offline-attempt.html` to compare recovery with refusal.
+
+[Milestone 4](OFFLINE_RESULTS.md) **PASSED** for offline result inspection,
+unsigned receipt preview and audit trail in the same walkthrough.
+
+[Original Gate 3](C5B19_GATE3_HANDOFF.md) **PASSED** through D4. [Gate 4A](C5B19_GATE4_ORDINARY.md) **PASSED** for scope.
+Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUSTODY.md)
+**PASSED**. Gate 4B and 4C acceptance, first-run
+authorization, live testing and product admission remain **BLOCKED**.
 
 ## Recovery and next action
 
@@ -20,11 +61,17 @@ for D4, current review evidence and remaining decisions.
   to check plan custody, projection, one-use approval, interruption, recovery
   and replay. The two fixture stores share a known answer. No proposal code
   executes and no job output, receipt or execution permission is issued.
-- **Integration** brings together #417 (simulation), #418 (fast-uri 3.1.9)
-  and #419–421 (offline evidence). The combined dependency audit reported
-  no known findings. Review unrelated dependency upgrades separately.
-- **Next** verify the final pipe cleanup and sanitizer verifier pairing under the [Gate 3 completion plan](C5B19_GATE3_COMPLETION_PLAN.md).
-  Gate 4, child execution and product admission remain **BLOCKED**.
+- **Integration — PASSED** at `20efae8` via #422, including #417–421,
+  the fast-uri 3.1.9 patch and the fixed public simulation.
+- **PASSED** for [Gate 1A and 1B offline feasibility checks](C5B19_GATE1_FEASIBILITY.md).
+- **PASSED** for the isolated lock-entry and writer-transfer corrections.
+- [Reopened Gate 1](C5B19_GATE1_CUSTODIAN.md) **PASSED** at 54c8787 for
+  design after dual independent review. Preserve both offline builds.
+- [Revised Gate 2](C5B19_GATE2_SUCCESSOR.md) **PASSED** at b1cf218 for
+  the successor specification. [ADR-0048](adr/0048-separate-c5b19-evidence-custody.md)
+  is accepted for C5b19 alone. [Gate 3 v2](C5B19_GATE3_V2_HANDOFF.md)
+  **PASSED** at archive 443cb17 after the owner-authorized fourth review
+  cleared the custody and clock corrections. Live work remains **BLOCKED**.
 
 ## Historical recovery and increment evidence
 

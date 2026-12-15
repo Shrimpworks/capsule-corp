@@ -96,4 +96,13 @@ its core conclusion.
   `PASSED` at `a985707`, successor-cycle review 2 **Ready with non-blocking follow-ups**;
   runnable/installed/guest/product work remains `BLOCKED`
 
+- [ADR-0048: Separate C5b19 evidence custody and owner freshness](0048-separate-c5b19-evidence-custody.md)
+  — Accepted for C5b19 offline work only. Live work remains `BLOCKED`.
+
+- [ADR-0049: Park the C5b19 native candidate pending launch evidence](0049-park-c5b19-native-candidate.md)
+  — Accepted for Gate 4R R6. Native qualification remains **BLOCKED**.
+
+- [ADR-0050: Retain canonical inline input with its registration](0050-retain-canonical-inline-input.md)
+  — Accepted. Custody principle only.
+
 Use [the ADR template](TEMPLATE.md) for new decisions.

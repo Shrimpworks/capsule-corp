@@ -3,11 +3,12 @@ import Foundation
 public struct DraftBrowser {
     public enum State: Equatable {
         case empty, valid(DraftProjection), invalid(DraftRefusal), unavailable
-        case local(Int)
     }
 
     public private(set) var state: State = .empty
     public private(set) var history: [LocalDraft] = []
+    // Keep the preview state independent of session-local review selection.
+    private var selectedID: Int?
     private let now: () -> Date
 
     public init(now: @escaping () -> Date = Date.init) {
@@ -15,21 +16,22 @@ public struct DraftBrowser {
     }
 
     public var selected: LocalDraft? {
-        guard case .local(let id) = state else { return nil }
+        guard let id = selectedID else { return nil }
         return history[id - 1]
     }
 
     public mutating func createLocalDraft() {
-        guard case .valid(let projection) = state else { return }
+        guard selectedID == nil, case .valid(let projection) = state else { return }
         let id = history.count + 1
         history.append(LocalDraft(id: id, projection: projection, now: now()))
-        state = .local(id)
+        selectedID = id
     }
 
     public mutating func revisit(_ id: Int) {
         guard id > 0, id <= history.count else { return }
         refresh()
-        state = .local(id)
+        selectedID = id
+        state = .valid(history[id - 1].projection)
     }
 
     public mutating func refresh() {
@@ -41,7 +43,7 @@ public struct DraftBrowser {
 
     @discardableResult
     public mutating func apply(_ action: LocalDraft.Action) -> Bool {
-        guard case .local(let id) = state else { return false }
+        guard let id = selectedID else { return false }
         return history[id - 1].apply(action, at: now())
     }
 
@@ -86,6 +88,7 @@ public struct DraftBrowser {
     }
 
     mutating func open(_ proposal: Data?) {
+        selectedID = nil
         guard let proposal else {
             state = .unavailable
             return
@@ -98,6 +101,7 @@ public struct DraftBrowser {
 
     public mutating func dismiss() {
         apply(.dismiss)
+        selectedID = nil
         state = .empty
     }
 }

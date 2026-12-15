@@ -1,0 +1,119 @@
+import CapsuleDraftCore
+import Darwin
+import Foundation
+
+@main
+enum CLI {
+    private enum Action: String { case validate, preview }
+    private enum Failure: Error { case usage, input }
+
+    static func main() {
+        do {
+            let (status, output) = try run(Array(CommandLine.arguments.dropFirst()))
+            try FileHandle.standardOutput.write(contentsOf: output)
+            exit(status)
+        } catch Failure.usage {
+            fail("Usage: capsule draft (validate|preview) [--json] [file]")
+        } catch {
+            fail("Cannot read proposal or write draft. Use stdin or one readable regular file.")
+        }
+    }
+
+    private static func fail(_ message: String) -> Never {
+        FileHandle.standardError.write(Data((message + "\n").utf8))
+        exit(2)
+    }
+
+    static func run(_ arguments: [String], stdin: FileHandle = .standardInput) throws -> (Int32, Data) {
+        guard arguments.count >= 2, arguments[0] == "draft",
+              let action = Action(rawValue: arguments[1]) else { throw Failure.usage }
+        var json = false
+        var path: String?
+        for argument in arguments.dropFirst(2) {
+            if argument == "--json", !json {
+                json = true
+            } else if !argument.isEmpty, !argument.hasPrefix("-"), path == nil {
+                path = argument
+            } else {
+                throw Failure.usage
+            }
+        }
+
+        let result: DraftResult
+        do {
+            result = projectDraft(try readProposal(path, stdin: stdin))
+        } catch let refusal as DraftRefusal {
+            result = .refusal(refusal)
+        }
+        let status: Int32
+        switch result {
+        case .draft: status = 0
+        case .refusal: status = 1
+        }
+        if json {
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+            return (status, try encoder.encode(result))
+        }
+        return (status, Data((render(result, action) + "\n").utf8))
+    }
+
+    private static func readProposal(_ path: String?, stdin: FileHandle) throws -> Data {
+        guard let path else { return try boundedRead(stdin) }
+        // Reject symlinks in every component. Don't block opening a FIFO before fstat.
+        let fd = open(path, O_RDONLY | O_NOFOLLOW_ANY | O_NONBLOCK | O_CLOEXEC | O_NOCTTY)
+        guard fd >= 0 else { throw Failure.input }
+        defer { close(fd) }
+        var info = stat()
+        guard fstat(fd, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG else { throw Failure.input }
+        try checkProposalSize(Int(info.st_size))
+        return try boundedRead(FileHandle(fileDescriptor: fd, closeOnDealloc: false))
+    }
+
+    // Also bound pipes and files that grow after fstat. Probe one byte past the limit.
+    private static func boundedRead(_ input: FileHandle) throws -> Data {
+        var data = Data()
+        while let chunk = try input.read(upToCount: min(65536, proposalByteLimit + 1 - data.count)),
+              !chunk.isEmpty {
+            try checkProposalSize(data.count + chunk.count)
+            data.append(chunk)
+        }
+        return data
+    }
+
+    private static func render(_ result: DraftResult, _ action: Action) -> String {
+        switch result {
+        case .refusal(let reason):
+            let guidance = switch reason.code {
+            case "RAW_BYTES":
+                "Reduce the proposal to \(proposalByteLimit) bytes or fewer."
+            case "SOURCE_FILE_BYTES":
+                "Check that main.mjs is valid UTF-8 without a byte order mark and fits the source limit."
+            case "INLINE_INPUT_BYTES":
+                "Reduce the inline JSON input to fit the input limit."
+            case "WALL_TIME_CEILING":
+                "Lower the requested wall time to fit the preview limit."
+            case "PROFILE_UNKNOWN":
+                "Choose the supported bun-data@1 runtime profile."
+            default:
+                reason.classification == "MALFORMED"
+                    ? "Check that the proposal is valid UTF-8 JSON with unique keys."
+                    : "Check the proposal fields and limits against the Hello example."
+            }
+            return "Draft refused. \(guidance)\n\(DraftProjection.localReason)"
+        case .draft(let draft):
+            guard action == .preview else { return "\(draft.status)\n\(draft.unavailableReason)" }
+            return """
+            \(draft.status) — \(draft.runtimeProfile)
+            \(draft.unavailableReason)
+            \(draft.source.entrypoint): \(draft.source.byteLength) bytes, SHA-256 \(draft.source.sha256)
+            Inline JSON input: \(draft.input.byteLength) bytes, SHA-256 \(draft.input.sha256)
+            Requested input: \(draft.requestedCapabilities.inlineJsonInput)
+            Requested output: \(draft.requestedCapabilities.inlineJsonOutput)
+            Wall time: \(draft.limits.wallTimeMs) ms (\(draft.limits.wallTimeOrigin))
+            Output limit: \(draft.limits.outputMaxBytes) bytes
+            Escaped source: \(draft.source.display)
+            """
+        }
+    }
+}

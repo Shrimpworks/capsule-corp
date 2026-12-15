@@ -43,6 +43,36 @@ TypeScript known answers. The full suite also checks the case inventory and
 the embedded Hello bytes. Tests read the repository corpus directly at
 `schemas/conformance/draft-projection-v0/cases.json`.
 
+## Validate and preview a local draft
+
+From the repository root on macOS, run these commands to inspect the same
+Hello bytes as the viewer.
+
+```sh
+swift build --package-path native --product capsule
+native/.build/debug/capsule draft validate examples/jobs/hello.proposal.json
+native/.build/debug/capsule draft preview < examples/jobs/hello.proposal.json
+native/.build/debug/capsule draft preview --json examples/jobs/hello.proposal.json
+```
+
+Both commands take exact proposal bytes from stdin when the file is omitted.
+Supply at most one regular file, with no symlinks anywhere in its path.
+Use `./` for names beginning with a dash. The raw proposal cap is 2,097,152
+bytes. The separate 262,144-byte source and canonical input caps still apply.
+
+`validate` reports the local status or refusal. `preview` adds escaped source,
+commitments, requested capabilities and limits for a draft. With `--json`
+either command writes the complete shared `DraftResult` as sorted UTF-8 JSON
+without a trailing newline. The file path stays local to the reader.
+
+Exit 0 means **Unregistered draft**. Exit 1 indicates a classified refusal.
+Exit 2 indicates a usage or I/O error with a diagnostic on stderr. A local
+draft has no registration ID. Authenticated submission remains unavailable
+pending the ADR-0044 adapter. Neither command approves, signs or runs code.
+
+Run `swift test --package-path native --filter CapsuleCLITests` to compare
+both commands in process and as a built executable with the TypeScript corpus.
+
 ## Prerequisites
 
 - Go at the version `go.mod` declares (1.26.12 at time of writing). Read the pin from `go.mod`

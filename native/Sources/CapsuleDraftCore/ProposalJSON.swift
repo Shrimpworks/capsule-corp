@@ -1,5 +1,11 @@
 import Foundation
 
+package let proposalByteLimit = 2_097_152
+
+package func checkProposalSize(_ size: Int) throws(DraftRefusal) {
+    guard size <= proposalByteLimit else { throw .malformed("RAW_BYTES") }
+}
+
 enum JSONValue {
     case object([(String, JSONValue)])
     case array([JSONValue])
@@ -19,7 +25,7 @@ struct ProposalJSON {
     private static let textLimit = 1_572_864
 
     init(_ data: Data) throws(DraftRefusal) {
-        guard data.count <= 2_097_152 else { throw .malformed("RAW_BYTES") }
+        try checkProposalSize(data.count)
         guard !data.starts(with: [0xef, 0xbb, 0xbf]) else { throw .malformed("UTF8_BOM") }
         guard String(data: data, encoding: .utf8) != nil else { throw .malformed("UTF8") }
         bytes = Array(data)[...]

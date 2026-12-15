@@ -108,4 +108,7 @@ its core conclusion.
 - [ADR-0051: Separate installed simulation authority from execution](0051-separate-installed-simulation-authority.md)
   — Proposed. Offline preparation only. Installed work remains `BLOCKED`.
 
+- [ADR-0052: Share the native draft core](0052-share-native-draft-core.md)
+  — Accepted. App and future CLI share local inspection only.
+
 Use [the ADR template](TEMPLATE.md) for new decisions.

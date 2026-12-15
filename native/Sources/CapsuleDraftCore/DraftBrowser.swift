@@ -3,10 +3,47 @@ import Foundation
 public struct DraftBrowser {
     public enum State: Equatable {
         case empty, valid(DraftProjection), invalid(DraftRefusal), unavailable
+        case local(Int)
     }
 
     public private(set) var state: State = .empty
-    public init() {}
+    public private(set) var history: [LocalDraft] = []
+    private let now: () -> Date
+
+    public init(now: @escaping () -> Date = Date.init) {
+        self.now = now
+    }
+
+    public var selected: LocalDraft? {
+        guard case .local(let id) = state else { return nil }
+        return history[id - 1]
+    }
+
+    public mutating func createLocalDraft() {
+        guard case .valid(let projection) = state else { return }
+        let id = history.count + 1
+        history.append(LocalDraft(id: id, projection: projection, now: now()))
+        state = .local(id)
+    }
+
+    public mutating func revisit(_ id: Int) {
+        guard id > 0, id <= history.count else { return }
+        refresh()
+        state = .local(id)
+    }
+
+    public mutating func refresh() {
+        let instant = now()
+        for index in history.indices where history[index].state == .open {
+            history[index].apply(.expire, at: instant)
+        }
+    }
+
+    @discardableResult
+    public mutating func apply(_ action: LocalDraft.Action) -> Bool {
+        guard case .local(let id) = state else { return false }
+        return history[id - 1].apply(action, at: now())
+    }
 
     // Exact examples/jobs/hello.proposal.json, embedded to avoid runtime file access.
     static let hello = Data(#"""
@@ -60,6 +97,7 @@ public struct DraftBrowser {
     }
 
     public mutating func dismiss() {
+        apply(.dismiss)
         state = .empty
     }
 }

@@ -19,3 +19,22 @@ import Testing
     dismiss.perform(on: &browser)
     #expect(browser.state == .empty)
 }
+
+@Test func reviewShortcuts() {
+    var browser = DraftBrowser()
+    #expect(DraftCommand.create.shortcut.key == "n")
+    #expect(DraftCommand.create.shortcut.modifiers == [.command, .shift])
+    let choices: [(DraftCommand, KeyEquivalent, LocalDraft.State)] = [
+        (.cancel, "k", .cancelled), (.decline, "d", .declined),
+    ]
+    for (command, key, state) in choices {
+        DraftCommand.openExample.perform(on: &browser)
+        DraftCommand.create.perform(on: &browser)
+        #expect(browser.selected?.state == .open)
+        #expect(command.shortcut.key == key)
+        #expect(command.shortcut.modifiers == [.command, .shift])
+        command.perform(on: &browser)
+        DraftCommand.dismiss.perform(on: &browser)
+        #expect(browser.history.last?.state == state)
+    }
+}

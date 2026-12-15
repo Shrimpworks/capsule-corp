@@ -3,9 +3,11 @@ import SwiftUI
 
 @main
 struct CapsuleApp: App {
+    @State private var browser = DraftBrowser()
+
     var body: some Scene {
         Window("Capsule", id: "drafts") {
-            DraftWindow()
+            DraftWindow(browser: $browser)
                 .frame(minWidth: 740, minHeight: 520)
         }
         .defaultSize(width: 940, height: 640)
@@ -13,11 +15,14 @@ struct CapsuleApp: App {
 }
 
 enum DraftCommand {
-    case openExample, dismiss
+    case openExample, create, cancel, decline, dismiss
 
     var shortcut: KeyboardShortcut {
         switch self {
         case .openExample: KeyboardShortcut("o", modifiers: .command)
+        case .create: KeyboardShortcut("n", modifiers: [.command, .shift])
+        case .cancel: KeyboardShortcut("k", modifiers: [.command, .shift])
+        case .decline: KeyboardShortcut("d", modifiers: [.command, .shift])
         case .dismiss: .cancelAction
         }
     }
@@ -25,13 +30,16 @@ enum DraftCommand {
     func perform(on browser: inout DraftBrowser) {
         switch self {
         case .openExample: browser.openExample()
+        case .create: browser.createLocalDraft()
+        case .cancel: browser.apply(.cancel)
+        case .decline: browser.apply(.decline)
         case .dismiss: browser.dismiss()
         }
     }
 }
 
 private struct DraftWindow: View {
-    @State private var browser = DraftBrowser()
+    @Binding var browser: DraftBrowser
 
     var body: some View {
         NavigationSplitView {
@@ -47,6 +55,25 @@ private struct DraftWindow: View {
                     .keyboardShortcut(DraftCommand.openExample.shortcut)
                     .help("Open the bundled Hello draft (⌘O)")
                 }
+                Section("Local drafts · This session") {
+                    if browser.history.isEmpty {
+                        Text("No local drafts").foregroundStyle(.secondary)
+                    }
+                    ForEach(browser.history.reversed()) { task in
+                        Button {
+                            browser.revisit(task.id)
+                        } label: {
+                            VStack(alignment: .leading) {
+                                Text("Hello #\(task.id)")
+                                Text(task.state.rawValue).foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityLabel("Local draft Hello #\(task.id), \(task.state.rawValue)")
+                        .accessibilityAddTraits(browser.selected?.id == task.id ? .isSelected : [])
+                    }
+                }
             }
             .navigationTitle("Tasks")
             .navigationSplitViewColumnWidth(min: 180, ideal: 210)
@@ -56,20 +83,42 @@ private struct DraftWindow: View {
                     HStack {
                         Text("Unregistered draft").font(.headline)
                         Spacer()
-                        Button("Dismiss") { DraftCommand.dismiss.perform(on: &browser) }
-                            .keyboardShortcut(DraftCommand.dismiss.shortcut)
+                        Button(browser.selected?.state == .open ? "Dismiss draft" : "Close") {
+                            DraftCommand.dismiss.perform(on: &browser)
+                        }
+                        .keyboardShortcut(DraftCommand.dismiss.shortcut)
                     }
                     .padding()
                     Divider()
                 }
                 detail.frame(maxWidth: .infinity, maxHeight: .infinity)
                 Divider()
-                Label(DraftProjection.localReason,
-                      systemImage: "lock")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding()
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Nothing approved or run.").font(.headline)
+                    unavailable("Approve", reason: LocalDraft.approvalReason)
+                    unavailable("Run", reason: LocalDraft.runReason)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
             }
+        }
+        .task(id: browser.history.contains { $0.state == .open }) {
+            while browser.history.contains(where: { $0.state == .open }) {
+                if browser.history.contains(where: { $0.state == .open && $0.deadline <= Date.now }) {
+                    browser.refresh()
+                }
+                do { try await Task.sleep(for: .seconds(1)) }
+                catch { return }
+            }
+        }
+    }
+
+    private func unavailable(_ title: String, reason: String) -> some View {
+        HStack {
+            Button(title) {}.disabled(true)
+                .accessibilityLabel("\(title) unavailable. \(reason)")
+            Text(reason).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -79,7 +128,12 @@ private struct DraftWindow: View {
             ContentUnavailableView("No draft selected", systemImage: "doc",
                                    description: Text("Choose Hello in Tasks or press ⌘O."))
         case .valid(let draft):
-            DraftDetail(draft: draft)
+            DraftDetail(draft: draft, browser: $browser, task: nil)
+        case .local:
+            if let task = browser.selected {
+                DraftDetail(draft: task.projection, browser: $browser, task: task)
+                    .id(task.id)
+            }
         case .invalid(let refusal):
             ContentUnavailableView("Invalid example", systemImage: "exclamationmark.triangle",
                                    description: Text("Proposal refused · \(refusal.classification) · \(refusal.code)"))
@@ -92,12 +146,46 @@ private struct DraftWindow: View {
 
 private struct DraftDetail: View {
     let draft: DraftProjection
+    @Binding var browser: DraftBrowser
+    let task: LocalDraft?
+    @State private var inspecting = false
+
+    @ViewBuilder private func review(_ task: LocalDraft) -> some View {
+        Text("Local draft · Hello #\(task.id)").font(.title.bold())
+        Text(task.state.rawValue).font(.headline)
+            .accessibilityLabel("Review state: \(task.state.rawValue)")
+        if let reason = task.declineReason { Text(reason) }
+        if task.state == .open || task.state == .expired {
+            LabeledContent(task.state == .open ? "Review expires" : "Review expired",
+                           value: task.deadline.formatted(date: .abbreviated, time: .standard))
+        }
+        if task.state == .open {
+            HStack {
+                Button("Cancel draft") { DraftCommand.cancel.perform(on: &browser) }
+                    .keyboardShortcut(DraftCommand.cancel.shortcut)
+                Button("Decline draft") { DraftCommand.decline.perform(on: &browser) }
+                    .keyboardShortcut(DraftCommand.decline.shortcut)
+            }
+        }
+        DisclosureGroup("Result · Unavailable", isExpanded: $inspecting) {
+            Label(LocalDraft.result, systemImage: "doc.questionmark")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(8)
+        }
+    }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("Hello").font(.largeTitle.bold())
-                Text("Public example · \(draft.runtimeProfile) requested")
+                if let task {
+                    review(task)
+                } else {
+                    Text("Hello · Public example").font(.title.bold())
+                    Button("Create local draft") { DraftCommand.create.perform(on: &browser) }
+                        .keyboardShortcut(DraftCommand.create.shortcut)
+                    Text("Review for 15 minutes. History clears when you quit.")
+                }
+                Text("Bundled Hello example · \(draft.runtimeProfile) requested")
                     .foregroundStyle(.secondary)
                 GroupBox("main.mjs · Escaped UTF-8 bytes") {
                     VStack(alignment: .leading, spacing: 12) {

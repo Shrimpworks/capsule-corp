@@ -27,8 +27,23 @@ swift run CapsuleApp
 Focus the viewer window. Choose **Hello** in Tasks or press **⌘O**. Check the **Unregistered draft**
 label, escaped `main.mjs` (50 bytes including the final LF), source SHA-256,
 19-byte canonical input commitment, inline JSON slots, requested profile,
-5,000 ms wall time and 65,536-byte output cap. Press **Escape** or choose
-**Dismiss** to clear the detail. The viewer has no registration, approval,
+5,000 ms wall time and 65,536-byte output cap. **Close** or Escape clears the public preview.
+
+Choose **Create local draft** (⇧⌘N) to add a numbered copy to **Local drafts ·
+This session**. Choose Hello again to create another copy. Switching between
+entries leaves open reviews intact. Use Tab with macOS Keyboard Navigation
+enabled and Space to activate sidebar buttons and expand **Result · Unavailable**.
+Every local draft shows **No result: never registered or run** there.
+
+- **Cancel draft** (⇧⌘K), **Decline draft** (⇧⌘D) or **Dismiss draft** (Escape)
+  ends an open review. Declining records the fixed reason “Owner chose not to proceed.”
+- An open review expires 15 minutes after creation, including at the exact
+  deadline. This local UI interval is separate from the requested wall time.
+- Revisit any ended review to inspect its state and original details. Closing it
+  preserves its state. Quit and reopen to check that history is empty.
+  Protected persistence is pending.
+
+**Approve** and **Run** stay disabled with reasons. The viewer has no registration, approval,
 signing or execution route. It needs no installation, key, service or guest.
 
 The viewer opens only the embedded [Hello](../examples/jobs/hello.proposal.json).

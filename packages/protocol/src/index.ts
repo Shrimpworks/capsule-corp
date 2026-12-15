@@ -5,6 +5,7 @@
  * blocking feasibility gates. See docs/protocol/OBJECT_MODEL.md.
  */
 
+export * from "./draft-projection.js";
 export * from "./execution-plan-builder.js";
 export * from "./governed-deno-core-c2b-passive-binding.js";
 export * from "./governed-deno-core-c2b-passive-binding-v2.js";

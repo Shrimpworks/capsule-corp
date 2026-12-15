@@ -1,4 +1,87 @@
-# Current work plan — independent product work
+# Current work plan — build the application
+
+## M11 product delivery
+
+**December 14, 2026 · Internal alpha IN_PROGRESS — TRENDING_GOOD.**
+The offline workflow is repeatable. The native product is still unbuilt.
+**Start with a native task review screen and a CLI that can prepare the
+same draft.** Security engineering proceeds in parallel. A missing control
+blocks the capability it protects. It need not block an independent screen,
+validation function or test.
+
+This section owns the next implementation priority. It supersedes the
+research-first handoff in [M10](MILESTONE_10_DELIVERY.md) and the older
+task lists below. The [dashboard](STATUS_LANGUAGE.md#current-workstream-dashboard)
+owns scoped status. [ADR-0040](adr/0040-freeze-owner-only-internal-alpha-posture.md)
+still governs alpha acceptance. No live execution, installation, signing,
+credential access or platform experiments are authorized by this plan.
+
+### Where the owner experience stands
+
+| Today | Build next | Keep unavailable |
+| --- | --- | --- |
+| [Offline walkthrough](OFFLINE_RESULTS.md) and [single-registration tests](MILESTONE_8_INTEGRATION.md) on separate public fixtures | Native macOS task list, detail view, review and refusal states | Trusted Broker approval, key use and signed evidence |
+| [Proposal resolver](../packages/protocol/src/job-proposal-resolver.ts) and passive custody checks | CLI preparation and consistent display of source, input commitments and limits | Authoritative registration, agent access to user content and execution |
+| [Diagnostic SDK](../packages/sdk/src/index.ts) and [MCP catalog](../packages/mcp-server/src/index.ts) | Read-only diagnostics, settings and clear unavailable states | HTTP mutations, fabricated runtime availability and runnable MCP jobs |
+
+### Implementation order and acceptance
+
+1. **M11.1 — open and inspect a draft.** Build the macOS application shell
+   and task detail view in product code. Start with a bounded public example
+   of one UTF-8 `main.mjs` and inline JSON. Show escaped source, byte length,
+   digest, input commitment, requested capabilities and exact limits.
+   Label the task **Unregistered draft**. Cover empty, valid, invalid and
+   unavailable states. The owner can inspect and dismiss it with no service,
+   signing key, installation or execution backend.
+2. **M11.2 — prepare from the CLI.** Implement local validation and a
+   preview for the same supported proposal. Share expectations across the
+   CLI and UI using known answers. Check exact bytes, the 262,144-byte
+   source boundary, malformed input and limit refusal. No silent clamping,
+   arbitrary file access or forwarding host paths. A local draft has no
+   registration ID. Authenticated submission remains a separate gate.
+3. **M11.3 — review and revisit.** Add cancel, decline, expiry, task history
+   and result inspection views. Distinguish local drafts, labeled public
+   examples and unavailable results. Keep draft history session-local
+   pending protected persistence. Approval and execution remain disabled
+   with reasons. Never create a grant, execution receipt or successful job.
+4. **M11.4 — demonstrate the application.** Verify matching CLI and UI
+   projections, refusal paths, navigation, keyboard access and absence of
+   launch or signing routes with automated tests and independent review.
+   Record reproducible build and review steps. Check that the owner can
+   explain what would be authorized and why the task cannot run. Record
+   any unperformed user or platform checks as outstanding.
+
+**Definition of done.** Deliver buildable application and CLI code plus
+integration tests for that journey. A design, mockup or additional HTML
+rehearsal alone cannot close M11. Keep test harnesses out of product imports.
+A draft preview can never serve as the trusted approval display. That
+display must independently fetch Supervisor-registered bytes. Defer the
+second simulation installation and keep ADR-0051 Proposed.
+
+### Parallel security work
+
+- **Installed trust — BLOCKED.** Resolve [E1 observation](E1_OBSERVATION_FEASIBILITY.md)
+  before signing or requesting a run. Preserve [M7](MILESTONE_7_DESIGN.md)
+  gates for custody, state, peers, fresh presence and authenticated IPC.
+- **Guest lifecycle — BLOCKED.** Keep [the native candidate parked](adr/0049-park-c5b19-native-candidate.md)
+  until new launch-origin evidence warrants review. Runtime admission,
+  independent teardown and recovery remain separate obligations.
+- Use [M10's delivery order](MILESTONE_10_DELIVERY.md#delivery-order-and-exit-tests)
+  for activating protected capabilities. If neither investigation produces
+  new evidence, bring the deployment decision back to the owner. Continue
+  independent product work. Never substitute a runtime flag or test key.
+
+### Keep this current
+
+At each handoff record what an owner can actually do, the verification
+performed, the next demonstrable change and the exact capability still
+blocked. Update this section when priorities change and the dashboard when
+evidence changes. Keep architecture decisions in ADRs. Prefer product
+implementation in the next work cycle. The suggested 65% implementation,
+25% platform security and 10% documentation and review split is a planning
+aid only. All required checks and independent reviews still apply.
+
+## Prior milestones and evidence
 
 [Milestone 10 offline delivery and planning](MILESTONE_10_DELIVERY.md) **PASSED**.
 [PR #437](https://github.com/Shrimpworks/capsule-corp/pull/437) merged at
@@ -64,6 +147,9 @@ Ordinary reproduction and [offline verifier clock checks](C5B19_GATE4_CLOCK_CUST
 authorization, live testing and product admission remain **BLOCKED**.
 
 ## Recovery and next action
+
+Historical record. For active assignments use [M11 product delivery](#m11-product-delivery).
+Older "next" sections below describe their original checkpoints.
 
 - **Baseline — PASSED** for the integration of #410, the Go 1.26.12 scan
   correction in #416 and the four-deliverable reset in #411 at `3347263`.

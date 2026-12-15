@@ -14,6 +14,16 @@ proposed by AI agents.
 > Capsule is an early scaffold. It is not yet a security boundary and must not be used to execute
 > hostile code outside another trusted sandbox.
 
+## Where the product stands
+
+**Internal alpha — IN_PROGRESS — TRENDING_GOOD.** Today you can
+[rehearse a task offline](#development) using public examples.
+The native app and task CLI are planned. Installed approval and guest
+execution remain **BLOCKED**.
+
+**Next up** is a native macOS task review screen and a CLI for preparing
+the same unregistered draft. See the [implementation plan](docs/CURRENT_WORK_PLAN.md#m11-product-delivery).
+
 ## Core rule
 
 > The agent proposes. The daemon plans and registers exact bytes. The trusted Broker obtains
@@ -70,20 +80,12 @@ The initial product slice is deliberately narrow:
 
 Regular-file snapshots and broader outputs follow after the authority and content boundaries work.
 
-## Near-term work: contracts plus fail-fast evidence
+## Platform work alongside the application
 
-The first architecture and feasibility program is complete. It selected a bounded deterministic-
-CBOR/COSE direction, proved important macOS authority and recovery mechanics, rejected Apple
-Containerization as a production backend, and retained libkrun/HVF as the lead native candidate
-under evaluation without admitting it.
-
-Work now proceeds on two lanes:
-
-1. Freeze and implement backend-independent contracts, registered-plan/one-use approval state,
-   fake-backend recovery/evidence, and bounded inline JSON.
-2. Close the exact governed `deno_core`/libkrun successor profile, immutable runtime-root custody,
-   physical loader/host-authority omission, typed port transport/completion, and complete installed-
-   bundle admission before hostile source enters a guest.
+The security track covers installed identity, protected state, trusted
+approval and the governed `deno_core`/libkrun guest lifecycle. These gates
+control which features can be activated. The [workstream dashboard](docs/STATUS_LANGUAGE.md#current-workstream-dashboard)
+records the evidence available for each.
 
 Filesystem-image parsing is deferred until file artifacts, not removed. Prototype code may be
 thrown away; reproducible fixtures, observations, limitations, and ADR decisions are retained. See

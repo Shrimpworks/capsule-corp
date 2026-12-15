@@ -3,12 +3,10 @@
 Offline delivery and planning **PASSED**.
 Installed operation, live evidence and alpha admission **BLOCKED**.
 
-**Recommendation.** Use the existing interactive rehearsal for feedback.
-Spend the next engineering cycle on the feasibility of the execution
-installation. Defer a separately installed simulator. A second set of
-identities would require separate qualification and could resolve neither
-of the two open questions below. No credible delivery date follows until
-both have viable evidence plans.
+**Planning update.** [M11 product delivery](CURRENT_WORK_PLAN.md#m11-product-delivery)
+now takes priority. Use the rehearsal for feedback and build the native
+application with protected capabilities unavailable. Defer a separately
+installed simulator. The two feasibility decisions below continue in parallel.
 
 ## What an owner can try now
 
@@ -118,12 +116,11 @@ The five [store stops](MILESTONE_9_PREPARATION.md#3-minimum-installation-and-per
 must block new work while preserving verified recovery. A successful demo
 or benign guest alone closes none of these checkpoints.
 
-**Next milestone recommendation.** Seek a concrete key-observation or
-prevention argument and an independent launch-origin argument in parallel.
-If neither has new evidence, make a deployment-model decision before
-funding more native implementation. Keep M8 available for product feedback.
-No installation, platform observation, authorization change or execution
-is requested by this plan.
+**Parallel security work.** Seek a concrete key-observation or prevention
+argument and an independent launch-origin argument. If neither has new
+evidence, revisit deployment before investing further in protected
+integration. Independent application work can continue. No live work
+is authorized.
 
 ## Verification and review
 

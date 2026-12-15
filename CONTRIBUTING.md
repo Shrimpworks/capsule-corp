@@ -1,7 +1,9 @@
 # Contributing
 
-Capsule is in its architecture and threat-modeling phase. Changes should preserve the distinction
-between requested authority and granted authority.
+Capsule is building its first application workflow. Start with the
+[current implementation priority](docs/CURRENT_WORK_PLAN.md#m11-product-delivery).
+Include an observable outcome, tests and the limits of the change. Preserve
+the distinction between requested authority and granted authority.
 
 ## Before contributing
 

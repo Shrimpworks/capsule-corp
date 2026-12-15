@@ -1,8 +1,10 @@
 # Roadmap
 
-The roadmap is ordered by uncertainty and risk reduction rather than feature count. Disposable
-spikes may be built outside the final product shape. Their retained evidence—not prototype code
-quality—is the deliverable.
+The [current implementation priority](CURRENT_WORK_PLAN.md#m11-product-delivery)
+is the native application and draft CLI. Build independently testable
+features while the security work proceeds. The phases below govern evidence
+and activation. They do not require every experiment to finish before
+application development begins.
 
 Live per-item status — Archive F2-F6, owner-lock G2/G3, ADR-0034-0036 Source Validator R0-R5,
 governed `deno_core`, macOS installation (including I1B), and the rest — is tracked in the
@@ -12,8 +14,7 @@ item status. The
 [Phase 2B and Gate C current maintainer checkpoint](PHASE_2B_GATE_C_TASK_GROUP_CHECKPOINT.md) adds
 the separate evidence-class breakdown (selected design vs. implemented mechanics vs. experiment
 evidence vs. product admission) for the latest task group.
-The [current work plan](CURRENT_WORK_PLAN.md) is the dependency-ordered execution index and owns the
-Codex, focused-Claude, and deep-research task split.
+The [current work plan](CURRENT_WORK_PLAN.md) sets delivery order and retains prior assignments as history.
 
 Installation packaging now has its own staged
 [macOS installation and distribution plan](MACOS_INSTALLATION_AND_DISTRIBUTION_PLAN.md). The current

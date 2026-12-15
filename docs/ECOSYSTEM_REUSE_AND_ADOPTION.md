@@ -183,8 +183,8 @@ spikes.
 ## Native preview scope
 
 M11.1 uses repository-owned Swift source under the repository license, with
-the TypeScript oracle and [v0 vectors](../schemas/conformance/draft-projection-v0/README.md)
-from a89c6aba9a655b8e69f580d365c37c2c1aec17a2 (December 14, 2026).
+the TypeScript oracle and [v0 vectors](https://github.com/Shrimpworks/capsule-corp/tree/3a7c442ec0cef7bab43dc54327a073f61d9a0f4b/schemas/conformance/draft-projection-v0)
+merged into `main` in [#440](https://github.com/Shrimpworks/capsule-corp/pull/440) on December 14, 2026.
 There is no external package, lockfile, download, added service or signing
 dependency. The [native build](DEVELOPMENT.md#inspect-the-native-public-draft)
 uses the installed Apple SDK on macOS. No independent SDK provenance or

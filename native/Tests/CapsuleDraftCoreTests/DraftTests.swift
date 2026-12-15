@@ -2,10 +2,47 @@ import Foundation
 import Testing
 @testable import CapsuleDraftCore
 
-private let source = Data("export default function (input) { return input; }\n".utf8)
-private let input = Data(#"{"message":"hello"}"#.utf8)
+private let repository = URL(fileURLWithPath: #filePath)
+    .deletingLastPathComponent().deletingLastPathComponent()
+    .deletingLastPathComponent().deletingLastPathComponent()
+
+private let ids = [
+    "hello", "empty", "malformed-json", "invalid-utf8", "duplicate-key", "escaped-source",
+    "source-max", "source-over", "source-bom", "canonical-input", "input-max", "input-over",
+    "default-wall", "max-wall", "over-wall", "zero-wall", "unknown-profile", "host-path",
+    "extra-file", "packages", "network", "registration",
+]
+
+private func fixtures() throws -> [[String: Any]] {
+    let path = "schemas/conformance/draft-projection-v0/cases.json"
+    let bytes = try Data(contentsOf: repository.appending(path: path))
+    return try #require(JSONSerialization.jsonObject(with: bytes) as? [[String: Any]])
+}
+
+@Test func corpusInventory() throws {
+    let cases = try fixtures()
+    #expect(cases.count == 22)
+    #expect(cases.compactMap { $0["id"] as? String }.sorted() == ids.sorted())
+}
+
+// Compare complete, key-sorted UTF-8 output bytes. Decoding expected into the
+// Swift model would silently ignore additional fields and normalize equality.
+@Test(arguments: ids)
+func typeScriptParity(id: String) throws {
+    let row = try #require(try fixtures().first { $0["id"] as? String == id })
+    let encoded = try #require(row["proposalBase64"] as? String)
+    let proposal = try #require(Data(base64Encoded: encoded))
+    let expected = try #require(row["expected"] as? [String: Any])
+    let answer = try JSONSerialization.data(withJSONObject: expected, options: [.sortedKeys, .withoutEscapingSlashes])
+    let encoder = JSONEncoder()
+    encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+    let actual = try encoder.encode(projectDraft(proposal))
+    #expect(actual == answer, "Result mismatch for \(id)")
+}
 
 @Test func publicExample() throws {
+    let bytes = try Data(contentsOf: repository.appending(path: "examples/jobs/hello.proposal.json"))
+    #expect(bytes == DraftBrowser.hello)
     var browser = DraftBrowser()
     #expect(browser.state == .empty)
     browser.openExample()
@@ -13,85 +50,57 @@ private let input = Data(#"{"message":"hello"}"#.utf8)
         Issue.record("Missing Hello projection")
         return
     }
+    #expect(projectDraft(bytes) == .draft(draft))
+    #expect(draft.status == "Unregistered draft")
     #expect(draft.source.byteLength == 50)
-    #expect(draft.source.sha256 == "af51632fb076ba7d75a6f99652b02b1c6bb1356f25399812356d78add4fbcebf")
-    #expect(draft.escapedSource == #"export default function (input) { return input; }\n"#)
     #expect(draft.input.byteLength == 19)
-    #expect(draft.input.sha256 == "9b2d43affbf49a367028df2e1414f84c0e099ac98c3d54a8a80157fd7771af25")
-    #expect(draft.runtimeProfile == "bun-data@1")
-    #expect(draft.inputSlot == "primary-data")
-    #expect(draft.outputSlot == "transformed-json")
-    #expect(draft.wallTimeMs == 5000)
-    #expect(draft.outputMaxJsonBytes == 65536)
-    let encoded = try JSONEncoder().encode(draft)
-    #expect(try JSONDecoder().decode(DraftProjection.self, from: encoded) == draft)
+    browser.open(Data([0xff]))
+    #expect(browser.state == .invalid(.malformed("UTF8")))
+    browser.dismiss()
+    #expect(browser.state == .empty)
+    browser.openExample()
+    browser.open(nil)
+    #expect(browser.state == .unavailable)
     browser.dismiss()
     #expect(browser.state == .empty)
     browser.openExample()
     #expect(browser.state == .valid(draft))
 }
 
-@Test func refusalClearsDetails() throws {
-    var browser = DraftBrowser()
-    for (bytes, reason): (Data, DraftRefusal) in [
-        (Data([0xff]), .sourceUTF8),
-        (Data([0xef, 0xbb, 0xbf]) + source, .sourceBOM),
-        (Data(repeating: 65, count: 262_145), .sourceBytes),
-        (source.dropLast(), .unexpectedSource),
+@Test func strictRawBoundary() {
+    for (raw, reason) in [
+        (#"{"a":0,"\u0061":1}"#, "DUPLICATE_KEY"),
+        (#""\ud800""#, "SURROGATE"), (#""\udc00""#, "SURROGATE"),
+        (#""\u0XX0""#, "SYNTAX"), ("true false", "TRAILING_DATA"),
+        ("-0", "INTEGER_GRAMMAR"), ("01", "INTEGER_GRAMMAR"), ("1.0", "INTEGER_GRAMMAR"),
+        ("1e2", "INTEGER_GRAMMAR"), ("9007199254740992", "INTEGER_RANGE"),
+        (String(repeating: "[", count: 32), "DEPTH"),
+        (String(repeating: " ", count: 2_097_153), "RAW_BYTES"),
+        ("\"" + String(repeating: "x", count: 65_537), "STRING_BYTES"),
+        ("\u{feff}{}", "UTF8_BOM"),
     ] {
-        browser.openExample()
-        browser.open(source: bytes, input: input)
-        #expect(browser.state == .invalid(reason))
-        let encoded = try JSONEncoder().encode(reason)
-        #expect(try JSONDecoder().decode(DraftRefusal.self, from: encoded) == reason)
-        browser.dismiss()
-        #expect(browser.state == .empty)
+        #expect(projectDraft(Data(raw.utf8)) == .refusal(.malformed(reason)))
     }
-    browser.open(source: source, input: input + Data([10]))
-    #expect(browser.state == .invalid(.unexpectedInput))
-    browser.openExample()
-    browser.open(source: source, input: nil)
-    #expect(browser.state == .unavailable)
-    browser.dismiss()
-    #expect(browser.state == .empty)
 }
 
-@Test func bytewiseASCII() throws {
-    let bytes = Data(" \\ \n\r\t<>&\"'\u{60}\u{0}\u{7f}é\u{202e}".utf8)
-    #expect(try DraftProjection.escapeSource(bytes) ==
-            #" \\ \n\r\t\x3c\x3e\x26\x22\x27\x60\x00\x7f\xc3\xa9\xe2\x80\xae"#)
-    let maximum = Data(repeating: 0, count: 262_144)
-    #expect(try DraftProjection.escapeSource(maximum).utf8.count == 1_048_576)
-}
+@Test func projectionMutations() {
+    let hello = String(decoding: DraftBrowser.hello, as: UTF8.self)
+    func replacing(_ original: String, with replacement: String) -> DraftResult {
+        guard let range = hello.range(of: original) else {
+            Issue.record("Missing mutation target")
+            return .refusal(.malformed("EMPTY"))
+        }
+        return projectDraft(Data(hello.replacingCharacters(in: range, with: replacement).utf8))
+    }
 
-@Test(.disabled("Pending W0 schemas/conformance/draft-projection-v0/ known answers"))
-func typeScriptParity() {}
-
-// Test-only repository read. The app never looks up files outside its binary.
-@Test func embeddedBytesMatchPublicProposal() throws {
-    let root = URL(fileURLWithPath: #filePath)
-        .deletingLastPathComponent().deletingLastPathComponent()
-        .deletingLastPathComponent().deletingLastPathComponent()
-    let data = try Data(contentsOf: root.appending(path: "examples/jobs/hello.proposal.json"))
-    let proposal = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-    let bundle = try #require(proposal["source"] as? [String: Any])
-    let files = try #require(bundle["files"] as? [String: String])
-    #expect(bundle["entrypoint"] as? String == "main.mjs")
-    #expect(files.count == 1)
-    #expect(Data(try #require(files["main.mjs"]).utf8) == source)
-    let primary = try #require(proposal["input"] as? [String: Any])
-    let value = try #require(primary["value"])
-    #expect(try JSONSerialization.data(withJSONObject: value, options: .sortedKeys) == input)
-    let limits = try #require(proposal["requestedLimits"] as? [String: Int])
-    let outputs = try #require(proposal["outputs"] as? [[String: Any]])
-    #expect(outputs.count == 1)
-    let output = try #require(outputs.first)
-    let draft = try DraftProjection.hello(source: source, input: input)
-    #expect(proposal["runtimeProfile"] as? String == draft.runtimeProfile)
-    #expect(primary["slot"] as? String == draft.inputSlot)
-    #expect(primary["kind"] as? String == "inline-json")
-    #expect(output["slot"] as? String == draft.outputSlot)
-    #expect(output["kind"] as? String == "inline-json")
-    #expect(output["maxBytes"] as? Int == draft.outputMaxJsonBytes)
-    #expect(limits["wallTimeMs"] == draft.wallTimeMs)
+    #expect(replacing("hello", with: #"\ud83d\ude00"#) == replacing("hello", with: "😀"))
+    #expect(replacing("hello", with: "é") != replacing("hello", with: "e\u{301}"))
+    #expect(replacing("5000", with: "5000, \"network\":true") ==
+            .refusal(DraftRefusal("UNSUPPORTED", "UNKNOWN_FIELD")))
+    #expect(replacing("65536", with: "0") == .refusal(.schema("POSITIVE_INTEGER")))
+    guard case .draft(let draft) = replacing("65536", with: "9007199254740991") else {
+        Issue.record("Expected the exact largest safe output limit")
+        return
+    }
+    #expect(draft.limits.outputMaxBytes == 9_007_199_254_740_991)
 }

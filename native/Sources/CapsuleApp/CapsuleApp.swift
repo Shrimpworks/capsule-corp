@@ -64,7 +64,7 @@ private struct DraftWindow: View {
                 }
                 detail.frame(maxWidth: .infinity, maxHeight: .infinity)
                 Divider()
-                Label("Approve and Run are unavailable. This offline viewer has no registration, approval service or execution backend.",
+                Label(DraftProjection.localReason,
                       systemImage: "lock")
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -82,22 +82,10 @@ private struct DraftWindow: View {
             DraftDetail(draft: draft)
         case .invalid(let refusal):
             ContentUnavailableView("Invalid example", systemImage: "exclamationmark.triangle",
-                                   description: Text(refusal.message))
+                                   description: Text("Proposal refused · \(refusal.classification) · \(refusal.code)"))
         case .unavailable:
             ContentUnavailableView("Example unavailable", systemImage: "doc.questionmark",
                                    description: Text("The bundled source or input is missing."))
-        }
-    }
-}
-
-private extension DraftRefusal {
-    var message: String {
-        switch self {
-        case .sourceBytes: "Source exceeds 262,144 bytes."
-        case .sourceBOM: "Source starts with a byte order mark."
-        case .sourceUTF8: "Source is not valid UTF-8."
-        case .unexpectedSource: "Source differs from the public Hello example."
-        case .unexpectedInput: "Input differs from the public Hello example."
         }
     }
 }
@@ -113,20 +101,20 @@ private struct DraftDetail: View {
                     .foregroundStyle(.secondary)
                 GroupBox("main.mjs · Escaped UTF-8 bytes") {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(verbatim: draft.escapedSource).monospaced()
-                        commitment(draft.source)
+                        Text(verbatim: draft.source.display).monospaced()
+                        commitment(draft.source.byteLength, draft.source.sha256)
                     }
                     .padding(8)
                 }
-                GroupBox("Input commitment · \(draft.inputSlot)") {
-                    commitment(draft.input).padding(8)
+                GroupBox("Input commitment · \(draft.requestedCapabilities.inlineJsonInput)") {
+                    commitment(draft.input.byteLength, draft.input.sha256).padding(8)
                 }
                 GroupBox("Requested capabilities and limits") {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Read inline JSON and return inline JSON only.")
-                        LabeledContent("Output slot", value: draft.outputSlot)
-                        LabeledContent("Maximum output", value: "\(draft.outputMaxJsonBytes) bytes")
-                        LabeledContent("Wall time", value: "\(draft.wallTimeMs) ms")
+                        LabeledContent("Output slot", value: draft.requestedCapabilities.inlineJsonOutput)
+                        LabeledContent("Maximum output", value: "\(draft.limits.outputMaxBytes) bytes")
+                        LabeledContent("Wall time (\(draft.limits.wallTimeOrigin))", value: "\(draft.limits.wallTimeMs) ms")
                     }
                     .padding(8)
                 }
@@ -136,10 +124,10 @@ private struct DraftDetail: View {
         }
     }
 
-    private func commitment(_ value: Commitment) -> some View {
+    private func commitment(_ byteLength: Int, _ digest: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("\(value.byteLength) bytes · SHA-256").foregroundStyle(.secondary)
-            Text(verbatim: value.sha256).font(.callout.monospaced())
+            Text("\(byteLength) bytes · SHA-256").foregroundStyle(.secondary)
+            Text(verbatim: digest).font(.callout.monospaced())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .fixedSize(horizontal: false, vertical: true)

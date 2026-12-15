@@ -24,18 +24,24 @@ swift test
 swift run CapsuleApp
 ```
 
-Choose **Hello** in Tasks or press **⌘O**. Check the **Unregistered draft**
+Focus the viewer window. Choose **Hello** in Tasks or press **⌘O**. Check the **Unregistered draft**
 label, escaped `main.mjs` (50 bytes including the final LF), source SHA-256,
 19-byte canonical input commitment, inline JSON slots, requested profile,
 5,000 ms wall time and 65,536-byte output cap. Press **Escape** or choose
 **Dismiss** to clear the detail. The viewer has no registration, approval,
 signing or execution route. It needs no installation, key, service or guest.
 
-The single embedded example mirrors [Hello](../examples/jobs/hello.proposal.json).
-The core uses platform CryptoKit SHA-256 and ADR-0043 byte escaping.
-It accepts only the fixed example and does not resolve general proposals.
-Cross-language fixture parity is pending the W0 corpus at
-`schemas/conformance/draft-projection-v0/`.
+The viewer opens only the embedded [Hello](../examples/jobs/hello.proposal.json).
+The shared Swift API `projectDraft(_ bytes: Data) -> DraftResult` accepts
+exact proposal bytes and returns a draft or classified refusal. It uses
+CryptoKit SHA-256 and ADR-0043 byte escaping. The preview ceiling is
+10,000 ms with a 5,000 ms default. Source and canonical input each allow
+262,144 bytes. Limits are never clamped.
+
+Run `swift test --filter typeScriptParity` from `native/` for all 22
+TypeScript known answers. The full suite also checks the case inventory and
+the embedded Hello bytes. Tests read the repository corpus directly at
+`schemas/conformance/draft-projection-v0/cases.json`.
 
 ## Prerequisites
 

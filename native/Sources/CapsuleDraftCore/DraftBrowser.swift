@@ -8,21 +8,54 @@ public struct DraftBrowser {
     public private(set) var state: State = .empty
     public init() {}
 
-    public mutating func openExample() {
-        // Embedded bytes from examples/jobs/hello.proposal.json. No path or URL input.
-        open(source: Data("export default function (input) { return input; }\n".utf8),
-             input: Data(#"{"message":"hello"}"#.utf8))
+    // Exact examples/jobs/hello.proposal.json, embedded to avoid runtime file access.
+    static let hello = Data(#"""
+    {
+      "apiVersion": "capsule.dev/v0",
+      "kind": "JobProposal",
+      "source": {
+        "entrypoint": "main.mjs",
+        "files": {
+          "main.mjs": "export default function (input) { return input; }\n"
+        }
+      },
+      "runtimeProfile": "bun-data@1",
+      "input": {
+        "slot": "primary-data",
+        "kind": "inline-json",
+        "value": {
+          "message": "hello"
+        }
+      },
+      "requestedLimits": {
+        "wallTimeMs": 5000
+      },
+      "outputs": [
+        {
+          "slot": "transformed-json",
+          "kind": "inline-json",
+          "maxBytes": 65536
+        }
+      ],
+      "labels": {
+        "example": "hello"
+      }
     }
 
-    mutating func open(source: Data?, input: Data?) {
-        guard let source, let input else {
+    """#.utf8)
+
+    public mutating func openExample() {
+        open(Self.hello)
+    }
+
+    mutating func open(_ proposal: Data?) {
+        guard let proposal else {
             state = .unavailable
             return
         }
-        do {
-            state = .valid(try DraftProjection.hello(source: source, input: input))
-        } catch {
-            state = .invalid(error)
+        switch projectDraft(proposal) {
+        case .draft(let draft): state = .valid(draft)
+        case .refusal(let reason): state = .invalid(reason)
         }
     }
 

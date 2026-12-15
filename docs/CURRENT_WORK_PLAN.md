@@ -3,9 +3,11 @@
 [Integrated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) **PASSED**
 through [#432](https://github.com/Shrimpworks/capsule-corp/pull/432).
 Main tree verified and #423–431 retired.
-[M8.1 inventory and M8.2 checkpoint definition](MILESTONE_8_INTEGRATION.md)
-**PASSED**. M8 **IN_PROGRESS — TRENDING_GOOD**. Next prove byte
-validation and a single registration across the offline workflow.
+[M8 offline integration](MILESTONE_8_INTEGRATION.md) **PASSED** through
+M8.6. Run `pnpm integration` for clean and interrupted single-registration
+histories. Installed M8 remains **BLOCKED**. Next assess separation of
+simulation authority and state before designing any installed consumer.
+The [diagnostic proposal](IDENTITY_DIAGNOSTIC_PROPOSAL.md) remains ungranted.
 [E1 synthetic readiness](E1_OFFLINE_HANDOFF.md) **PASSED** independent
 review. [E1-15 assessment](E1_OBSERVATION_FEASIBILITY.md) found no
 permitted complete observer. Keep signing and E1 **BLOCKED**.

@@ -98,7 +98,8 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 55. [Integrated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) — PR audit and integration path
 56. [E1 offline handoff](E1_OFFLINE_HANDOFF.md) — synthetic decisions and future no-launch scope
 57. [E1-15 observation feasibility](E1_OBSERVATION_FEASIBILITY.md) — coverage, limits and diagnostic options
-58. [Milestone 8 integration](MILESTONE_8_INTEGRATION.md) — reuse audit and no-guest checkpoint
+58. [Milestone 8 integration](MILESTONE_8_INTEGRATION.md) — offline single-registration integration and no-guest checkpoint
+59. [Identity diagnostic proposal](IDENTITY_DIAGNOSTIC_PROPOSAL.md) — separate, ungranted comparison with no E1 credit
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

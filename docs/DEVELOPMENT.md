@@ -190,6 +190,21 @@ switching proposals cancel a pending review. Reload for a new simulation.
 The page never signs, sends, saves or runs a proposal. See the
 [offline review contract](OFFLINE_APPROVAL_EXPERIENCE.md).
 
+## Verify one registration through completion
+
+Run `pnpm integration` to build the protocol and run the test-only
+[Milestone 8 workflow](MILESTONE_8_INTEGRATION.md). Expect two identical
+agent summaries and one simulated start per history. The fixed public
+owner result is checked in memory. No proposal or command-line execution
+parameters are accepted. The earlier HTML walkthrough below is separate.
+
+For the repeated race check, first build the protocol with the command
+above, then run this from the repository root with the pinned Go toolchain.
+
+```sh
+go test -race -count=3 -run '^(TestWorkflow.*|TestSingleAttempt)$' ./internal/execution/registrationstate -args -offline-custody
+```
+
 ## Follow a simulated attempt offline
 
 Run `pnpm walkthrough` and open `dist/offline-attempt.html` directly.

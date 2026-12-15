@@ -186,6 +186,8 @@ without signing or executing anything.
 Run `pnpm custody` to verify [exact input custody](docs/OFFLINE_INPUT_CUSTODY.md)
 through attempt selection on two public proposals, without running either.
 
+Run `pnpm simulation:boundary` to [test simulation separation and recovery](docs/MILESTONE_9_PREPARATION.md) with unsigned examples.
+
 Run `pnpm integration` to [verify one registration through a simulated result](docs/MILESTONE_8_INTEGRATION.md#offline-integration-evidence).
 The test compares clean and interrupted histories without running the submitted source.
 

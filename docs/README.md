@@ -54,7 +54,8 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 22. [Public-key approval to FakeBackend integration](APPROVAL_FAKE_LIFECYCLE_INTEGRATION.md) —
     unwired public-fixture verification, durable one-attempt creation, response-loss/restart
     convergence, and `AttemptID`-only no-guest fake lifecycle evidence
-23. [Current work plan](CURRENT_WORK_PLAN.md) — product priorities, acceptance criteria, blockers and historical assignments
+23. [Current work plan](CURRENT_WORK_PLAN.md) — product priorities, acceptance criteria and blockers.
+    See [work plan history](CURRENT_WORK_PLAN_HISTORY.md) for superseded assignments and earlier checkpoints.
 24. [C5b19 benign teardown experiment plan](C5B19_BENIGN_TEARDOWN_EXPERIMENT_PLAN.md) —
     bounded fault matrix and review gates
 

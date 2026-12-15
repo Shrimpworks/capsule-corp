@@ -104,3 +104,15 @@ func typeScriptParity(id: String) throws {
     }
     #expect(draft.limits.outputMaxBytes == 9_007_199_254_740_991)
 }
+
+@Test func firstRefusalOrder() {
+    let hello = String(decoding: DraftBrowser.hello, as: UTF8.self)
+    let labels = hello.replacingOccurrences(of: #""example": "hello""#, with: #""a":1,"0":"x""#)
+    #expect(projectDraft(Data(labels.utf8)) == .refusal(.schema("LABELS")))
+
+    // The four keys occupy 13 bytes. The last scalar crosses both limits.
+    let padding = String(repeating: "a", count: 1_572_864 - 13 - 65_535)
+    let prefix = String(repeating: "b", count: 65_535)
+    let raw = #"{"source":{"files":{"x":"\#(padding)"}},"y":"\#(prefix)😀"}"#
+    #expect(projectDraft(Data(raw.utf8)) == .refusal(.malformed("STRING_BYTES")))
+}

@@ -68,6 +68,13 @@ extension JSONValue {
     private func validateLabels() throws(DraftRefusal) {
         let labels = try object()
         guard labels.count <= 8 else { throw .schema("LABELS") }
+        // Object.entries visits array indices first. Every such label is
+        // invalid, even if an earlier non-index key has a non-string value.
+        for (key, _) in labels {
+            if let index = UInt32(key), index < UInt32.max, String(index) == key {
+                throw .schema("LABELS")
+            }
+        }
         for (key, value) in labels {
             guard key.utf8.allSatisfy({ $0 < 128 }), key.wholeMatch(of: /[a-z][a-z0-9-]{0,31}/) != nil else { throw .schema("LABELS") }
             let text = try value.text()

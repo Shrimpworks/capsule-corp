@@ -134,7 +134,15 @@ struct ProposalJSON {
                 return String(decoding: result, as: UTF8.self)
             case 92: try escape(into: &result)
             case 0...31: throw .malformed("SYNTAX")
-            default: result.append(b)
+            default:
+                result.append(b)
+                // The document is valid UTF-8. Check both budgets at scalar
+                // boundaries so a simultaneous overflow has the oracle's code.
+                if b >= 0xc0 {
+                    while let next = bytes.first, next & 0xc0 == 0x80 {
+                        result.append(bytes.removeFirst())
+                    }
+                }
             }
             guard result.count <= limit else { throw .malformed(key ? "KEY_BYTES" : "STRING_BYTES") }
             guard textBytes + result.count <= Self.textLimit else { throw .malformed("DECODED_TEXT") }

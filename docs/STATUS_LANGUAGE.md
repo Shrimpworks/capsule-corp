@@ -92,6 +92,7 @@ limitations remain in the linked plans, ledger, ADRs, and control matrix.
 | [Milestone 7 offline design](MILESTONE_7_DESIGN.md) | `PASSED` | Independent design and [proposal](E1_AUTHORIZATION_PROPOSAL.md) review complete. [Manifest](E1_READINESS.md) ungranted. E1 and installed acceptance remain `BLOCKED`. |
 | [Consolidated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) | `PASSED` | #432 merged at 50c9abd. Tree matched and #423–431 retired. |
 | [E1-15 assessment](E1_OBSERVATION_FEASIBILITY.md) | `PASSED` | Evidence limits identified. Full observation and E1 remain `BLOCKED`. |
+| [M10 offline delivery and planning](MILESTONE_10_DELIVERY.md) | `PASSED` | Combined rehearsal command and ordered alpha prerequisites. Installation and guest execution remain `BLOCKED`. |
 | [M9 offline preparation](MILESTONE_9_PREPARATION.md) | `PASSED` | Unsigned simulation fixtures and installation requirements only. ADR-0051 is Proposed. Installed rehearsal and M7 acceptance remain `BLOCKED`. |
 | [M8.1–M8.6](MILESTONE_8_INTEGRATION.md) | `PASSED` | One test registration through synthetic completion, recovery and audience checks. Installed checkpoint and [diagnostic](IDENTITY_DIAGNOSTIC_PROPOSAL.md) remain `BLOCKED`. |
 | [E1 offline readiness](E1_OFFLINE_HANDOFF.md) | `PASSED` | Synthetic model only. Observer feasibility, native revision, signing and E1 remain `BLOCKED`. |

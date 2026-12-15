@@ -1,5 +1,11 @@
 # Current work plan — independent product work
 
+[Milestone 10 offline delivery and planning](MILESTONE_10_DELIVERY.md) **PASSED**.
+[PR #437](https://github.com/Shrimpworks/capsule-corp/pull/437) merged at
+28e0709 with the reviewed tree. Use `pnpm rehearse` for feedback.
+Defer separate simulator qualification. Installed work is **BLOCKED**
+on independent observation and launch-origin evidence, among other gates.
+
 [Integrated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) **PASSED**
 through [#432](https://github.com/Shrimpworks/capsule-corp/pull/432).
 Main tree verified and #423–431 retired.
@@ -8,8 +14,7 @@ M8.6. Run `pnpm integration` for clean and interrupted single-registration
 histories. [#436](https://github.com/Shrimpworks/capsule-corp/pull/436)
 merged at d30dc84 with a matching tree.
 [M9 offline preparation](MILESTONE_9_PREPARATION.md) **PASSED**.
-Keep using M8 while deciding whether native rehearsal justifies separate
-qualification under proposed ADR-0051. Installed operation remains **BLOCKED**.
+Keep using M8. ADR-0051 remains Proposed. Installed operation remains **BLOCKED**.
 The [diagnostic proposal](IDENTITY_DIAGNOSTIC_PROPOSAL.md) remains ungranted.
 [E1 synthetic readiness](E1_OFFLINE_HANDOFF.md) **PASSED** independent
 review. [E1-15 assessment](E1_OBSERVATION_FEASIBILITY.md) found no

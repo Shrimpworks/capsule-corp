@@ -176,6 +176,11 @@ pnpm install
 make ci
 ```
 
+For a first look, run `pnpm rehearse` and open the printed local HTML file
+after success. It runs the offline checks and builds a separate recorded
+walkthrough. [Compare successful and refused recovery](docs/MILESTONE_10_DELIVERY.md)
+without installing Capsule or executing submitted source.
+
 Run `pnpm preview` to [preview two fixed proposals offline](docs/DEVELOPMENT.md#preview-two-proposals-offline).
 The test stops before approval and never runs the proposed JavaScript.
 

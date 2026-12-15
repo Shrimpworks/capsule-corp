@@ -101,6 +101,7 @@ policy, execution, identity, content, runtimes, backends, updates, or evidence:
 58. [Milestone 8 integration](MILESTONE_8_INTEGRATION.md) — offline single-registration integration and no-guest checkpoint
 59. [Identity diagnostic proposal](IDENTITY_DIAGNOSTIC_PROPOSAL.md) — separate, ungranted comparison with no E1 credit
 60. [Milestone 9 preparation](MILESTONE_9_PREPARATION.md) — simulation authority, persistent state and installation dependencies
+61. [Milestone 10 delivery](MILESTONE_10_DELIVERY.md) — offline rehearsal and the two decisions before installed execution
 
 The [2026-10-15 project recovery report](PROJECT_RECOVERY_2026_10_15.md) records contributor-tool
 readiness, the reproduced baseline, prioritized repairs and the initial execution plan.

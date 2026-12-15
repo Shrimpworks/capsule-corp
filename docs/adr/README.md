@@ -105,4 +105,7 @@ its core conclusion.
 - [ADR-0050: Retain canonical inline input with its registration](0050-retain-canonical-inline-input.md)
   — Accepted. Custody principle only.
 
+- [ADR-0051: Separate installed simulation authority from execution](0051-separate-installed-simulation-authority.md)
+  — Proposed. Offline preparation only. Installed work remains `BLOCKED`.
+
 Use [the ADR template](TEMPLATE.md) for new decisions.

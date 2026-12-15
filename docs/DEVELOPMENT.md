@@ -190,6 +190,14 @@ switching proposals cancel a pending review. Reload for a new simulation.
 The page never signs, sends, saves or runs a proposal. See the
 [offline review contract](OFFLINE_APPROVAL_EXPERIENCE.md).
 
+## Check the proposed simulation boundary
+
+Run `pnpm simulation:boundary` for the [M9 offline tests](MILESTONE_9_PREPARATION.md).
+Expect separation, recovery and admission cases. The tests use a fixed
+unsigned decision and synthetic trust inputs. They never install software,
+sign a decision or run the submitted source. A plain Go test without the
+offline custody option skips these cases.
+
 ## Verify one registration through completion
 
 Run `pnpm integration` to build the protocol and run the test-only

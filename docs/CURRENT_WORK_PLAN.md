@@ -5,8 +5,11 @@ through [#432](https://github.com/Shrimpworks/capsule-corp/pull/432).
 Main tree verified and #423–431 retired.
 [M8 offline integration](MILESTONE_8_INTEGRATION.md) **PASSED** through
 M8.6. Run `pnpm integration` for clean and interrupted single-registration
-histories. Installed M8 remains **BLOCKED**. Next assess separation of
-simulation authority and state before designing any installed consumer.
+histories. [#436](https://github.com/Shrimpworks/capsule-corp/pull/436)
+merged at d30dc84 with a matching tree.
+[M9 offline preparation](MILESTONE_9_PREPARATION.md) **PASSED**.
+Keep using M8 while deciding whether native rehearsal justifies separate
+qualification under proposed ADR-0051. Installed operation remains **BLOCKED**.
 The [diagnostic proposal](IDENTITY_DIAGNOSTIC_PROPOSAL.md) remains ungranted.
 [E1 synthetic readiness](E1_OFFLINE_HANDOFF.md) **PASSED** independent
 review. [E1-15 assessment](E1_OBSERVATION_FEASIBILITY.md) found no

@@ -36,12 +36,12 @@ short design note or mockup showing the task, states and available actions. Logi
 and tests may proceed independently while the design awaits approval.
 
 End each UI stage with a short owner click-check script. Give a starting state, actions and
-expected results. A draft preview with an editor might use these steps.
+expected results. For the draft viewer, use these steps.
 
-1. Open a sample proposal and check that **Unregistered draft** and the reason for unavailable
-   actions are visible.
-2. Focus the editor and press Delete. Only the selected text or preceding character should go.
-3. Tab through the controls. Check that neither Approve nor Run can be invoked.
+1. In `native/`, run `swift run CapsuleApp`. Open **Hello** with Cmd-O. Check that
+   **Unregistered draft**, the source, byte length, SHA-256 and limits are visible.
+2. Tab to **Approve** and **Run**. Confirm both are disabled and VoiceOver reads each reason.
+3. Press Escape. Confirm the draft closes and nothing else changes.
 
 Record anything the owner or reviewer has yet to observe on a real Mac as
 **[unverified] on a real Mac**. Offscreen rendering can check layout but cannot establish how

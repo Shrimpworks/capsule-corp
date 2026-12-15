@@ -5,6 +5,7 @@
       "**",
       "!!**/node_modules",
       "!!**/dist",
+      "!!native/.build",
       "!!**/coverage",
       "!!artifacts/**/target",
       "!!schemas/conformance/v0/manifest.json",

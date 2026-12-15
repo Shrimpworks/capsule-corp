@@ -11,6 +11,32 @@ machine-loss recovery drill), see
 [Development machine setup and recovery](DEV_MACHINE_SETUP_AND_RECOVERY.md). This page remains the
 canonical reference for exact toolchain pins and common commands.
 
+## Inspect the native public draft
+
+Use Swift 6 on macOS (provisional deployment target 14, developed with
+Xcode 26.6). The Swift package has no external dependencies. From the
+repository root, build and test, then open the viewer with the last command.
+
+```sh
+cd native
+swift build
+swift test
+swift run CapsuleApp
+```
+
+Choose **Hello** in Tasks or press **⌘O**. Check the **Unregistered draft**
+label, escaped `main.mjs` (50 bytes including the final LF), source SHA-256,
+19-byte canonical input commitment, inline JSON slots, requested profile,
+5,000 ms wall time and 65,536-byte output cap. Press **Escape** or choose
+**Dismiss** to clear the detail. The viewer has no registration, approval,
+signing or execution route. It needs no installation, key, service or guest.
+
+The single embedded example mirrors [Hello](../examples/jobs/hello.proposal.json).
+The core uses platform CryptoKit SHA-256 and ADR-0043 byte escaping.
+It accepts only the fixed example and does not resolve general proposals.
+Cross-language fixture parity is pending the W0 corpus at
+`schemas/conformance/draft-projection-v0/`.
+
 ## Prerequisites
 
 - Go at the version `go.mod` declares (1.26.12 at time of writing). Read the pin from `go.mod`

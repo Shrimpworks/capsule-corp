@@ -81,7 +81,7 @@ limitations remain in the linked plans, ledger, ADRs, and control matrix.
 
 | Work item | Status | What that means now |
 | --- | --- | --- |
-| [Application and CLI delivery](CURRENT_WORK_PLAN.md#m11-product-delivery) | `IN_PROGRESS — TRENDING_GOOD` | Offline rehearsal and delivery plan available. Start M11.1 with the native draft detail view. Application and CLI implementation remain outstanding. Installed approval and execution are `BLOCKED`. |
+| [Application and CLI delivery](CURRENT_WORK_PLAN.md#m11-product-delivery) | `IN_PROGRESS — TRENDING_GOOD` | [Native viewer](DEVELOPMENT.md#inspect-the-native-public-draft) builds for one unregistered Hello draft (50-byte source, 19-byte inline input, 5,000 ms, 65,536-byte JSON output cap). GUI walkthrough, shared fixture parity and CLI remain outstanding. Registration, approval and execution are `BLOCKED`. |
 | Internal-alpha architecture and release audit | `PASSED` | Five independent audits converged on Accepted ADR-0040: one owner Mac, exact `main.mjs`, bounded inline JSON, human Broker approval, one fresh governed guest per attempt, and explicit internal/external-alpha separation. The product parent remains `IN_PROGRESS — TRENDING_GOOD` and admission remains `BLOCKED`. |
 | Single-file `.mjs` byte and `SourceManifest` foundation | `PASSED` | Exact passive bytes, caps, canonical manifests, and Go/TypeScript fixtures meet the M1 scope. |
 | Current contract/field-authority corpus | `PASSED` | Generated verification closes 95 rules, 502 cases, 624 fixtures, and 1,203 classified fields across 95 profiles and 60 targets. These are current whole-repository totals; older slice totals remain historical evidence only. |

@@ -92,7 +92,7 @@ limitations remain in the linked plans, ledger, ADRs, and control matrix.
 | [Milestone 7 offline design](MILESTONE_7_DESIGN.md) | `PASSED` | Independent design and [proposal](E1_AUTHORIZATION_PROPOSAL.md) review complete. [Manifest](E1_READINESS.md) ungranted. E1 and installed acceptance remain `BLOCKED`. |
 | [Consolidated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) | `PASSED` | #432 merged at 50c9abd. Tree matched and #423–431 retired. |
 | [E1-15 assessment](E1_OBSERVATION_FEASIBILITY.md) | `PASSED` | Evidence limits identified. Full observation and E1 remain `BLOCKED`. |
-| [M8.1–M8.2](MILESTONE_8_INTEGRATION.md) | `PASSED` | Reuse inventory and checkpoint definition only. M8 integration is `IN_PROGRESS — TRENDING_GOOD`. |
+| [M8.1–M8.6](MILESTONE_8_INTEGRATION.md) | `PASSED` | One test registration through synthetic completion, recovery and audience checks. Installed checkpoint and [diagnostic](IDENTITY_DIAGNOSTIC_PROPOSAL.md) remain `BLOCKED`. |
 | [E1 offline readiness](E1_OFFLINE_HANDOFF.md) | `PASSED` | Synthetic model only. Observer feasibility, native revision, signing and E1 remain `BLOCKED`. |
 | [Milestone 7 preparation](INSTALLATION_TRUST_READINESS.md) | `PASSED` | E1 matrix and decision options prepared. Installed evidence and milestone acceptance remain `BLOCKED`. |
 | [Milestone 5 assessment](ALPHA_INTEGRATION_ASSESSMENT.md) | `PASSED` | Combined integration review. Custody follow-up completed in M6 for fixtures. |

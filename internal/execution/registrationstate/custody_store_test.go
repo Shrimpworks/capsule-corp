@@ -31,6 +31,7 @@ type custodyImage struct {
 	Version  string
 	State    installationState
 	Payloads []custodyEntry
+	Workflow *workflowState `json:",omitempty"`
 }
 
 var errCustody = errors.New("offline custody mismatch")
@@ -55,26 +56,42 @@ func (p custodyPayload) validate(plan []byte) (v0.ExecutionPlanRoleBindings, err
 	if err != nil {
 		return roles, err
 	}
+	return roles, p.validateAgainst(plan, roles)
+}
+
+// validateAgainst has no locator, storage, grant or execution authority.
+// The caller independently selects trusted role bindings.
+func (p custodyPayload) validateAgainst(plan []byte, roles v0.ExecutionPlanRoleBindings) error {
+	if len(p.Source) == 0 || len(p.Source) > 262144 || len(p.Input) == 0 || len(p.Input) > transport.PayloadMaximumBytes {
+		return errCustody
+	}
 	decoded, err := v0.DecodeExecutionPlan(plan, roles)
 	if err != nil {
-		return roles, err
+		return err
 	}
 	view := decoded.View()
 	if uint64(len(p.Source)) != uint64(view.SourceByteLength) || uint64(len(p.Input)) != uint64(view.InlineInputByteLength) ||
 		transport.ValidateCanonicalJSON(p.Input) != nil || sha256.Sum256(p.Input) != view.InlineInputDigest {
-		return roles, errCustody
+		return errCustody
 	}
 	manifest, err := v0.DecodeSourceManifest(p.Manifest, v0.SourceManifestMediaType, p.Source)
 	if err != nil || manifest.Digest() != view.SourceManifestDigest {
-		return roles, errCustody
+		return errCustody
 	}
-	return roles, nil
+	return nil
 }
 
 func (image custodyImage) validate() error {
 	s := image.State
 	trusted := ordinaryInitialState()
-	if image.Version != custodyVersion || len(s.Registrations) > 2 || len(s.Registrations) != len(image.Payloads) ||
+	if image.Workflow != nil {
+		if image.Version != workflowVersion || image.Workflow.validate(s) != nil {
+			return errCustody
+		}
+	} else if image.Version != custodyVersion {
+		return errCustody
+	}
+	if len(s.Registrations) > 2 || len(s.Registrations) != len(image.Payloads) ||
 		s.InstallationID != trusted.InstallationID || s.SupervisorID != trusted.SupervisorID ||
 		s.EpochSequence != trusted.EpochSequence || s.EpochDigest != trusted.EpochDigest ||
 		s.TimeHighWaterUnixSeconds < trusted.TimeHighWaterUnixSeconds || validateTrustAdmission(&s) != nil {
@@ -101,19 +118,28 @@ func (image custodyImage) validate() error {
 }
 
 type custodyStore struct {
-	path   string
-	fenced bool
+	path     string
+	workflow bool
+	fenced   bool
 	// Test faults apply to named commits, never to time advancement.
 	abort, lose string
 }
 
 func newCustodyStore(t *testing.T) *custodyStore {
 	t.Helper()
-	s := &custodyStore{path: filepath.Join(t.TempDir(), "custody.json")}
+	return newFixtureStore(t, false)
+}
+func newFixtureStore(t *testing.T, workflow bool) *custodyStore {
+	t.Helper()
+	s := &custodyStore{path: filepath.Join(t.TempDir(), "custody.json"), workflow: workflow}
 	genesis := custodyImage{Version: custodyVersion, State: installationState{
 		InitialState: ordinaryInitialState(), RegistrationSetDigest: emptyRegistrationSetDigest(),
 		ApprovalSetDigest: emptyApprovalSetDigest(), AttemptSetDigest: emptyAttemptSetDigest(),
 	}}
+	if workflow {
+		genesis.Version = workflowVersion
+		genesis.Workflow = &workflowState{Digest: lifecycleSetDigest(nil)}
+	}
 	if err := s.publish(genesis, "genesis"); err != nil {
 		t.Fatal(err)
 	}
@@ -127,7 +153,7 @@ func (s *custodyStore) load(ctx context.Context) (custodyImage, error) {
 	if err := ctx.Err(); err != nil {
 		return custodyImage{}, err
 	}
-	image, err := readCustodyImage(s.path)
+	image, err := readImage(s.path, s.workflow)
 	if err != nil {
 		s.fenced = true
 		return custodyImage{}, err
@@ -136,6 +162,9 @@ func (s *custodyStore) load(ctx context.Context) (custodyImage, error) {
 }
 
 func readCustodyImage(path string) (custodyImage, error) {
+	return readImage(path, false)
+}
+func readImage(path string, workflow bool) (custodyImage, error) {
 	var empty custodyImage
 	info, err := os.Lstat(path)
 	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm() != 0600 || !custodySizeAllowed(info.Size()) {
@@ -152,7 +181,7 @@ func readCustodyImage(path string) (custodyImage, error) {
 		return empty, errCustody
 	}
 	var image custodyImage
-	if decodeOneClosedJSON(raw, &image) != nil || image.validate() != nil {
+	if decodeOneClosedJSON(raw, &image) != nil || (image.Workflow != nil) != workflow || image.validate() != nil {
 		return empty, errCustody
 	}
 	exact, err := json.Marshal(image)
@@ -167,6 +196,9 @@ func custodySizeAllowed(size int64) bool {
 }
 
 func (s *custodyStore) publish(image custodyImage, kind string) error {
+	if (image.Workflow != nil) != s.workflow {
+		return errCustody
+	}
 	if err := image.validate(); err != nil {
 		return err
 	}

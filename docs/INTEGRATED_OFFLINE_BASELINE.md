@@ -86,6 +86,17 @@ Retain 2.9.2 pending one candidate's provenance, transitive and license
 comparison, bounded wrapper, mutation, restoration, fuzz and resource
 evidence, plus an explicit upgrade and rollback disposition.
 
+## Maintenance disposition
+
+[PR #433](https://github.com/Shrimpworks/capsule-corp/pull/433) merged
+at fea978b after seven applicable hosted checks. Matching CodeQL steps,
+action pins and grouped tooling replaced #367, #389, #397 and #412–415.
+Their diffs were checked against main and the superseded PRs retired.
+[PR #434](https://github.com/Shrimpworks/capsule-corp/pull/434) merged
+at 79fc0a7 with the observation decision and M8 scope. Verified its docs
+tree against 04f5c77 and all remaining paths against e8a934f. These
+decisions do not cover subsequent bot proposals or either CBOR upgrade.
+
 ## Verification and limits
 
 In a clean linked checkout, frozen install and `make ci CI_BASE=20efae8`

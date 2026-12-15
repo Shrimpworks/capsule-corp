@@ -11,6 +11,19 @@ It adds no product Go implementation, dependency or installed endpoint.
 This integration adds a regression test for the ungranted draft and the
 [E1 handoff](E1_OFFLINE_HANDOFF.md).
 
+## Integration outcome
+
+Fresh GPT-6.3 Astra High review **PASSED** the combined diff through
+40894a31ebb804e39f84e2579a0e97035aa15a4e. It checked ancestry, changes
+across fixtures, tests, offline boundaries, links and E1 draft hashes.
+Seven applicable hosted checks passed, nightly Go was skipped and there
+were no unresolved review threads. GitHub required linear history.
+[#432](https://github.com/Shrimpworks/capsule-corp/pull/432) was squash
+merged at 50c9abd23c36b2a4ffe95a0f0816da476ba5d26e. Main and the reviewed
+head both resolved to tree d14bb29a81c9b18c1be6e89b421715d5ff3f051a.
+After checking each head for inclusion, #423–431 were closed without
+deleting their branches. The following audit records pre-merge state.
+
 ## Source PRs
 
 | Draft | Head | GitHub base at audit | Included work |
@@ -30,7 +43,7 @@ each had seven successful checks, the others four. Nightly Go was skipped.
 No submitted GitHub reviews or unresolved review threads were returned.
 Scoped design reviews do not approve a combined merge.
 
-**Integration path.** Review one combined PR from
+**Original integration path.** Review one combined PR from
 `codex/integrated-offline-baseline` to main. No cherry-picks or parallel
 landings. Recheck every source head and main for drift, review any delta,
 require green checks and resolve conversations. Verify the resulting main
@@ -51,6 +64,27 @@ observations, with no claim about root cause or present compatibility.
 | #389 setup-node, #412 setup-go, #415 dependency-review | Seven successes each | Recheck action pins and permissions on current main |
 | #397 pnpm setup | Go failed | Investigate against current workflow |
 | #413, #414 CodeQL | Both language analyses failed on both PRs, CodeQL neutral | Evaluate init and analyze together against the same version |
+
+## Dependency follow-up
+
+The failed [TypeScript run](https://github.com/Shrimpworks/capsule-corp/actions/runs/44759790218)
+included new Markdown formatting differences. The [pnpm PR scan](https://github.com/Shrimpworks/capsule-corp/actions/runs/42239740979)
+flagged GO-2026-6809 in the old Go library. The current Go 1.26.12 baseline
+passes the scan. The [analyze](https://github.com/Shrimpworks/capsule-corp/actions/runs/46021659429)
+and [init](https://github.com/Shrimpworks/capsule-corp/actions/runs/46021662253)
+runs both reported mismatched CodeQL action versions. Test both at one
+pin and group future updates. Keep tooling changes separate from the parser.
+
+**PASSED** for isolated protocol checks on #388 and #396. For each,
+substitute only its cbor version and sums into temporary copies of
+50c9abd's module files, run `go mod verify -modfile=<copy.mod>`,
+`go test -mod=readonly -modfile=<copy.mod> -count=1 ./internal/protocol/...`
+and repeat module verification. Both candidate checks passed. Neither
+changes the [GO-1 selection](ECOSYSTEM_REUSE_AND_ADOPTION.md) or
+[ADR-0019 evidence](adr/0019-bounded-deterministic-cbor-and-cose.md).
+Retain 2.9.2 pending one candidate's provenance, transitive and license
+comparison, bounded wrapper, mutation, restoration, fuzz and resource
+evidence, plus an explicit upgrade and rollback disposition.
 
 ## Verification and limits
 

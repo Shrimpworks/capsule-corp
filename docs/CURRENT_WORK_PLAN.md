@@ -1,9 +1,14 @@
 # Current work plan — independent product work
 
 [Integrated offline baseline](INTEGRATED_OFFLINE_BASELINE.md) **PASSED**
-locally across #423–431. Combined PR review remains open.
+through [#432](https://github.com/Shrimpworks/capsule-corp/pull/432).
+Main tree verified and #423–431 retired.
+[M8.1 inventory and M8.2 checkpoint definition](MILESTONE_8_INTEGRATION.md)
+**PASSED**. M8 **IN_PROGRESS — TRENDING_GOOD**. Next prove byte
+validation and a single registration across the offline workflow.
 [E1 synthetic readiness](E1_OFFLINE_HANDOFF.md) **PASSED** independent
-review. Establish E1-15 observer feasibility before considering signing.
+review. [E1-15 assessment](E1_OBSERVATION_FEASIBILITY.md) found no
+permitted complete observer. Keep signing and E1 **BLOCKED**.
 
 [Milestone 7 offline design](MILESTONE_7_DESIGN.md) **PASSED**.
 ADR-0050 is Accepted for the custody principle only. The [E1 authorization proposal](E1_AUTHORIZATION_PROPOSAL.md)

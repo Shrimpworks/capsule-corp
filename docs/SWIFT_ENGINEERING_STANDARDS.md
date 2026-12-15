@@ -40,7 +40,9 @@ expected results. For the draft viewer, use these steps.
 
 1. In `native/`, run `swift run CapsuleApp`. Open **Hello** with Cmd-O. Check that
    **Unregistered draft**, the source, byte length, SHA-256 and limits are visible.
-2. Tab to **Approve** and **Run**. Confirm both are disabled and VoiceOver reads each reason.
+2. Tab through the controls. Confirm VoiceOver reads why approval and running are unavailable.
+   If an approved design shows **Approve** and **Run**, tab to both and check that each is
+   disabled and VoiceOver reads its reason.
 3. Press Escape. Confirm the draft closes and nothing else changes.
 
 Record anything the owner or reviewer has yet to observe on a real Mac as

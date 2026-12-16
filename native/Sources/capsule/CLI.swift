@@ -87,6 +87,20 @@ enum CLI {
             let guidance = switch reason.code {
             case "RAW_BYTES":
                 "Reduce the proposal to \(proposalByteLimit) bytes or fewer."
+            case "DEPTH":
+                "Reduce the nesting of JSON arrays and objects."
+            case "ARRAY_ELEMENTS", "TOTAL_ELEMENTS":
+                "Reduce the number of items in the JSON arrays."
+            case "OBJECT_MEMBERS", "TOTAL_MEMBERS", "NODES":
+                "Reduce the number of fields and values in the proposal."
+            case "KEY_BYTES", "STRING_BYTES", "DECODED_TEXT":
+                "Shorten JSON keys or strings to fit the proposal text limits."
+            case "INTEGER_RANGE":
+                "Use integers between -9007199254740991 and 9007199254740991."
+            case "INTEGER_GRAMMAR":
+                "Use whole numbers without exponents, decimal points, leading zeros or negative zero."
+            case "UTF8_BOM":
+                "Remove the byte order mark at the start of the proposal."
             case "SOURCE_FILE_BYTES":
                 "Check that main.mjs is valid UTF-8 without a byte order mark and fits the source limit."
             case "INLINE_INPUT_BYTES":

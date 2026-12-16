@@ -135,3 +135,20 @@ private func temporaryDirectory() throws -> URL {
     #expect(output.bytes == Data(expected.utf8))
     #expect(output.error.isEmpty)
 }
+
+@Test func humanArrayLimitRefusal() throws {
+    let proposal = String(decoding: DraftBrowser.hello, as: UTF8.self)
+        .replacingOccurrences(of: #""message": "hello""#,
+                              with: #""message": ["# + String(repeating: "0,", count: 256) + "0]")
+    let bytes = Data(proposal.utf8)
+    #expect(projectDraft(bytes) == .refusal(.malformed("ARRAY_ELEMENTS")))
+    let output = try invoke(["draft", "preview"], input: bytes)
+    let expected = """
+    Draft refused. Reduce the number of items in the JSON arrays.
+    Registration, approval, signing and launch are unavailable for local drafts.
+
+    """
+    #expect(output.status == 1)
+    #expect(output.bytes == Data(expected.utf8))
+    #expect(output.error.isEmpty)
+}

@@ -30,7 +30,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: swift build
-      - run: swift test
+      - name: Test viewer, core and built capsule CLI against draft fixtures
+        run: swift test
 
   compiled-artifact-archive:
     name: Compiled artifact archive

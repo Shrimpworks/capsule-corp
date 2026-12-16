@@ -30,7 +30,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: swift build
-      - name: Test viewer, core and built capsule CLI against draft fixtures
+      - name: Reject persistence APIs in the draft viewer and core
+        run: |
+          if grep -rEn 'UserDefaults|AppStorage|SceneStorage|Keychain|Security|SecItem|CloudKit|Ubiquitous|SwiftData|CoreData|FileManager|FileHandle|contentsOf:|\.write\(to:|SQLite|sqlite3|fopen\(' Sources/CapsuleApp Sources/CapsuleDraftCore; then
+            exit 1
+          else
+            test "$?" = 1
+          fi
+      - name: Test session review, viewer, core and built capsule CLI against draft fixtures
         run: swift test
 
   compiled-artifact-archive:

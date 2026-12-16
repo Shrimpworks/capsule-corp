@@ -6,7 +6,51 @@ public struct DraftBrowser {
     }
 
     public private(set) var state: State = .empty
-    public init() {}
+    package private(set) var history: [LocalDraft] = []
+    // Keep the preview state independent of session-local review selection.
+    private var selectedID: Int?
+    private let now: () -> Date
+
+    /// Start a new, empty session using the system clock for local expiry.
+    public init() {
+        self.init(now: Date.init)
+    }
+
+    package init(now: @escaping () -> Date) {
+        self.now = now
+    }
+
+    package var selected: LocalDraft? {
+        guard let id = selectedID else { return nil }
+        return history[id - 1]
+    }
+
+    package mutating func createLocalDraft() {
+        guard selectedID == nil, case .valid(let projection) = state else { return }
+        let id = history.count + 1
+        history.append(LocalDraft(id: id, projection: projection, now: now()))
+        selectedID = id
+    }
+
+    package mutating func revisit(_ id: Int) {
+        guard id > 0, id <= history.count else { return }
+        refresh()
+        selectedID = id
+        state = .valid(history[id - 1].projection)
+    }
+
+    package mutating func refresh() {
+        let instant = now()
+        for index in history.indices where history[index].state == .open {
+            history[index].apply(.expire, at: instant)
+        }
+    }
+
+    @discardableResult
+    package mutating func apply(_ action: LocalDraft.Action) -> Bool {
+        guard let id = selectedID else { return false }
+        return history[id - 1].apply(action, at: now())
+    }
 
     // Exact examples/jobs/hello.proposal.json, embedded to avoid runtime file access.
     static let hello = Data(#"""
@@ -49,6 +93,7 @@ public struct DraftBrowser {
     }
 
     mutating func open(_ proposal: Data?) {
+        selectedID = nil
         guard let proposal else {
             state = .unavailable
             return
@@ -59,7 +104,10 @@ public struct DraftBrowser {
         }
     }
 
+    /// End an open local review and clear the preview, retaining session history.
     public mutating func dismiss() {
+        apply(.dismiss)
+        selectedID = nil
         state = .empty
     }
 }

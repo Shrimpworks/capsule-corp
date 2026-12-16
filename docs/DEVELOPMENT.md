@@ -43,6 +43,11 @@ TypeScript known answers. The full suite also checks the case inventory and
 the embedded Hello bytes. Tests read the repository corpus directly at
 `schemas/conformance/draft-projection-v0/cases.json`.
 
+The M11.3 review model lives in `CapsuleDraftCore` only. Run
+`swift test --filter ReviewTests` from `native/` to check cancellation,
+decline, dismissal, 15-minute expiry, session-only history and unavailable
+results. Review, history and result views are deferred pending owner UI design.
+
 ## Validate and preview a local draft
 
 From the repository root on macOS, run these commands to inspect the same

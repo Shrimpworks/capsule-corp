@@ -43,10 +43,22 @@ TypeScript known answers. The full suite also checks the case inventory and
 the embedded Hello bytes. Tests read the repository corpus directly at
 `schemas/conformance/draft-projection-v0/cases.json`.
 
-The M11.3 review model lives in `CapsuleDraftCore` only. Run
-`swift test --filter ReviewTests` from `native/` to check cancellation,
-decline, dismissal, 15-minute expiry, session-only history and unavailable
-results. Review, history and result views are deferred pending owner UI design.
+### Review a local draft (Design A)
+
+1. From Hello, choose **Create local draft**. Check **This session** for
+   **Hello #1 · Open**. The detail shows a fixed local expiry time 15 minutes
+   after creation, the source digest prefix, input, exact limits and **None.
+   Never registered or run.**
+2. Tab through the controls with Keyboard Navigation enabled. Check VoiceOver
+   reads the draft number, state, rows and action names. Return must leave
+   both actions untouched. Escape closes the detail without ending the review.
+3. Reopen #1 and cancel it. Create #2 from Hello and decline it. Check both
+   actions are disabled on either ended draft. Leave #3 open until expiry
+   and check **Expired**. Quit and reopen to check the session is empty.
+
+Visual layout, focus, VoiceOver and live expiry are **[unverified] on a real Mac**.
+Use `swift test --filter reviewTextAndActions` in `native/` for the text and
+injected-clock checks.
 
 ## Validate and preview a local draft
 

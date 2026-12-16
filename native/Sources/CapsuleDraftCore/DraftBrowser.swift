@@ -107,6 +107,11 @@ public struct DraftBrowser {
     /// End an open local review and clear the preview, retaining session history.
     public mutating func dismiss() {
         apply(.dismiss)
+        closePreview()
+    }
+
+    /// Close the preview without ending the selected review.
+    package mutating func closePreview() {
         selectedID = nil
         state = .empty
     }

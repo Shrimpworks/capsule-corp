@@ -3,9 +3,11 @@ import SwiftUI
 
 @main
 struct CapsuleApp: App {
+    @State private var model = DraftModel()
+
     var body: some Scene {
         Window("Capsule", id: "drafts") {
-            DraftWindow()
+            DraftWindow(model: model)
                 .frame(minWidth: 740, minHeight: 520)
         }
         .defaultSize(width: 940, height: 640)
@@ -25,56 +27,81 @@ enum DraftCommand {
     func perform(on browser: inout DraftBrowser) {
         switch self {
         case .openExample: browser.openExample()
-        case .dismiss: browser.dismiss()
+        case .dismiss: browser.closePreview()
         }
     }
 }
 
 private struct DraftWindow: View {
-    @State private var browser = DraftBrowser()
+    let model: DraftModel
+    @Environment(\.locale) private var locale
+    @Environment(\.timeZone) private var timeZone
+    @Environment(\.scenePhase) private var phase
+
+    private func presentation(_ draft: LocalDraft) -> ReviewPresentation {
+        ReviewPresentation(draft, locale: locale, timeZone: timeZone)
+    }
 
     var body: some View {
         NavigationSplitView {
             List {
                 Section("Public examples") {
-                    Button {
-                        DraftCommand.openExample.perform(on: &browser)
-                    } label: {
-                        Label("Hello", systemImage: "doc.text")
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
+                    Button("Hello") { model.perform(.openExample) }
+                        .accessibilityLabel("Hello, public example")
+                        .keyboardShortcut(DraftCommand.openExample.shortcut)
+                }
+                Section("This session") {
+                    ForEach(model.browser.history) { draft in
+                        let row = presentation(draft)
+                        Button(row.sidebar) { model.select(row.id) }
+                            .accessibilityLabel(row.sidebar)
                     }
-                    .keyboardShortcut(DraftCommand.openExample.shortcut)
-                    .help("Open the bundled Hello draft (⌘O)")
                 }
             }
             .navigationTitle("Tasks")
             .navigationSplitViewColumnWidth(min: 180, ideal: 210)
         } detail: {
-            VStack(spacing: 0) {
-                if browser.state != .empty {
-                    HStack {
-                        Text("Unregistered draft").font(.headline)
-                        Spacer()
-                        Button("Dismiss") { DraftCommand.dismiss.perform(on: &browser) }
-                            .keyboardShortcut(DraftCommand.dismiss.shortcut)
-                    }
-                    .padding()
-                    Divider()
-                }
-                detail.frame(maxWidth: .infinity, maxHeight: .infinity)
-                Divider()
-                Label(DraftProjection.localReason,
-                      systemImage: "lock")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding()
+            if let selected = model.browser.selected {
+                ReviewDetail(review: presentation(selected), model: model)
+            } else {
+                preview
             }
+        }
+        .onExitCommand { model.perform(.dismiss) }
+        .onAppear { model.setVisible(true) }
+        .onDisappear { model.setVisible(false) }
+        .onChange(of: phase) { _, phase in
+            if phase == .active { model.refresh() }
+        }
+    }
+
+    private var preview: some View {
+        VStack(spacing: 0) {
+            if model.browser.state != .empty {
+                HStack {
+                    Text("Unregistered draft").font(.headline)
+                    Spacer()
+                    if case .valid = model.browser.state {
+                        Button("Create local draft") { model.create() }
+                            .accessibilityLabel("Create local draft from Hello")
+                    }
+                    Button("Dismiss") { model.perform(.dismiss) }
+                        .keyboardShortcut(DraftCommand.dismiss.shortcut)
+                }
+                .padding()
+                Divider()
+            }
+            detail.frame(maxWidth: .infinity, maxHeight: .infinity)
+            Divider()
+            Label(DraftProjection.localReason, systemImage: "lock")
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding()
         }
     }
 
     @ViewBuilder private var detail: some View {
-        switch browser.state {
+        switch model.browser.state {
         case .empty:
             ContentUnavailableView("No draft selected", systemImage: "doc",
                                    description: Text("Choose Hello in Tasks or press ⌘O."))

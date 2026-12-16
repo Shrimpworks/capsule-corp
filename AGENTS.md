@@ -195,6 +195,13 @@ canonical branch ledger in the same governed change.
 
 ## Working rules
 
+- Follow the [Swift engineering standards](docs/SWIFT_ENGINEERING_STANDARDS.md).
+  Under the 2026-12-14 owner rule, keep UI bare bones until the owner approves
+  a design. Use stock controls with no custom styling, extra screens or added
+  affordances. Provide a short design note or mockup before any new screen.
+  Logic, state models and tests may proceed independently. End each UI stage
+  with a short owner click-check script. Mark anything unseen on a real Mac
+  **[unverified] on a real Mac**.
 - Preserve deny-by-default capabilities.
 - Only the Execution Supervisor may authorize and own creation, termination,
   destruction, or reconciliation of a hostile guest. A narrowly enrolled helper

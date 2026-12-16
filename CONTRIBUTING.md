@@ -16,7 +16,8 @@ the distinction between requested authority and granted authority.
 6. For Go changes, read the [Go engineering standards](docs/GO_ENGINEERING_STANDARDS.md) and the
    [Capsule domain primer](docs/CAPSULE_DOMAIN_PRIMER.md). For JavaScript/TypeScript changes, read
    the [JS/TS engineering standards](docs/JAVASCRIPT_TYPESCRIPT_ENGINEERING_STANDARDS.md). For Rust
-   changes, read the [Rust engineering standards](docs/RUST_ENGINEERING_STANDARDS.md).
+   changes, read the [Rust engineering standards](docs/RUST_ENGINEERING_STANDARDS.md). For native changes,
+   read the [Swift engineering standards](docs/SWIFT_ENGINEERING_STANDARDS.md).
 7. Read the [licensing policy](docs/LICENSING.md). Do not submit third-party or generated material
    without compatible provenance, licensing, and retained notices.
 

@@ -271,6 +271,8 @@ schema/type/example/API replacement. See [Schema status](../schemas/README.md).
   throughout the protocol package.
 - [Rust engineering standards](RUST_ENGINEERING_STANDARDS.md) — the bar for the Rust Source
   Validator artifacts under `artifacts/mjs-source-validator-*`.
+- [Swift engineering standards](SWIFT_ENGINEERING_STANDARDS.md) — native draft boundaries,
+  SwiftUI design review, owner click-checks and testing for the app, CLI and shared core.
 - [Capsule domain primer](CAPSULE_DOMAIN_PRIMER.md) — fast-orientation vocabulary and Go package
   map for a contributor about to write or review Go code here.
 

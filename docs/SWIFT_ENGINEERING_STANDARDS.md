@@ -38,7 +38,13 @@ and tests may proceed independently while the design awaits approval.
 End each UI stage with a short owner click-check script. Give a starting state, actions and
 expected results. Build a real `.app` bundle for every click-check. The unbundled SwiftPM
 executable lacks an `Info.plist` and bundle identifier, so the Dock, Cmd-Tab and app activation
-can misbehave. A development bundle script is in progress.
+can misbehave. Use `swift run CapsuleApp` for layout only.
+
+Until the development bundle script lands, run `swift build --product CapsuleApp` in
+`native/`. Copy `$(swift build --show-bin-path)/CapsuleApp` into a local
+`Capsule.app/Contents/MacOS/`. In `Contents/Info.plist`, set `CFBundleExecutable` to
+`CapsuleApp`, `CFBundlePackageType` to `APPL` and `CFBundleIdentifier` to a unique
+development identifier such as `local.capsule.dev`.
 
 For the draft viewer, use these steps.
 
@@ -77,7 +83,7 @@ the inset sidebar edge on macOS 26. Include keyboard focus and focus rings in th
 - In `NSViewRepresentable` bridges and notification observers, capture the window and
   split view controller weakly. Never retain either object.
 - When sheets arrive, present only one at a time. While a sheet is open, disable menu
-  commands that change the screen beneath it and guard Cmd-Q against accidental dismissal.
+  commands that change the screen beneath it and guard Cmd-Q against quitting accidentally.
 
 ## Keyboard, accessibility and errors
 

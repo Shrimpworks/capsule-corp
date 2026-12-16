@@ -1,8 +1,8 @@
 import Foundation
 
 /// IDs are one-based positions in this session's append-only list.
-public struct LocalDraft: Identifiable, Equatable {
-    public enum State: String, CaseIterable {
+package struct LocalDraft: Identifiable, Equatable {
+    package enum State: String, CaseIterable {
         case open = "Under review"
         case cancelled = "Cancelled"
         case declined = "Declined"
@@ -10,22 +10,22 @@ public struct LocalDraft: Identifiable, Equatable {
         case dismissed = "Dismissed"
     }
 
-    public enum Action: CaseIterable {
+    package enum Action: CaseIterable {
         case cancel, decline, dismiss, expire
     }
 
-    public let id: Int
-    public let projection: DraftProjection
-    public let deadline: Date
-    public private(set) var state: State = .open
+    package let id: Int
+    package let projection: DraftProjection
+    package let deadline: Date
+    package private(set) var state: State = .open
 
-    public var declineReason: String? {
+    package var declineReason: String? {
         state == .declined ? "Owner chose not to proceed." : nil
     }
 
-    public static let result = "No result: never registered or run"
-    public static let approvalReason = "Approval requires the trusted Broker display fetching Supervisor-registered bytes."
-    public static let runReason = "Execution BLOCKED. Local drafts cannot be registered or run."
+    static let result = "No result: never registered or run"
+    static let approvalReason = "Approval requires the trusted Broker display fetching Supervisor-registered bytes."
+    static let runReason = "Execution BLOCKED. Local drafts cannot be registered or run."
 
     init(id: Int, projection: DraftProjection, now: Date) {
         self.id = id

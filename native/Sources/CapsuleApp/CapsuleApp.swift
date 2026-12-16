@@ -4,12 +4,14 @@ import SwiftUI
 @main
 struct CapsuleApp: App {
     @State private var model = DraftModel()
+    @State private var sidebar = SidebarState()
 
     var body: some Scene {
         Window("Capsule", id: "drafts") {
-            DraftWindow(model: model)
+            DraftWindow(model: model, sidebar: sidebar)
                 .frame(minWidth: 740, minHeight: 520)
         }
+        .commands { SidebarCommands(sidebar: sidebar) }
         .defaultSize(width: 940, height: 640)
     }
 }
@@ -32,8 +34,28 @@ enum DraftCommand {
     }
 }
 
-private struct DraftWindow: View {
+struct DraftWindow: View {
     let model: DraftModel
+    @Bindable var sidebar: SidebarState
+
+    private enum Row: Hashable {
+        case hello
+        case draft(Int)
+    }
+
+    private var selection: Binding<Row?> {
+        Binding {
+            if let draft = model.browser.selected { return .draft(draft.id) }
+            return model.browser.state == .empty ? nil : .hello
+        } set: { row in
+            switch row {
+            case .hello: model.perform(.openExample)
+            case .draft(let id): model.select(id)
+            case nil: break
+            }
+        }
+    }
+
     @Environment(\.locale) private var locale
     @Environment(\.timeZone) private var timeZone
     @Environment(\.scenePhase) private var phase
@@ -43,28 +65,33 @@ private struct DraftWindow: View {
     }
 
     var body: some View {
-        NavigationSplitView {
-            List {
+        NavigationSplitView(columnVisibility: $sidebar.columnVisibility) {
+            List(selection: selection) {
                 Section("Public examples") {
                     Button("Hello") { model.perform(.openExample) }
+                        .tag(Row.hello)
                         .accessibilityLabel("Hello, public example")
                         .keyboardShortcut(DraftCommand.openExample.shortcut)
                 }
                 Section("This session") {
                     ForEach(model.browser.history) { draft in
                         let row = presentation(draft)
-                        Button(row.sidebar) { model.select(row.id) }
+                        Text(row.sidebar)
+                            .tag(Row.draft(row.id))
                             .accessibilityLabel(row.sidebar)
                     }
                 }
             }
+            .background(SidebarCollapseBehavior())
             .navigationTitle("Tasks")
             .navigationSplitViewColumnWidth(min: 180, ideal: 210)
         } detail: {
             if let selected = model.browser.selected {
                 ReviewDetail(review: presentation(selected), model: model)
             } else {
-                preview
+                // A zero-width sizing pass wraps the footer one character per line,
+                // forcing the split view taller than the window and clipping the list.
+                preview.frame(minWidth: 400)
             }
         }
         .onExitCommand { model.perform(.dismiss) }

@@ -2,12 +2,20 @@
 
 ## M11 product delivery
 
-**December 14, 2026 · Internal alpha IN_PROGRESS — TRENDING_GOOD.**
-The offline workflow is repeatable. The native product is still unbuilt.
-**Start with a native task review screen and a CLI that can prepare the
-same draft.** Security engineering proceeds in parallel. A missing control
-blocks the capability it protects. It need not block an independent screen,
-validation function or test.
+**December 15, 2026 · M11 IN_PROGRESS — TRENDING_GOOD.**
+M11.1–M11.3 merged in #440, #442, #443, #444 and #446. The macOS viewer
+opens the bundled Hello example. The CLI validates and previews local
+proposals. M11.3 followed the 2026-12-14 owner UI rule with Design A
+agreed before building the screens. By owner decision, one line of text
+explains why Approve and Run are unavailable.
+
+**M11.4 automated checks PASSED.** The [delivery checks](DEVELOPMENT.md#m114-delivery-checks)
+compare all 22 known answers with the core, executable and app model.
+Tests cover review navigation, keyboard bindings, accessibility labels,
+expiry with an injected clock and direct source references to unavailable
+operations. Finish the owner click-check and independent review before
+closing M11. Installed trust, guest lifecycle and authenticated submission
+remain **BLOCKED**.
 
 This section owns the next implementation priority. It supersedes the
 research-first handoff in [M10](MILESTONE_10_DELIVERY.md) and the older
@@ -20,8 +28,8 @@ credential access or platform experiments are authorized by this plan.
 
 | Today | Build next | Keep unavailable |
 | --- | --- | --- |
-| [Offline walkthrough](OFFLINE_RESULTS.md) and [single-registration tests](MILESTONE_8_INTEGRATION.md) on separate public fixtures | Native macOS task list, detail view, review and refusal states | Trusted Broker approval, key use and signed evidence |
-| [Proposal resolver](../packages/protocol/src/job-proposal-resolver.ts) and passive custody checks | CLI preparation and consistent display of source, input commitments and limits | Authoritative registration, agent access to user content and execution |
+| Hello preview and session-local reviews | Verify layout, keyboard focus, VoiceOver and live expiry on a Mac | Trusted Broker approval, key use and signed evidence |
+| Local CLI validation and preview with shared commitments and limits | Independently review parity, refusals and unavailable routes | Authoritative registration, agent access to user content and execution |
 | [Diagnostic SDK](../packages/sdk/src/index.ts) and [MCP catalog](../packages/mcp-server/src/index.ts) | Read-only diagnostics, settings and clear unavailable states | HTTP mutations, fabricated runtime availability and runnable MCP jobs |
 
 ### Implementation order and acceptance

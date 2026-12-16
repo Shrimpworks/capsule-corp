@@ -1,3 +1,4 @@
+@testable import CapsuleApp
 @testable import CapsuleDraftCore
 import Foundation
 import Testing
@@ -42,6 +43,31 @@ private func temporaryDirectory() throws -> URL {
     return directory
 }
 
+// Inject bytes through the existing browser seam. Only Hello is bundled in the app.
+@MainActor
+private func checkPresentation(_ bytes: Data, against result: DraftResult, id: String) throws {
+    var browser = DraftBrowser(now: { Date(timeIntervalSince1970: 0) })
+    browser.open(bytes)
+    let model = DraftModel(browser: browser)
+    switch result {
+    case .refusal(let reason):
+        #expect(model.browser.state == .invalid(reason), "Refusal: \(id)")
+        model.create()
+        #expect(model.browser.history.isEmpty, "Refused draft created: \(id)")
+    case .draft(let draft):
+        #expect(model.browser.state == .valid(draft), "Preview: \(id)")
+        model.create()
+        let selected = try #require(model.browser.selected, "Review: \(id)")
+        #expect(selected.projection == draft, "Commitments: \(id)")
+        let review = ReviewPresentation(selected, locale: Locale(identifier: "en_GB"),
+                                        timeZone: try #require(TimeZone(secondsFromGMT: 0)))
+        #expect(review.source == "\(draft.source.entrypoint) · \(draft.source.byteLength) bytes · SHA-256 \(draft.source.sha256.prefix(12))", "Source: \(id)")
+        #expect(review.input == "inline JSON · \(draft.input.byteLength) bytes", "Input: \(id)")
+        #expect(review.limits == "\(draft.limits.wallTimeMs) ms wall time · \(draft.limits.outputMaxBytes) bytes output", "Limits: \(id)")
+    }
+}
+
+@MainActor
 @Test func cliParity() throws {
     let directory = try temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
@@ -57,6 +83,11 @@ private func temporaryDirectory() throws -> URL {
         let expected = try #require(row["expected"] as? [String: Any])
         let status: Int32 = expected["kind"] as? String == "draft" ? 0 : 1
         let answer = try JSONSerialization.data(withJSONObject: expected, options: [.sortedKeys, .withoutEscapingSlashes])
+        let core = projectDraft(proposal)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        #expect(try encoder.encode(core) == answer, "Core: \(id)")
+        try checkPresentation(proposal, against: core, id: id)
         for action in ["validate", "preview"] {
             let args = ["draft", action, "--json"]
             let (code, bytes) = try CLI.run(args + [file.path])
@@ -68,6 +99,7 @@ private func temporaryDirectory() throws -> URL {
     }
 }
 
+@MainActor
 @Test func rawBoundary() throws {
     let directory = try temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
@@ -82,7 +114,18 @@ private func temporaryDirectory() throws -> URL {
     let named = try invoke(args + [file.path])
     #expect(pipe.status == 1 && named.status == 1)
     #expect(pipe.bytes == named.bytes)
-    #expect(String(decoding: pipe.bytes, as: UTF8.self).contains("RAW_BYTES"))
+    let refusal = DraftRefusal.malformed("RAW_BYTES")
+    #expect(try JSONDecoder().decode(DraftRefusal.self, from: pipe.bytes) == refusal)
+    #expect(projectDraft(data) == .refusal(refusal))
+    try checkPresentation(data, against: .refusal(refusal), id: "raw-over")
+}
+
+@Test func usageListsOnlyLocalCommands() throws {
+    for arguments in [["--help"], ["draft", "--help"]] {
+        let output = try invoke(arguments)
+        #expect(output.status == 2 && output.bytes.isEmpty)
+        #expect(output.error == Data("Usage: capsule draft (validate|preview) [--json] [file]\n".utf8))
+    }
 }
 
 @Test func closedCommands() throws {

@@ -55,8 +55,13 @@ the embedded Hello bytes. Tests read the repository corpus directly at
 3. Reopen #1 and cancel it. Create #2 from Hello and decline it. Check both
    actions are disabled on either ended draft. Leave #3 open until expiry
    and check **Expired**. Quit and reopen to check the session is empty.
+4. Check that the window fits its contents, focus rings follow Tab order and
+   the single availability line is read aloud. Explain what Hello requests
+   and why a local draft cannot authorize a run.
 
-Visual layout, focus, VoiceOver and live expiry are **[unverified] on a real Mac**.
+Visual layout, focus rings, VoiceOver order and live expiry remain
+**[unverified] on a real Mac**. Owner click-check result (date and findings)
+— pending. Independent review — pending.
 Use `swift test --filter reviewTextAndActions` in `native/` for the text and
 injected-clock checks.
 
@@ -89,6 +94,33 @@ pending the ADR-0044 adapter. Neither command approves, signs or runs code.
 
 Run `swift test --package-path native --filter CapsuleCLITests` to compare
 both commands in process and as a built executable with the TypeScript corpus.
+
+## M11.4 delivery checks
+
+Verified with Apple Swift 6.3.3, Xcode 26.6 (17F113) and macOS 26.6.2
+on arm64. From the repository root, run the automated checks first.
+
+```sh
+swift build --package-path native
+HOME="$(mktemp -d)" swift test --package-path native
+HOME="$(mktemp -d)" swift test --package-path native --filter cliParity
+native/.build/debug/capsule draft validate --json < examples/jobs/hello.proposal.json
+native/.build/debug/capsule draft preview --json < examples/jobs/hello.proposal.json
+```
+
+`cliParity` checks the complete core result and both executable JSON
+responses against all 22 v0 answers. It injects the same bytes into the
+app model, checks full preview commitments and verifies the shorter
+review strings. Refusals must preserve classification and code and cannot
+create a review. Only Hello is available through the viewer.
+
+For independent review, inspect the CLI usage and rejected commands,
+the source guards in `BoundaryTests.swift` and the SwiftUI bindings in
+`CapsuleApp.swift` and `ReviewDetail.swift`. Static checks cover named
+APIs and bindings only. For the owner check, run
+`swift run --package-path native CapsuleApp` and follow the
+[Hello preview](#inspect-the-native-public-draft) and
+[Design A steps](#review-a-local-draft-design-a) above.
 
 ## Prerequisites
 

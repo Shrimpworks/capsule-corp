@@ -59,11 +59,49 @@ the embedded Hello bytes. Tests read the repository corpus directly at
    the single availability line is read aloud. Explain what Hello requests
    and why a local draft cannot authorize a run.
 
-Visual layout, focus rings, VoiceOver order and live expiry remain
-**[unverified] on a real Mac**. Owner click-check result (date and findings)
-— pending. Independent review — pending.
-Use `swift test --filter reviewTextAndActions` in `native/` for the text and
-injected-clock checks.
+### M11 owner click-check
+
+**PASSED for local unregistered drafts only.** On December 16, 2026,
+around 6:30–6:45 PM EST, the owner tested a local unsigned `.app` on
+macOS 26 built from `main` at `52c2c3b` plus #450 at `f62316d`. On plain
+`52c2c3b` the owner saw an empty sidebar. **Merge #450 before or together
+with #447.** The owner confirmed the following on the combined build.
+
+- **Sidebar — PASSED.** Public examples → Hello appeared at launch. The
+  toolbar button and View → Hide/Show Sidebar (Ctrl-Cmd-S) worked. The
+  menu title tracked visibility. Window width stayed steady and the
+  toolbar did not flash. Dragging the divider closed and open worked,
+  though the owner found it less smooth.
+- **Create — PASSED.** The owner chose to keep **Create local draft**.
+  It produced **Hello #1 · Open** and **Unregistered draft · Open · expires
+  &lt;fixed local time&gt;**. Source showed `main.mjs · 50 bytes · SHA-256 af51632fb076`,
+  Input showed `inline JSON · 19 bytes` and Limits showed
+  `5000 ms wall time · 65536 bytes output`. Result read “None. Never
+  registered or run.” The availability line read “Approval and running
+  are not available yet.”
+- **Review and expiry — PASSED.** Cancel changed the state to Cancelled.
+  Decline changed it to Declined without a prompt. An open draft changed
+  to Expired at its displayed time. Both actions were disabled in each
+  ended state. The owner did not precisely time the 15-minute interval.
+- **Relaunch — PASSED.** After quitting and reopening, history was empty.
+  Only Public examples → Hello remained.
+
+The owner explained, “Approving authorizes running Hello with those inputs/limits; the draft can't run since it's never registered.”
+
+**[unverified] on a real Mac** — The owner did not perform the keyboard-only
+path (Tab order, focus rings, Return leaving Cancel and Decline untouched,
+Escape) or check VoiceOver reading order. Automated tests cover model
+behaviour and source bindings. Use `swift test --filter reviewTextAndActions`
+in `native/` for text and injected-clock checks.
+
+**Nonblocking follow-ups.** Investigate divider smoothness and compare
+the macOS 26 left-edge sidebar sliver with system apps before assigning a
+cause. The owner approved three post-M11 UI changes.
+
+1. Replace “expires &lt;time&gt;” with “expired &lt;time&gt;” where applicable or
+   omit it on closed drafts.
+2. Show Hello as a plain list row instead of a pill button.
+3. Give the detail a bold title and align content to the top leading edge.
 
 ## Validate and preview a local draft
 

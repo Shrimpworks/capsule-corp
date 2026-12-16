@@ -141,6 +141,7 @@ not mean no TCB: the corresponding OS framework and kernel/service implementatio
 | Cross-repo CI/release checks | Generated contract or a small pinned build-only tool | Build-only; repository/source/release mutation authority in CI, never runtime | **BUILD-NARROWLY.** Centralize patch/source/SBOM/provenance schema and verification without a shared runtime library. | Repository governance slice; identical known answers across capsule-corp/Deno/rusty_v8/libkrun, exact tool pin, least-privilege CI token, no release publication in verification, backwards-compatible contract and independent reconstruction |
 | Go quality/security tests | TEST-1 | Test/evidence-only; local process and optional advisory DB network authority | **ADOPT-PINNED/TEST-ONLY.** Add fuzz/race lanes and pin `govulncheck` plus its database snapshot for release evidence; ordinary developer checks may use current DB with timestamp recorded. | All Go product slices; seed corpora, max-size/fault targets, race-enabled lifecycle/store tests, crash retention, call-graph limitations, offline release replay |
 | Rust/native quality/security tests | RUST-1 plus Clippy/ASan already used in governed work | Test/evidence-only; owned builders and fixtures | **TEST-ONLY.** Reuse upstream toolchain instrumentation; do not call library coverage “guest/VMM validation.” | Governed runtime/libkrun PR and release gates; exact compiler/tool pins, Miri-applicable crates, ASan/UBSan, cargo-fuzz corpora, mutation restoration, coverage mapped to exact source, arm64 and macOS lanes |
+| M11 local Swift proposal preview (ADR-0052) | Swift 6 standard library, Foundation and APL-6 | Product parser and display only | **BUILD-NARROWLY** for duplicate detection, strict integers, fixed fields and canonical input. **ADOPT-PLATFORM** for SHA-256. | [Native preview scope](#native-preview-scope) |
 | TypeScript schemas/SDK/CLI | JSON Schema, CDDL fixtures, TypeScript compiler, current workspace | Agent-facing planning/SDK TCB; parsing only, no approval/content/backend authority | **BUILD-NARROWLY** for SDK projections and CLI; consider code generation only from frozen authority-classified schemas. Avoid broad CLI frameworks until command complexity proves need. | Phase 2/3 public cutover; generated-file provenance/idempotence, strict unknown-field/numeric behavior, field-authority completeness, help/error text contains no guest/source data, exact protocol fixtures |
 | Broker presentation controls and accessibility | SwiftUI/AppKit + LocalAuthentication | Approval-understanding TCB; high consequence UI | **ADOPT-PLATFORM** widgets/accessibility, **BUILD-NARROWLY** fixed review interaction. No web view/HTML renderer or third-party design system in approval UI. | Phase 3 UI-001; typed registered-plan rendering, focus/overlay/synthetic input, accessibility tree, localization/truncation, stale data/session, screenshot redaction and user-presence proof |
 
@@ -178,6 +179,26 @@ DO NOT ADOPT
 Only the three named spike decisions above are proposed. Runtime, backend, signing/distribution,
 and independent-builder work remains the already-defined evidence program rather than new reuse
 spikes.
+
+## Native preview scope
+
+M11.1 uses repository-owned Swift source under the repository license, with
+the TypeScript oracle and [v0 vectors](https://github.com/Shrimpworks/capsule-corp/tree/3a7c442ec0cef7bab43dc54327a073f61d9a0f4b/schemas/conformance/draft-projection-v0)
+merged into `main` in [#440](https://github.com/Shrimpworks/capsule-corp/pull/440) on December 14, 2026.
+There is no external package, lockfile, download, added service or signing
+dependency. The [native build](DEVELOPMENT.md#inspect-the-native-public-draft)
+uses the installed Apple SDK on macOS. No independent SDK provenance or
+production admission claim follows from the build.
+
+One synchronous call processes at most 2 MiB, depth 32, 8,193 nodes,
+4,096 members and 4,096 elements (256 per container), and 1.5 MiB of
+decoded text. Source and canonical input each allow 256 KiB. Display
+expansion is at most fourfold. There is no queue, persistence, host path,
+key or network authority. A refusal replaces the entire result. No hard
+CPU or process memory guarantee is made. Native maintainers own triage
+on SDK advisories and protocol changes, rerun the shared vectors and
+malformed-input tests on updates, and can remove the preview while
+retaining the corpus. Installed use remains blocked pending separate review.
 
 ## Dependency-policy checklist for future tasks
 

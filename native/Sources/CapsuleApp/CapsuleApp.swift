@@ -1,0 +1,135 @@
+import CapsuleDraftCore
+import SwiftUI
+
+@main
+struct CapsuleApp: App {
+    var body: some Scene {
+        Window("Capsule", id: "drafts") {
+            DraftWindow()
+                .frame(minWidth: 740, minHeight: 520)
+        }
+        .defaultSize(width: 940, height: 640)
+    }
+}
+
+enum DraftCommand {
+    case openExample, dismiss
+
+    var shortcut: KeyboardShortcut {
+        switch self {
+        case .openExample: KeyboardShortcut("o", modifiers: .command)
+        case .dismiss: .cancelAction
+        }
+    }
+
+    func perform(on browser: inout DraftBrowser) {
+        switch self {
+        case .openExample: browser.openExample()
+        case .dismiss: browser.dismiss()
+        }
+    }
+}
+
+private struct DraftWindow: View {
+    @State private var browser = DraftBrowser()
+
+    var body: some View {
+        NavigationSplitView {
+            List {
+                Section("Public examples") {
+                    Button {
+                        DraftCommand.openExample.perform(on: &browser)
+                    } label: {
+                        Label("Hello", systemImage: "doc.text")
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                    }
+                    .keyboardShortcut(DraftCommand.openExample.shortcut)
+                    .help("Open the bundled Hello draft (⌘O)")
+                }
+            }
+            .navigationTitle("Tasks")
+            .navigationSplitViewColumnWidth(min: 180, ideal: 210)
+        } detail: {
+            VStack(spacing: 0) {
+                if browser.state != .empty {
+                    HStack {
+                        Text("Unregistered draft").font(.headline)
+                        Spacer()
+                        Button("Dismiss") { DraftCommand.dismiss.perform(on: &browser) }
+                            .keyboardShortcut(DraftCommand.dismiss.shortcut)
+                    }
+                    .padding()
+                    Divider()
+                }
+                detail.frame(maxWidth: .infinity, maxHeight: .infinity)
+                Divider()
+                Label(DraftProjection.localReason,
+                      systemImage: "lock")
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding()
+            }
+        }
+    }
+
+    @ViewBuilder private var detail: some View {
+        switch browser.state {
+        case .empty:
+            ContentUnavailableView("No draft selected", systemImage: "doc",
+                                   description: Text("Choose Hello in Tasks or press ⌘O."))
+        case .valid(let draft):
+            DraftDetail(draft: draft)
+        case .invalid(let refusal):
+            ContentUnavailableView("Invalid example", systemImage: "exclamationmark.triangle",
+                                   description: Text("Proposal refused · \(refusal.classification) · \(refusal.code)"))
+        case .unavailable:
+            ContentUnavailableView("Example unavailable", systemImage: "doc.questionmark",
+                                   description: Text("The bundled source or input is missing."))
+        }
+    }
+}
+
+private struct DraftDetail: View {
+    let draft: DraftProjection
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("Hello").font(.largeTitle.bold())
+                Text("Public example · \(draft.runtimeProfile) requested")
+                    .foregroundStyle(.secondary)
+                GroupBox("main.mjs · Escaped UTF-8 bytes") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(verbatim: draft.source.display).monospaced()
+                        commitment(draft.source.byteLength, draft.source.sha256)
+                    }
+                    .padding(8)
+                }
+                GroupBox("Input commitment · \(draft.requestedCapabilities.inlineJsonInput)") {
+                    commitment(draft.input.byteLength, draft.input.sha256).padding(8)
+                }
+                GroupBox("Requested capabilities and limits") {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Read inline JSON and return inline JSON only.")
+                        LabeledContent("Output slot", value: draft.requestedCapabilities.inlineJsonOutput)
+                        LabeledContent("Maximum output", value: "\(draft.limits.outputMaxBytes) bytes")
+                        LabeledContent("Wall time (\(draft.limits.wallTimeOrigin))", value: "\(draft.limits.wallTimeMs) ms")
+                    }
+                    .padding(8)
+                }
+            }
+            .textSelection(.enabled)
+            .padding(24)
+        }
+    }
+
+    private func commitment(_ byteLength: Int, _ digest: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("\(byteLength) bytes · SHA-256").foregroundStyle(.secondary)
+            Text(verbatim: digest).font(.callout.monospaced())
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}

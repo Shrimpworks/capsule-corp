@@ -16,10 +16,10 @@ shape exact. I2B1 now separately freezes the 34-field request and 69-field recor
 field authority, actual-shape maxima, 95 independently generated cases, and agreeing Go/Swift
 verification. Every other current CBOR or signed candidate still has an explicit schema,
 authority, consumer, or ADR gate. The `internal/protocol/v0cbor` package imports exact
-`fxamacker/cbor/v2` v2.9.2 only for deterministic encoding and typed field decoding after the
+`fxamacker/cbor/v2` v2.10.0 only for deterministic encoding and typed field decoding after the
 retained Capsule predecoder. Its tests replay all 19 applicable Go/TypeScript manifest cases,
 three known answers, 10,000 deterministic round trips, the handwritten oracle, cap-plus-one and
-restoration cases, defensive ownership, and a 30-second fuzz run with 673,967 executions and no
+restoration cases, defensive ownership, and an original v2.9.2 30-second fuzz run with 673,967 executions and no
 failed invariant. The focused race run also passes.
 
 Remaining work: the installed Coordinator/Supervisor same-byte path, production key authorization
@@ -101,25 +101,22 @@ Capability and roadmap slice: Phase 2 deterministic CBOR object-specific wrapper
 Reuse-map row and recommendation: `STD-1 + GO-1`, `ADOPT-PINNED` narrowly after the applicable
 object freezes.
 
-Candidate: `github.com/fxamacker/cbor/v2 v2.9.2`, tag commit
-`45589abe5c63bea2db4d311e0d0fcc551cd772ae`, module sum
-`h1:X4Ksno9+x3cz0TZv69ec1hxP/+tymuR8PXQJyDwfh78=`, module zip SHA-256
-`778e7b1e56acefbf9f9b6fd435e55a1dcc6d59bbd5513b9a60eac08886617d06`.
+### December 2026 pin review
 
-Primary sources and retrieval: exact cached Go module source and origin metadata independently
-checked on 2026-08-04 against the commit-pinned experiment. The mutable GitHub release supplies no
-asset signature or attestation. Module checksum, zip hash, tag commit, retained source, and
-cross-implementation fixtures are sufficient for this unwired source-reviewable pin; they are not
-an upstream reproducible-build or distribution attestation claim.
+Candidate: `github.com/fxamacker/cbor/v2 v2.10.0`, tag commit
+`cc2e8fb2d4d0a1253033bf25927188bc49a95bd0`, module sum
+`h1:HVF3T5vYwLqO81ebPirWEPNv2SMrUMD3HLnKgEr6uWE=`, module zip SHA-256
+`8e096655d4d41d8aa27ba2516539533d246b833b450f9ff48ab1c5d0ed21accb`.
 
-Maintenance and security: upstream states that the latest release receives fixes and accepts
-private reports at its documented security address. The Capsule protocol maintainers own monthly
-release/advisory review, immediate review on an upstream security notice, and the decision to
-upgrade, retain, or remove the pin. No automatic version range or unattended upgrade is allowed.
-The 2026-08-04 verbose `govulncheck` review reports no symbol or imported-package vulnerability in
-fxamacker or float16. It separately reports GO-2026-5024 in the pre-existing `x/sys v0.28.0`
-Windows package, fixed in v0.44.0, but finds no imported package or called symbol; that baseline
-module update remains outside this wrapper's dependency change.
+On 2026-12-16 Go 1.26.12 verified the module and go.mod sums against sum.golang.org
+(record 70295965). The [upstream release](https://github.com/fxamacker/cbor/releases/tag/v2.10.0)
+and Go module origin identify the source. No upstream signature or attestation was verified.
+The go.sum SHA-256 is `8747321ff3b1a9d763da7dd86d80693ba5b8fa6023f81d612729be1ee423f90d`.
+
+Capsule protocol maintainers own monthly release and advisory review, immediate security
+notice triage, private reporting per upstream SECURITY.md, upgrades and removal. If byte or
+refusal behavior diverges, block adoption and restore the prior reviewed v2.9.2 module,
+sums and notices together after advisory review. Reapply the gates below before any change.
 
 License and notices: fxamacker is MIT; license SHA-256
 `78cad457d5ea7318230f3d969d4cdf29cef45524a1fc8ca3a97646da1ad7a841`.
@@ -129,11 +126,31 @@ The sole transitive module `github.com/x448/float16 v0.8.4` is MIT; zip SHA-256
 separate security policy; fxamacker and Capsule's upgrade owner absorb that risk. Required notices
 are retained in `THIRD_PARTY_NOTICES.md`. `go-cose` and its MPL-2.0 obligations are not added.
 
-Toolchain and graph: Go 1.20+ upstream, Capsule Go 1.23+. The complete added graph is fxamacker
-v2.9.2 to float16 v0.8.4. The comparison measured 1,204 KiB plus 76 KiB extracted source and a
-153,104-byte stripped arm64 delta. The dependency gains typed parsing/encoding authority only in
-the unwired wrapper; it gains no key, store, filesystem, network, process, IPC, backend, or guest
-authority.
+Upstream requires Go 1.24+. Only fxamacker changed. Its sole dependency remains float16
+v0.8.4. Extracted source grew from 1,204 to 1,276 KiB plus 76 KiB for float16. With Go
+1.26.12 on darwin/arm64, `go test -c -ldflags="-s -w" ./internal/protocol/v0cbor`
+grew from 4,245,026 to 4,345,426 bytes (test executable only). No runtime root was added.
+SER-001 limits the pin to SourceManifest, passive I2B1 and ApprovalGrant typed codecs.
+
+The upgrade fixes null handling, tag enforcement, time conversions and streaming decoder
+advancement. The new `toindefarray` option defaults to forbidden. These closed profiles
+use fixed wire structs and single-item decode after predecode. Typed decoding rejects tags and indefinite lengths
+and never uses streaming skip. Capsule handles the outer COSE tag separately. No fixture or acceptance rule changed.
+Both pins passed the same 68 top-level tests across v0cbor, bootstrapauthpassive, cborscan,
+approvalattempt, authorityplane and typedguesttransportpassive. The 10,000-case oracle,
+known answers, restoration mutations and independent Swift checks (9 accepts, 86 refusals)
+showed no wire change within this corpus. All five direct importer and scanner packages
+passed under the race detector.
+
+With a fresh Go build/fuzz cache, each target started from its repository seeds and ran
+for 60 seconds with two workers. All four passed without a failed invariant.
+
+| Package | Target | Executions |
+| --- | --- | ---: |
+| bootstrapauthpassive | FuzzVerifyRequest | 4,424,042 |
+| bootstrapauthpassive | FuzzVerifyRecord | 2,870,701 |
+| bootstrapauthpassive | FuzzVerifyRecordRequestBinding | 1,605,626 |
+| v0cbor | FuzzSourceManifestCodec | 447,030 |
 
 Restoration risks independently retained:
 
@@ -152,7 +169,7 @@ Restoration risks independently retained:
 The retained mutation corpus proves that duplicate, out-of-order, nonpreferred, invalid-UTF-8,
 depth, collection, tag, indefinite, float, trailing, unknown-field, and wrong-type restorations
 refuse. A direct mode probe proves fxamacker accepts a representative nonpreferred representation
-while Capsule's predecoder and exact-byte comparison reject it. The retained 30-second fuzz run
+while Capsule's predecoder and exact-byte comparison reject it. The original v2.9.2 30-second fuzz run
 completed 673,967 executions with 91 total corpus entries and no crash, acceptance disagreement,
 or exact-byte invariant failure.
 

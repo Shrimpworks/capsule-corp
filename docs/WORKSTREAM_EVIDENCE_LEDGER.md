@@ -624,7 +624,7 @@ encode/decode and records a production NO-GO for go-cose.
 The later [v0 object-set and wrapper result](V0_CBOR_OBJECT_SET_AND_WRAPPER.md) keeps
 `SourceManifest` v0 implementation-eligible and freezes the passive I2B1 request/record set while
 retaining plan/registration/approval and the conditional TypeScript family as pre-freeze. Exact
-fxamacker v2.9.2 plus float16 v0.8.4 remain behind object-specific codecs. The subsequent
+fxamacker v2.10.0 plus float16 v0.8.4 remain behind object-specific codecs. The subsequent
 [production-shaped wrapper review](PRODUCTION_SHAPED_CBOR_COSE_WRAPPER_REVIEW.md) corrects exact
 signed-request pairing, complete repeated-field binding, and payload-owned replay identity; Go and
 independent Swift agree on 95 cases and Go retains three fuzz targets. No production signing key,

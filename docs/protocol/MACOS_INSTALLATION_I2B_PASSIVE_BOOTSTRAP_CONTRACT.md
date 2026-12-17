@@ -96,7 +96,7 @@ one refuses at the calculated gate. Each raw cap plus one refuses before copy, s
 or authority work. The predecoder additionally rejects nonpreferred integers/lengths, indefinite
 values, duplicate or non-deterministically ordered keys, invalid UTF-8, unsafe integers, floats,
 unsupported simple values/tags, unknown fields, wrong depth/item/map/array shapes, and trailing
-bytes. The typed fxamacker v2.9.2 decode runs only after these checks on the one private copy,
+bytes. The typed fxamacker v2.10.0 decode runs only after these checks on the one private copy,
 re-encodes the closed private wire struct, and requires byte equality. No generic CBOR/COSE API is
 exported. `go-cose` remains absent and production-NO_GO.
 

@@ -3,7 +3,7 @@
 This file records notices for third-party code linked by the Capsule Go module. Inclusion here does
 not by itself admit a product component or security control.
 
-## github.com/fxamacker/cbor/v2 v2.9.2
+## github.com/fxamacker/cbor/v2 v2.10.0
 
 MIT License
 

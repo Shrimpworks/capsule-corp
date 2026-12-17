@@ -82,9 +82,10 @@ substitute only its cbor version and sums into temporary copies of
 and repeat module verification. Both candidate checks passed. Neither
 changes the [GO-1 selection](ECOSYSTEM_REUSE_AND_ADOPTION.md) or
 [ADR-0019 evidence](adr/0019-bounded-deterministic-cbor-and-cose.md).
-Retain 2.9.2 pending one candidate's provenance, transitive and license
+The baseline retained 2.9.2 pending one candidate's provenance, transitive and license
 comparison, bounded wrapper, mutation, restoration, fuzz and resource
-evidence, plus an explicit upgrade and rollback disposition.
+evidence, plus an explicit upgrade and rollback disposition. The subsequent
+[GO-1 review](V0_CBOR_OBJECT_SET_AND_WRAPPER.md#december-2026-pin-review) records the upgrade.
 
 ## Maintenance disposition
 

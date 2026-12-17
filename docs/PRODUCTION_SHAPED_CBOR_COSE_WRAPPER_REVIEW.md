@@ -87,7 +87,7 @@ installation, and epoch is not implemented.
 
 ## Library and Capsule responsibilities
 
-`github.com/fxamacker/cbor/v2` v2.9.2 remains conditionally adopted only for deterministic encoding
+`github.com/fxamacker/cbor/v2` v2.10.0 remains conditionally adopted only for deterministic encoding
 of private fixed wire structs and typed field decoding after Capsule predecode. It does not own raw
 caps, canonical-on-wire acceptance, duplicate/unknown refusal policy, object domains, COSE framing,
 protected-header policy, `Sig_structure`, key authorization, trusted-context comparison, time,

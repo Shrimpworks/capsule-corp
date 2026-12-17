@@ -36,9 +36,19 @@ short design note or mockup showing the task, states and available actions. Logi
 and tests may proceed independently while the design awaits approval.
 
 End each UI stage with a short owner click-check script. Give a starting state, actions and
-expected results. For the draft viewer, use these steps.
+expected results. Build a real `.app` bundle for every click-check. The unbundled SwiftPM
+executable lacks an `Info.plist` and bundle identifier, so the Dock, Cmd-Tab and app activation
+can misbehave. Use `swift run CapsuleApp` for layout only.
 
-1. In `native/`, run `swift run CapsuleApp`. Open **Hello** with Cmd-O. Check that
+Until the development bundle script lands, run `swift build --product CapsuleApp` in
+`native/`. Copy `$(swift build --show-bin-path)/CapsuleApp` into a local
+`Capsule.app/Contents/MacOS/`. In `Contents/Info.plist`, set `CFBundleExecutable` to
+`CapsuleApp`, `CFBundlePackageType` to `APPL` and `CFBundleIdentifier` to a unique
+development identifier such as `local.capsule.dev`.
+
+For the draft viewer, use these steps.
+
+1. Launch the bundled app. Open **Hello** with Cmd-O. Check that
    **Unregistered draft**, the source, byte length, SHA-256 and limits are visible.
 2. Tab through the controls. Confirm VoiceOver reads why approval and running are unavailable.
    If an approved design shows **Approve** and **Run**, tab to both and check that each is
@@ -46,8 +56,9 @@ expected results. For the draft viewer, use these steps.
 3. Press Escape. Confirm the draft closes and nothing else changes.
 
 Record anything the owner or reviewer has yet to observe on a real Mac as
-**[unverified] on a real Mac**. Offscreen rendering can check layout but cannot establish how
-AppKit window chrome, keyboard focus or focus rings behave. Include those checks in the script.
+**[unverified] on a real Mac**. Offscreen rendering can check layout but does not draw AppKit
+chrome. Have the owner check the sidebar, toolbar and window edges on a real Mac, including
+the inset sidebar edge on macOS 26. Include keyboard focus and focus rings in the script too.
 
 ## Concurrency and SwiftUI
 
@@ -63,6 +74,16 @@ AppKit window chrome, keyboard focus or focus rings behave. Include those checks
   Keep `body` pure. No I/O, task creation, clock reads or state changes during evaluation.
 - Give rows stable identities that survive refresh and reordering. Avoid array offsets and
   freshly generated UUIDs on each render.
+- Keep one `Window` scene. Avoid `#available` branches that declare alternative scenes.
+  That pattern broke on Swift 6.3.
+- In a `NavigationSplitView`, set the sidebar split item's `collapseBehavior` to
+  `.useConstraints`. AppKit's default can grow the window and squeeze the toolbar when
+  the sidebar reopens. Give sidebar visibility one `@Observable` owner and bind both
+  `columnVisibility` and the View menu item to that state. A Capsule sidebar PR is in progress.
+- In `NSViewRepresentable` bridges and notification observers, capture the window and
+  split view controller weakly. Never retain either object.
+- When sheets arrive, present only one at a time. While a sheet is open, disable menu
+  commands that change the screen beneath it and guard Cmd-Q against quitting accidentally.
 
 ## Keyboard, accessibility and errors
 

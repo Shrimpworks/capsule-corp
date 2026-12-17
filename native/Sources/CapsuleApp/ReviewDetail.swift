@@ -6,7 +6,7 @@ struct ReviewDetail: View {
 
     var body: some View {
         VStack(alignment: .leading) {
-            Text(review.title)
+            Text(review.title).font(.title2.bold())
             Text(review.status)
             row("Source", review.source)
             row("Input", review.input)
@@ -24,6 +24,7 @@ struct ReviewDetail: View {
             Text(review.availability)
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     private func row(_ label: String, _ value: String) -> some View {

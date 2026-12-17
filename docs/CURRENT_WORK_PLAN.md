@@ -5,10 +5,9 @@
 **December 16, 2026 · M11 internal-alpha application and CLI delivery PASSED.**
 Scope covers local unregistered drafts, CLI and app-model parity and
 session-local review. Nothing was registered, approved, signed or run.
-The [owner click-check](DEVELOPMENT.md#m11-owner-click-check) covers the
-unsigned macOS 26 build of `main` at `52c2c3b` plus #450 at `f62316d`.
-Plain `52c2c3b` showed an empty sidebar.
-**#447 is stacked on #450. Merge #450 first.**
+Acceptance applies to `main` at `c24f321` plus #447. That commit merged
+the #450 sidebar fix and has the same tree as the [owner-tested build](DEVELOPMENT.md#m11-owner-click-check)
+at `f62316d`. The earlier `52c2c3b` build showed an empty sidebar.
 
 M11.1–M11.3 merged in #440, #442, #443, #444 and #446. The macOS viewer
 opens the bundled Hello example. The CLI validates and previews local

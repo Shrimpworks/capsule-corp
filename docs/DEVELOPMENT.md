@@ -64,8 +64,9 @@ the embedded Hello bytes. Tests read the repository corpus directly at
 **PASSED for local unregistered drafts only.** On December 16, 2026,
 around 6:30–6:45 PM EST, the owner tested a local unsigned `.app` on
 macOS 26 built from `main` at `52c2c3b` plus #450 at `f62316d`. On plain
-`52c2c3b` the owner saw an empty sidebar. **#447 is stacked on #450.
-Merge #450 first.** The owner confirmed the following on the combined build.
+`52c2c3b` the owner saw an empty sidebar. #450 was squash-merged into
+`main` at `c24f321`, whose tree matches `f62316d`. M11 acceptance applies
+to `c24f321` plus #447. The owner observed the following on the unsigned build.
 
 - **Sidebar — PASSED.** Public examples → Hello appeared at launch. The
   toolbar button and View → Hide/Show Sidebar (Ctrl-Cmd-S) worked. The

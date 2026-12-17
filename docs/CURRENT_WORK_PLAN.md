@@ -7,7 +7,9 @@ Scope covers local unregistered drafts, CLI and app-model parity and
 session-local review. Nothing was registered, approved, signed or run.
 The [owner click-check](DEVELOPMENT.md#m11-owner-click-check) covers the
 unsigned macOS 26 build of `main` at `52c2c3b` plus #450 at `f62316d`.
-Plain `52c2c3b` showed an empty sidebar. **Merge #450 before or together with #447.**
+Plain `52c2c3b` showed an empty sidebar.
+**#447 is stacked on #450. Merge #450 first.**
+
 M11.1–M11.3 merged in #440, #442, #443, #444 and #446. The macOS viewer
 opens the bundled Hello example. The CLI validates and previews local
 proposals. M11.3 followed the 2026-12-14 owner UI rule with Design A

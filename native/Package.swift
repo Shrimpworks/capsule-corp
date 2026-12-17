@@ -11,7 +11,7 @@ let package = Package(
     ],
     targets: [
         .executableTarget(name: "capsule", dependencies: ["CapsuleDraftCore"]),
-        .testTarget(name: "CapsuleCLITests", dependencies: ["capsule", "CapsuleDraftCore"]),
+        .testTarget(name: "CapsuleCLITests", dependencies: ["capsule", "CapsuleDraftCore", "CapsuleApp"]),
         .target(name: "CapsuleDraftCore"),
         .executableTarget(name: "CapsuleApp", dependencies: ["CapsuleDraftCore"]),
         .testTarget(name: "CapsuleAppTests", dependencies: ["CapsuleApp", "CapsuleDraftCore"]),

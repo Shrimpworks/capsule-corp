@@ -55,10 +55,54 @@ the embedded Hello bytes. Tests read the repository corpus directly at
 3. Reopen #1 and cancel it. Create #2 from Hello and decline it. Check both
    actions are disabled on either ended draft. Leave #3 open until expiry
    and check **Expired**. Quit and reopen to check the session is empty.
+4. Check that the window fits its contents, focus rings follow Tab order and
+   the single availability line is read aloud. Explain what Hello requests
+   and why a local draft cannot authorize a run.
 
-Visual layout, focus, VoiceOver and live expiry are **[unverified] on a real Mac**.
-Use `swift test --filter reviewTextAndActions` in `native/` for the text and
-injected-clock checks.
+### M11 owner click-check
+
+**PASSED for local unregistered drafts only.** On December 16, 2026,
+around 6:30–6:45 PM EST, the owner tested a local unsigned `.app` on
+macOS 26 built from `main` at `52c2c3b` plus #450 at `f62316d`. On plain
+`52c2c3b` the owner saw an empty sidebar. #450 was squash-merged into
+`main` at `c24f321`, whose tree matches `f62316d`. M11 acceptance applies
+to `c24f321` plus #447. The owner observed the following on the unsigned build.
+
+- **Sidebar — PASSED.** Public examples → Hello appeared at launch. The
+  toolbar button and View → Hide/Show Sidebar (Ctrl-Cmd-S) worked. The
+  menu title tracked visibility. Window width stayed steady and the
+  toolbar did not flash. Dragging the divider closed and open worked,
+  though the owner found it less smooth.
+- **Create — PASSED.** The owner chose to keep **Create local draft**.
+  It produced **Hello #1 · Open** and **Unregistered draft · Open · expires
+  &lt;fixed local time&gt;**. Source showed `main.mjs · 50 bytes · SHA-256 af51632fb076`,
+  Input showed `inline JSON · 19 bytes` and Limits showed
+  `5000 ms wall time · 65536 bytes output`. Result read “None. Never
+  registered or run.” The availability line read “Approval and running
+  are not available yet.”
+- **Review and expiry — PASSED.** Cancel changed the state to Cancelled.
+  Decline changed it to Declined without a prompt. An open draft changed
+  to Expired at its displayed time. Both actions were disabled in each
+  ended state. The owner did not precisely time the 15-minute interval.
+- **Relaunch — PASSED.** After quitting and reopening, history was empty.
+  Only Public examples → Hello remained.
+
+The owner explained, “Approving authorizes running Hello with those inputs/limits; the draft can't run since it's never registered.”
+
+**[unverified] on a real Mac** — The owner did not perform the keyboard-only
+path (Tab order, focus rings, Return leaving Cancel and Decline untouched,
+Escape) or check VoiceOver reading order. Automated tests cover model
+behaviour and source bindings. Use `swift test --filter reviewTextAndActions`
+in `native/` for text and injected-clock checks.
+
+**Nonblocking follow-ups.** Investigate divider smoothness and compare
+the macOS 26 left-edge sidebar sliver with system apps before assigning a
+cause. The owner approved three post-M11 UI changes.
+
+1. Replace “expires &lt;time&gt;” with “expired &lt;time&gt;” where applicable or
+   omit it on closed drafts.
+2. Show Hello as a plain list row instead of a pill button.
+3. Give the detail a bold title and align content to the top leading edge.
 
 ## Validate and preview a local draft
 
@@ -89,6 +133,33 @@ pending the ADR-0044 adapter. Neither command approves, signs or runs code.
 
 Run `swift test --package-path native --filter CapsuleCLITests` to compare
 both commands in process and as a built executable with the TypeScript corpus.
+
+## M11.4 delivery checks
+
+Verified with Apple Swift 6.3.3, Xcode 26.6 (17F113) and macOS 26.6.2
+on arm64. From the repository root, run the automated checks first.
+
+```sh
+swift build --package-path native
+HOME="$(mktemp -d)" swift test --package-path native
+HOME="$(mktemp -d)" swift test --package-path native --filter cliParity
+native/.build/debug/capsule draft validate --json < examples/jobs/hello.proposal.json
+native/.build/debug/capsule draft preview --json < examples/jobs/hello.proposal.json
+```
+
+`cliParity` checks the complete core result and both executable JSON
+responses against all 22 v0 answers. It injects the same bytes into the
+app model, checks full preview commitments and verifies the shorter
+review strings. Refusals must preserve classification and code and cannot
+create a review. Only Hello is available through the viewer.
+
+For independent review, inspect the CLI usage and rejected commands,
+the source guards in `BoundaryTests.swift` and the SwiftUI bindings in
+`CapsuleApp.swift` and `ReviewDetail.swift`. Static checks cover named
+APIs and bindings only. For the owner check, run
+`swift run --package-path native CapsuleApp` and follow the
+[Hello preview](#inspect-the-native-public-draft) and
+[Design A steps](#review-a-local-draft-design-a) above.
 
 ## Prerequisites
 

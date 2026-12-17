@@ -2,12 +2,35 @@
 
 ## M11 product delivery
 
-**December 14, 2026 · Internal alpha IN_PROGRESS — TRENDING_GOOD.**
-The offline workflow is repeatable. The native product is still unbuilt.
-**Start with a native task review screen and a CLI that can prepare the
-same draft.** Security engineering proceeds in parallel. A missing control
-blocks the capability it protects. It need not block an independent screen,
-validation function or test.
+**December 16, 2026 · M11 internal-alpha application and CLI delivery PASSED.**
+Scope covers local unregistered drafts, CLI and app-model parity and
+session-local review. Nothing was registered, approved, signed or run.
+Acceptance applies to `main` at `c24f321` plus #447. That commit merged
+the #450 sidebar fix and has the same tree as the [owner-tested build](DEVELOPMENT.md#m11-owner-click-check)
+at `f62316d`. The earlier `52c2c3b` build showed an empty sidebar.
+
+M11.1–M11.3 merged in #440, #442, #443, #444 and #446. The macOS viewer
+opens the bundled Hello example. The CLI validates and previews local
+proposals. M11.3 followed the 2026-12-14 owner UI rule with Design A
+agreed before building the screens. By owner decision, one line of text
+explains why Approve and Run are unavailable.
+
+**M11.4 automated checks PASSED.** The [delivery checks](DEVELOPMENT.md#m114-delivery-checks)
+compare all 22 known answers with the core, executable and app model.
+Tests cover review navigation, keyboard bindings, accessibility labels,
+expiry with an injected clock and direct source references to unavailable
+operations. Independent static review of #447 at `014d7f2` found no
+required changes. The owner confirmed sidebar controls, draft details,
+cancellation, decline, live expiry and empty history after relaunch.
+Keyboard-only navigation, focus rings and VoiceOver order remain
+**[unverified] on a real Mac**. Installed trust, guest lifecycle and
+authenticated submission remain **BLOCKED**.
+
+**Post-M11 follow-ups.** Keep **Create local draft**. The owner approved
+correcting or omitting the expiry text on closed drafts, making Hello a
+plain row and using a bold title with top-leading detail content. Investigate
+divider smoothness and compare the macOS 26 sidebar sliver with system apps.
+These items do not block M11.
 
 This section owns the next implementation priority. It supersedes the
 research-first handoff in [M10](MILESTONE_10_DELIVERY.md) and the older
@@ -20,8 +43,8 @@ credential access or platform experiments are authorized by this plan.
 
 | Today | Build next | Keep unavailable |
 | --- | --- | --- |
-| [Offline walkthrough](OFFLINE_RESULTS.md) and [single-registration tests](MILESTONE_8_INTEGRATION.md) on separate public fixtures | Native macOS task list, detail view, review and refusal states | Trusted Broker approval, key use and signed evidence |
-| [Proposal resolver](../packages/protocol/src/job-proposal-resolver.ts) and passive custody checks | CLI preparation and consistent display of source, input commitments and limits | Authoritative registration, agent access to user content and execution |
+| Hello preview and session-local reviews | Check keyboard-only navigation, focus rings and VoiceOver order on a Mac | Trusted Broker approval, key use and signed evidence |
+| Local CLI validation and preview with shared commitments and limits | Preserve parity and refusal checks as the interfaces evolve | Authoritative registration, agent access to user content and execution |
 | [Diagnostic SDK](../packages/sdk/src/index.ts) and [MCP catalog](../packages/mcp-server/src/index.ts) | Read-only diagnostics, settings and clear unavailable states | HTTP mutations, fabricated runtime availability and runnable MCP jobs |
 
 ### Implementation order and acceptance

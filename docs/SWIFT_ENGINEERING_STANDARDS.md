@@ -15,6 +15,11 @@ The Capsule owner adopted these standards and the UI process below on 2026-12-14
   identify the relevant roadmap row and complete the dependency checklist in
   [Ecosystem reuse and adoption](ECOSYSTEM_REUSE_AND_ADOPTION.md).
 
+For an unsigned local click-check on macOS 14 or later, run `pnpm native:app` from the
+repository root. Each build creates a fresh `Capsule Draft Viewer.app` under
+`native/.build/viewer.*/`. Run the printed `open` command to launch it. Quit the viewer
+before testing a new build. The script does not install or launch the app.
+
 ## Draft authority
 
 - Label the preview **Unregistered draft** in both interfaces. A draft preview is never the
@@ -40,15 +45,11 @@ expected results. Build a real `.app` bundle for every click-check. The unbundle
 executable lacks an `Info.plist` and bundle identifier, so the Dock, Cmd-Tab and app activation
 can misbehave. Use `swift run CapsuleApp` for layout only.
 
-Until the development bundle script lands, run `swift build --product CapsuleApp` in
-`native/`. Copy `$(swift build --show-bin-path)/CapsuleApp` into a local
-`Capsule.app/Contents/MacOS/`. In `Contents/Info.plist`, set `CFBundleExecutable` to
-`CapsuleApp`, `CFBundlePackageType` to `APPL` and `CFBundleIdentifier` to a unique
-development identifier such as `local.capsule.dev`.
-
 For the draft viewer, use these steps.
 
-1. Launch the bundled app. Open **Hello** with Cmd-O. Check that
+1. Run `pnpm native:app` and use the printed `open` command. Check the Dock icon and switch
+   away and back with Cmd-Tab.
+   Open **Hello** with Cmd-O. Check that
    **Unregistered draft**, the source, byte length, SHA-256 and limits are visible.
 2. Tab through the controls. Confirm VoiceOver reads why approval and running are unavailable.
    If an approved design shows **Approve** and **Run**, tab to both and check that each is

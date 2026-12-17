@@ -204,14 +204,22 @@ profiles. This decision confers no runtime, guest or release admission.
    baseline-v1.19.4-r1 and upstream-v1.19.4. Verify unused names before creating anything.
    For each selected version V (2.9.9, 158.0.0 control, 158.1.0, 1.19.8 or 150.4.0),
    lock `capsule/anchor-vV` at the exact tag SHA, use fresh `capsule/review-vV-r1`
-   from that anchor and temporary `codex/port-vV-r1` for reviewed picks. For same-anchor
-   backports start fresh review targets from accepted heads at 2.9.4-r4, 150.2.0-r6 or
-   1.19.4-r4. Keep main integration-only. Never advance a historical ref.
+   from that anchor and temporary `codex/port-vV-r1` for reviewed picks. Keep main
+   integration-only. Never advance a historical ref. For same-anchor backports, verify
+   the full accepted SHA against the ledger before creating each proposed review target.
+
+   | Current accepted base | SHA prefix | Proposed new review target |
+   | --- | --- | --- |
+   | `capsule/accepted-v2.9.4-r3` | `3fa21d1a` | `capsule/review-v2.9.4-r4` |
+   | `capsule/accepted-v150.2.0-r5` | `d0922106` | `capsule/review-v150.2.0-r6` |
+   | `capsule/upstream-v1.19.4-r3` | `7432eda5` | `capsule/review-v1.19.4-r4` |
+
 2. **Acceptance.** Require PR, green checks, resolved conversations, admin enforcement,
    no force/deletion, maintainer review and sole-maintainer zero required approvals with
    latest-push and CODEOWNER approval off. Read back exact base/head, parents, ancestry,
-   tree, checks and protections. Lock completed target and `capsule/accepted-vV-r1`
-   (libkrun `capsule/upstream-v1.19.8-r1`) at an accepted merge before switching default.
+   tree, checks and protections. At the accepted merge, lock the completed review target
+   and a fresh accepted ref with the target's version and revision (`capsule/accepted-vV-rN`
+   or libkrun `capsule/upstream-vV-rN`) before switching default.
    A control alone receives no promotion. Update fork ledgers, verifier constants, CI branch
    filters, CODEOWNERS and Capsule setup/work plan together. Retain separate upstream,
    DCO and security review gates.

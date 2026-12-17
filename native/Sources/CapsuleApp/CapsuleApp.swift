@@ -68,10 +68,9 @@ struct DraftWindow: View {
         NavigationSplitView(columnVisibility: $sidebar.columnVisibility) {
             List(selection: selection) {
                 Section("Public examples") {
-                    Button("Hello") { model.perform(.openExample) }
+                    Text("Hello")
                         .tag(Row.hello)
                         .accessibilityLabel("Hello, public example")
-                        .keyboardShortcut(DraftCommand.openExample.shortcut)
                 }
                 Section("This session") {
                     ForEach(model.browser.history) { draft in
@@ -93,6 +92,15 @@ struct DraftWindow: View {
                 // forcing the split view taller than the window and clipping the list.
                 preview.frame(minWidth: 400)
             }
+        }
+        .background {
+            // Keep Cmd-O available independently of sidebar focus and visibility.
+            Button { model.perform(.openExample) } label: { EmptyView() }
+                .keyboardShortcut(DraftCommand.openExample.shortcut)
+                .buttonStyle(.plain)
+                .focusable(false)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
         }
         .onExitCommand { model.perform(.dismiss) }
         .onAppear { model.setVisible(true) }

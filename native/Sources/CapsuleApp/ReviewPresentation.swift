@@ -24,7 +24,14 @@ struct ReviewPresentation: Identifiable {
         id = draft.id
         title = "Hello #\(draft.id)"
         sidebar = "\(title) · \(state)"
-        status = "\(projection.status) · \(state) · expires \(time.string(from: draft.deadline))"
+        status = switch draft.state {
+        case .open, .dismissed:
+            "\(projection.status) · \(state) · expires \(time.string(from: draft.deadline))"
+        case .expired:
+            "\(projection.status) · Expired at \(time.string(from: draft.deadline))"
+        case .cancelled, .declined:
+            "\(projection.status) · \(state)"
+        }
         source = "\(projection.source.entrypoint) · \(projection.source.byteLength) bytes · SHA-256 \(projection.source.sha256.prefix(12))"
         input = "inline JSON · \(projection.input.byteLength) bytes"
         limits = "\(projection.limits.wallTimeMs) ms wall time · \(projection.limits.outputMaxBytes) bytes output"

@@ -148,6 +148,9 @@ selects no durable Broker journal and treats the accessibility and raw-signature
 disposable installed-harness candidates. R3 is `PASSED`; the harness, installed authenticated
 service boundary, product consumers, and admission remain `BLOCKED`.
 
+See the [governed fork drift evaluation](GOVERNED_FORK_DRIFT_EVALUATION.md) for update
+options and replay evidence.
+
 The governed runtime's first composed-profile slice is the passive
 [C1 controlled-development composition contract](protocol/GOVERNED_DENO_CORE_C1_COMPOSITION.md).
 The exact unsigned governed Linux/arm64 candidate and its publication/admission boundary are in the

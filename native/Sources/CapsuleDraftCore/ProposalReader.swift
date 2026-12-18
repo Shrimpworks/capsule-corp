@@ -21,22 +21,20 @@ package func readProposalFile(_ path: String) throws -> Data {
     guard fstat(fd, &info) == 0 else { throw ProposalReadError.unreadable }
     guard (info.st_mode & S_IFMT) == S_IFREG else { throw ProposalReadError.nonRegular }
     try checkProposalSize(Int(info.st_size))
-    return try readProposalBytes(FileHandle(fileDescriptor: fd, closeOnDealloc: false))
+    return try readProposalBytes(fd)
 }
 
 // Bound streams and files that grow after fstat. Probe one byte past the limit.
-package func readProposalBytes(_ input: FileHandle) throws -> Data {
+package func readProposalBytes(_ descriptor: Int32) throws -> Data {
     var data = Data()
-    do {
-        while let chunk = try input.read(upToCount: min(65536, proposalByteLimit + 1 - data.count)),
-              !chunk.isEmpty {
-            try checkProposalSize(data.count + chunk.count)
-            data.append(chunk)
-        }
-    } catch let refusal as DraftRefusal {
-        throw refusal
-    } catch {
-        throw ProposalReadError.unreadable
+    var buffer = [UInt8](repeating: 0, count: 65_536)
+    while true {
+        let limit = min(buffer.count, proposalByteLimit + 1 - data.count)
+        let count = Darwin.read(descriptor, &buffer, limit)
+        if count < 0 && errno == EINTR { continue }
+        guard count >= 0 else { throw ProposalReadError.unreadable }
+        guard count > 0 else { return data }
+        try checkProposalSize(data.count + count)
+        data.append(buffer, count: count)
     }
-    return data
 }

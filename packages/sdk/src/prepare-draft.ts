@@ -2,6 +2,7 @@ import { projectDraft } from "@capsule-corp/protocol";
 
 type Json = null | boolean | number | string | readonly Json[] | { readonly [key: string]: Json };
 
+/** One main.mjs source string, plain JSON input and requested local preview limits. */
 export interface DraftRequest {
   readonly source: string;
   readonly input: Json;

@@ -214,7 +214,7 @@ private func checkPresentation(_ bytes: Data, against result: DraftResult, id: S
         let pipe = Pipe()
         try pipe.fileHandleForWriting.write(contentsOf: bytes)
         try pipe.fileHandleForWriting.close()
-        let input = pipe.fileHandleForReading
+        let input = pipe.fileHandleForReading.fileDescriptor
         #expect(DraftModel.initial(arguments: [], input: input).pendingDraft == nil)
         let model = DraftModel.initial(arguments: ["--draft-stdin"], input: input)
         #expect(model.pendingDraft == projectDraft(bytes))

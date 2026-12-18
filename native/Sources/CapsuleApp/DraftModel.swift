@@ -20,7 +20,7 @@ final class DraftModel {
     }
 
     static func initial(arguments: [String] = Array(CommandLine.arguments.dropFirst()),
-                        input: FileHandle = .standardInput) -> DraftModel {
+                        input: Int32 = STDIN_FILENO) -> DraftModel {
         let model = DraftModel()
         if arguments == ["--draft-stdin"], let bytes = try? readProposalBytes(input) {
             model.openDraftBytes(bytes)

@@ -47,7 +47,7 @@ enum CLI {
         guard action != .open || (path != nil && !json) else { throw Failure.usage }
         let bytes: Data
         do {
-            bytes = try path.map(readProposalFile) ?? readProposalBytes(stdin)
+            bytes = try path.map(readProposalFile) ?? readProposalBytes(stdin.fileDescriptor)
         } catch let refusal as DraftRefusal {
             return try response(.refusal(refusal), action, json)
         }

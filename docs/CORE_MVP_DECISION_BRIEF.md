@@ -20,6 +20,8 @@ no permission and leaves protected controls unavailable.
 
 ## Owner choices
 
+**Owner decision (2026-12-17)** — The owner accepted all five recommendations below. ADRs remain unchanged. This decision grants no permission.
+
 1. **Keep the one-Mac deployment, commission a different deployment design,
    or wait?** Keep it for one bounded paper review of any new evidence.
    If neither proof has a new basis, stop native work and commission a

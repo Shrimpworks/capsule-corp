@@ -134,6 +134,31 @@ pending the ADR-0044 adapter. Neither command approves, signs or runs code.
 Run `swift test --package-path native --filter CapsuleCLITests` to compare
 both commands in process and as a built executable with the TypeScript corpus.
 
+## Prepare and hand off a local draft
+
+Call `prepareDraft({ source, input, wallTimeMs, outputMaxBytes })` from
+`@capsule-corp/sdk` with source text and plain JSON data. Omit `wallTimeMs`
+for the profile default. The SDK returns `{ bytes, projection }` without
+contacting the daemon or saving anything. The projection can be a refusal.
+If the owner saves a proposal, use those exact bytes.
+
+Build the unsigned dev bundle with `pnpm native:app`. Set `app` to the
+printed absolute path ending in `.app` and use its companion CLI.
+
+```sh
+"$app/Contents/MacOS/capsule" draft open examples/jobs/hello.proposal.json
+```
+
+`open` requires one regular file and accepts no options. It starts a fresh
+companion viewer and pipes the same bounded bytes for independent projection,
+including refused proposals. A read failure or oversized file starts nothing.
+Exit codes describe CLI validation and handoff, without viewer acknowledgement.
+Use only a trusted local build and keep both executables together.
+
+The viewer holds the result in memory until quit. It has no owner-draft screen
+yet. The existing Hello example stays separate. Use `draft preview` for
+inspection. No draft is registered, approved, signed or executed.
+
 ## M11.4 delivery checks
 
 Verified with Apple Swift 6.3.3, Xcode 26.6 (17F113) and macOS 26.6.2

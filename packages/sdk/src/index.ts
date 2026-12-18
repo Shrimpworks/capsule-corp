@@ -1,5 +1,7 @@
 import type { RuntimeProfileDescriptor } from "@capsule-corp/protocol";
 
+export * from "./prepare-draft.js";
+
 /**
  * Construction options for {@link CapsuleClient}. Both fields are optional:
  * `baseUrl` defaults to the daemon's loopback default, and `fetch` exists so

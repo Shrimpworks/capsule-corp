@@ -97,6 +97,7 @@ limitations remain in the linked plans, ledger, ADRs, and control matrix.
 | [M9 offline preparation](MILESTONE_9_PREPARATION.md) | `PASSED` | Unsigned simulation fixtures and installation requirements only. ADR-0051 is Proposed. Installed rehearsal and M7 acceptance remain `BLOCKED`. |
 | [M8.1–M8.6](MILESTONE_8_INTEGRATION.md) | `PASSED` | One test registration through synthetic completion, recovery and audience checks. Installed checkpoint and [diagnostic](IDENTITY_DIAGNOSTIC_PROPOSAL.md) remain `BLOCKED`. |
 | [E1 offline readiness](E1_OFFLINE_HANDOFF.md) | `PASSED` | Synthetic model only. Observer feasibility, native revision, signing and E1 remain `BLOCKED`. |
+| [Core MVP registration handoff](adr/0053-propose-inline-input-registration.md) | `BLOCKED` | Proposed application budget checked. Reply scope and plan-swap semantics await owner confirmation before conformance vectors. Installed registration remains `BLOCKED`. |
 | [Milestone 7 preparation](INSTALLATION_TRUST_READINESS.md) | `PASSED` | E1 matrix and decision options prepared. Installed evidence and milestone acceptance remain `BLOCKED`. |
 | [Milestone 5 assessment](ALPHA_INTEGRATION_ASSESSMENT.md) | `PASSED` | Combined integration review. Custody follow-up completed in M6 for fixtures. |
 | [Simulated attempt](OFFLINE_ATTEMPT.md) and [offline results](OFFLINE_RESULTS.md) | `PASSED` | Two public cases, fake lifecycle, completion recovery, damaged-copy refusal and unsigned preview only. |

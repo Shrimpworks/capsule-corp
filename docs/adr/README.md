@@ -111,4 +111,7 @@ its core conclusion.
 - [ADR-0052: Share the native draft core](0052-share-native-draft-core.md)
   — Accepted. App and future CLI share local inspection only.
 
+- [ADR-0053: Propose inline input registration](0053-propose-inline-input-registration.md)
+  — Proposed. Offline contract only.
+
 Use [the ADR template](TEMPLATE.md) for new decisions.

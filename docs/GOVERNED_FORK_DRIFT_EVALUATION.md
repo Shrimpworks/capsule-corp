@@ -3,10 +3,13 @@
 16 December 2026 · Capsule base `644340b8142b5f3774913f569ca01c8deb09a4da`
 
 **Research PASSED** for source comparison and mechanical replay. **Fork updates BLOCKED**
-pending owner choice. Runtime and backend admission remain **BLOCKED**. This assessment
+(deferred by owner). Runtime and backend admission remain **BLOCKED**. This assessment
 changes no pins, protections, execution authority or release claims.
 
 ## Decision requested
+
+**Owner decision (2026-12-17)** — Defer all governed fork updates until runtime or guest
+work reopens or a reachable advisory is found.
 
 Keep two runtime forks. Evaluate Deno 2.9.9 with its locked external v8 158.0.0 as a control,
 then prefer a separately reviewed 158.1.0 lock update if the binding fixes and engine advisory

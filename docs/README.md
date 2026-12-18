@@ -2,6 +2,7 @@
 
 Start with [what to build next](CURRENT_WORK_PLAN.md#m11-product-delivery)
 and [what works today](STATUS_LANGUAGE.md#current-workstream-dashboard).
+For the next deployment decision, see the [core MVP decision brief](CORE_MVP_DECISION_BRIEF.md).
 
 Capsule is a security boundary under design. Read these documents before changing protocol,
 policy, execution, identity, content, runtimes, backends, updates, or evidence:

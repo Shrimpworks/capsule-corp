@@ -1,0 +1,1065 @@
+{
+  "a": {
+    "request": [
+      {
+        "key": "capsule.protocol-version",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.method-version",
+        "value": "u:1"
+      },
+      {
+        "key": "capsule.message-tag",
+        "value": "u:6"
+      },
+      {
+        "key": "capsule.request-id",
+        "value": "d:01010101010101010101010101010101"
+      },
+      {
+        "key": "capsule.installation-id",
+        "value": "d:11111111111111111111111111111111"
+      },
+      {
+        "key": "capsule.epoch-sequence",
+        "value": "u:7"
+      },
+      {
+        "key": "capsule.epoch-digest",
+        "value": "d:2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+        "key": "capsule.audience",
+        "value": "s:capsule.execution-supervisor.local.v0"
+      },
+      {
+        "key": "capsule.purpose",
+        "value": "s:capsule.ipc.register-plan.v1"
+      },
+      {
+        "key": "capsule.execution-plan",
+        "value": "d:b818017663617073756c652e657865637574696f6e2d706c616e020003501111111111111111111111111111111104070558202222222222222222222222222222222222222222222222222222222222222222065820c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d1407686d61696e2e6d6a73081832096c7072696d6172792d646174610a5820bd9968c72c34a6779dfe3259937a1d9a9e558036c7cd4895ef634fbf76181e720b18760c70666978747572652d61637469766540310d582055555555555555555555555555555555555555555555555555555555555555550e8258206666666666666666666666666666666666666666666666666666666666666666582067676767676767676767676767676767676767676767676767676767676767670f5820777777777777777777777777777777777777777777777777777777777777777710582088888888888888888888888888888888888888888888888888888888888888881158209999999999999999999999999999999999999999999999999999999999999999125820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa135820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb14191388156972657175657374656416707472616e73666f726d65642d6a736f6e171a0001000018181a6a6be6ac"
+      },
+      {
+        "key": "capsule.role-bindings",
+        "value": "d:00111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d14bd9968c72c34a6779dfe3259937a1d9a9e558036c7cd4895ef634fbf76181e7255555555555555555555555555555555555555555555555555555555555555550266666666666666666666666666666666666666666666666666666666666666666767676767676767676767676767676767676767676767676767676767676767000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000777777777777777777777777777777777777777777777777777777777777777788888888888888888888888888888888888888888888888888888888888888889999999999999999999999999999999999999999999999999999999999999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "key": "capsule.source-manifest",
+        "value": "d:a5017763617073756c652e736f757263652d6d616e6966657374020003686d61696e2e6d6a73048183686d61696e2e6d6a735820681f39365de1369ee486fa34e88b993c60df5a835006b65e0d8916df717c31cc1832051832"
+      },
+      {
+        "key": "capsule.source",
+        "value": "d:6578706f72742064656661756c742066756e6374696f6e202876616c756529207b2072657475726e2076616c75653b207d0a"
+      },
+      {
+        "key": "capsule.inline-input",
+        "value": "d:7b2241223a7b2261223a22c3a9222c2262223a66616c73657d2c2261223a2271756f74653a5c2220736c6173683a2f206261636b736c6173683a5c5c20636f6e74726f6c3a5c75303030305c753030316620726f636b65743af09f9a80222c227a223a5b332c302c2d322c747275652c6e756c6c5d7d"
+      }
+    ],
+    "reply": [
+      {
+        "key": "capsule.protocol-version",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.method-version",
+        "value": "u:1"
+      },
+      {
+        "key": "capsule.message-tag",
+        "value": "u:6"
+      },
+      {
+        "key": "capsule.request-id",
+        "value": "d:01010101010101010101010101010101"
+      },
+      {
+        "key": "capsule.status",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.reason",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.plan-registration",
+        "value": "d:aa01781963617073756c652e706c616e2d726567697374726174696f6e02000350333333333333333333333333333333330401055820ef268a0b829adc1ce1307203f4b805f63379954ccf41e8e20a7487b6e5acf241065011111111111111111111111111111111070708582022222222222222222222222222222222222222222222222222222222222222220950555555555555555555555555555555550a1a6a6be6ac"
+      }
+    ],
+    "locator": "d:33333333333333333333333333333333"
+  },
+  "b": {
+    "request": [
+      {
+        "key": "capsule.protocol-version",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.method-version",
+        "value": "u:1"
+      },
+      {
+        "key": "capsule.message-tag",
+        "value": "u:6"
+      },
+      {
+        "key": "capsule.request-id",
+        "value": "d:01010101010101010101010101010101"
+      },
+      {
+        "key": "capsule.installation-id",
+        "value": "d:11111111111111111111111111111111"
+      },
+      {
+        "key": "capsule.epoch-sequence",
+        "value": "u:7"
+      },
+      {
+        "key": "capsule.epoch-digest",
+        "value": "d:2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      {
+        "key": "capsule.audience",
+        "value": "s:capsule.execution-supervisor.local.v0"
+      },
+      {
+        "key": "capsule.purpose",
+        "value": "s:capsule.ipc.register-plan.v1"
+      },
+      {
+        "key": "capsule.execution-plan",
+        "value": "d:b818017663617073756c652e657865637574696f6e2d706c616e020003501111111111111111111111111111111104070558202222222222222222222222222222222222222222222222222222222222222222065820de1f0e5f881103e01b67a941cd291bdaa530008d37a4a666b0f8a0af42ca6de907686d61696e2e6d6a73081832096c7072696d6172792d646174610a58206b2e2b53937099a057349dfe6834a868aa5a84114b69c014a2457410b74c9c9c0b18760c70666978747572652d61637469766540310d582055555555555555555555555555555555555555555555555555555555555555550e8258206666666666666666666666666666666666666666666666666666666666666666582067676767676767676767676767676767676767676767676767676767676767670f5820777777777777777777777777777777777777777777777777777777777777777710582088888888888888888888888888888888888888888888888888888888888888881158209999999999999999999999999999999999999999999999999999999999999999125820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa135820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb14191388156972657175657374656416707472616e73666f726d65642d6a736f6e171a0001000018181a6a6be6ac"
+      },
+      {
+        "key": "capsule.role-bindings",
+        "value": "d:00111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222de1f0e5f881103e01b67a941cd291bdaa530008d37a4a666b0f8a0af42ca6de96b2e2b53937099a057349dfe6834a868aa5a84114b69c014a2457410b74c9c9c55555555555555555555555555555555555555555555555555555555555555550266666666666666666666666666666666666666666666666666666666666666666767676767676767676767676767676767676767676767676767676767676767000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000777777777777777777777777777777777777777777777777777777777777777788888888888888888888888888888888888888888888888888888888888888889999999999999999999999999999999999999999999999999999999999999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      {
+        "key": "capsule.source-manifest",
+        "value": "d:a5017763617073756c652e736f757263652d6d616e6966657374020003686d61696e2e6d6a73048183686d61696e2e6d6a7358205c33838899559a7c55afb0d2ac2c8f01aca1e9460d851009e579ce28bfdb0b271832051832"
+      },
+      {
+        "key": "capsule.source",
+        "value": "d:6578706f72742064656661756c742066756e6374696f6e202876616c756529207b2072657475726e2031203c20323b207d0a"
+      },
+      {
+        "key": "capsule.inline-input",
+        "value": "d:7b2241223a7b2261223a22c3a9222c2262223a66616c73657d2c2261223a2271756f74653a5c2220736c6173683a2f206261636b736c6173683a5c5c20636f6e74726f6c3a5c75303030305c753030316620706c616e65743af09f9a80222c227a223a5b332c302c2d322c747275652c6e756c6c5d7d"
+      }
+    ],
+    "reply": [
+      {
+        "key": "capsule.protocol-version",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.method-version",
+        "value": "u:1"
+      },
+      {
+        "key": "capsule.message-tag",
+        "value": "u:6"
+      },
+      {
+        "key": "capsule.request-id",
+        "value": "d:01010101010101010101010101010101"
+      },
+      {
+        "key": "capsule.status",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.reason",
+        "value": "u:0"
+      },
+      {
+        "key": "capsule.plan-registration",
+        "value": "d:aa01781963617073756c652e706c616e2d726567697374726174696f6e02000350333333333333333333333333333333330401055820d9a54756c991b8abba2b1deb3b5322cc60a8a45da2851faadab5a3c514723171065011111111111111111111111111111111070708582022222222222222222222222222222222222222222222222222222222222222220950555555555555555555555555555555550a1a6a6be6ac"
+      }
+    ],
+    "locator": "d:33333333333333333333333333333333"
+  },
+  "retry": [
+    {
+      "key": "capsule.protocol-version",
+      "value": "u:0"
+    },
+    {
+      "key": "capsule.method-version",
+      "value": "u:1"
+    },
+    {
+      "key": "capsule.message-tag",
+      "value": "u:6"
+    },
+    {
+      "key": "capsule.request-id",
+      "value": "d:01010101010101010101010101010101"
+    },
+    {
+      "key": "capsule.status",
+      "value": "u:0"
+    },
+    {
+      "key": "capsule.reason",
+      "value": "u:0"
+    },
+    {
+      "key": "capsule.plan-registration",
+      "value": "d:aa01781963617073756c652e706c616e2d726567697374726174696f6e02000350343434343434343434343434343434340402055820ef268a0b829adc1ce1307203f4b805f63379954ccf41e8e20a7487b6e5acf241065011111111111111111111111111111111070708582022222222222222222222222222222222222222222222222222222222222222220950555555555555555555555555555555550a1a6a6be6ac"
+    }
+  ],
+  "refusal": [
+    {
+      "key": "capsule.protocol-version",
+      "value": "u:0"
+    },
+    {
+      "key": "capsule.method-version",
+      "value": "u:1"
+    },
+    {
+      "key": "capsule.message-tag",
+      "value": "u:6"
+    },
+    {
+      "key": "capsule.request-id",
+      "value": "d:01010101010101010101010101010101"
+    },
+    {
+      "key": "capsule.status",
+      "value": "u:8"
+    },
+    {
+      "key": "capsule.reason",
+      "value": "u:12"
+    }
+  ],
+  "cases": [
+    {
+      "name": "all maxima",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "zero:65536"
+        },
+        {
+          "key": "capsule.role-bindings",
+          "value": "zero:562"
+        },
+        {
+          "key": "capsule.source-manifest",
+          "value": "zero:95"
+        },
+        {
+          "key": "capsule.source",
+          "value": "zero:262144"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262144"
+        }
+      ],
+      "expected": "shape"
+    },
+    {
+      "name": "execution-plan over alone",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "zero:65537"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "execution-plan aggregate plus one",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "zero:65537"
+        },
+        {
+          "key": "capsule.role-bindings",
+          "value": "zero:562"
+        },
+        {
+          "key": "capsule.source-manifest",
+          "value": "zero:95"
+        },
+        {
+          "key": "capsule.source",
+          "value": "zero:262144"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262144"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "execution-plan missing",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "omit"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "execution-plan crossed",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "d:b818017663617073756c652e657865637574696f6e2d706c616e020003501111111111111111111111111111111104070558202222222222222222222222222222222222222222222222222222222222222222065820de1f0e5f881103e01b67a941cd291bdaa530008d37a4a666b0f8a0af42ca6de907686d61696e2e6d6a73081832096c7072696d6172792d646174610a58206b2e2b53937099a057349dfe6834a868aa5a84114b69c014a2457410b74c9c9c0b18760c70666978747572652d61637469766540310d582055555555555555555555555555555555555555555555555555555555555555550e8258206666666666666666666666666666666666666666666666666666666666666666582067676767676767676767676767676767676767676767676767676767676767670f5820777777777777777777777777777777777777777777777777777777777777777710582088888888888888888888888888888888888888888888888888888888888888881158209999999999999999999999999999999999999999999999999999999999999999125820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa135820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb14191388156972657175657374656416707472616e73666f726d65642d6a736f6e171a0001000018181a6a6be6ac"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "execution-plan swapped",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "d:b818017663617073756c652e657865637574696f6e2d706c616e020003501111111111111111111111111111111104070558202222222222222222222222222222222222222222222222222222222222222222065820c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d1407686d61696e2e6d6a73081832096c7072696d6172792d646174610a5820bd9968c72c34a6779dfe3259937a1d9a9e558036c7cd4895ef634fbf76181e720b18760c70666978747572652d61637469766540310d582055555555555555555555555555555555555555555555555555555555555555550e8258206666666666666666666666666666666666666666666666666666666666666658662067676767676767676767676767676767676767676767676767676767676767670f5820777777777777777777777777777777777777777777777777777777777777777710582088888888888888888888888888888888888888888888888888888888888888881158209999999999999999999999999999999999999999999999999999999999999999125820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa135820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb14191388156972657175657374656416707472616e73666f726d65642d6a736f6e171a0001000018181a6a6be6ac"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "role-bindings over alone",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.role-bindings",
+          "value": "zero:563"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "role-bindings aggregate plus one",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "zero:65536"
+        },
+        {
+          "key": "capsule.role-bindings",
+          "value": "zero:563"
+        },
+        {
+          "key": "capsule.source-manifest",
+          "value": "zero:95"
+        },
+        {
+          "key": "capsule.source",
+          "value": "zero:262144"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262144"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "role-bindings missing",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.role-bindings",
+          "value": "omit"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "role-bindings crossed",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.role-bindings",
+          "value": "d:00111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222de1f0e5f881103e01b67a941cd291bdaa530008d37a4a666b0f8a0af42ca6de96b2e2b53937099a057349dfe6834a868aa5a84114b69c014a2457410b74c9c9c55555555555555555555555555555555555555555555555555555555555555550266666666666666666666666666666666666666666666666666666666666666666767676767676767676767676767676767676767676767676767676767676767000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000777777777777777777777777777777777777777777777777777777777777777788888888888888888888888888888888888888888888888888888888888888889999999999999999999999999999999999999999999999999999999999999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "role-bindings swapped",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.role-bindings",
+          "value": "d:00111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d14bd9968c72c34a6779dfe3259937a1d9a9e558036c7cd4895ef634fbf76181e7255555555555555555555555555555555555555555555555555555555555555550266666666666666666666666666666666666666666666666666666666666666666767676767676767676767676767676767676767676767676767676767676767000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000077007777777777777777777777777777777777777777777777777777777777777788888888888888888888888888888888888888888888888888888888888888889999999999999999999999999999999999999999999999999999999999999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "source-manifest over alone",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source-manifest",
+          "value": "zero:96"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "source-manifest aggregate plus one",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "zero:65536"
+        },
+        {
+          "key": "capsule.role-bindings",
+          "value": "zero:562"
+        },
+        {
+          "key": "capsule.source-manifest",
+          "value": "zero:96"
+        },
+        {
+          "key": "capsule.source",
+          "value": "zero:262144"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262144"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "source-manifest missing",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source-manifest",
+          "value": "omit"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "source-manifest crossed",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source-manifest",
+          "value": "d:a5017763617073756c652e736f757263652d6d616e6966657374020003686d61696e2e6d6a73048183686d61696e2e6d6a7358205c33838899559a7c55afb0d2ac2c8f01aca1e9460d851009e579ce28bfdb0b271832051832"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "source-manifest swapped",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source-manifest",
+          "value": "d:a5017763617073756c652e736f757263652d6d616e6966657374020003686d61696e2e6d6a73048183686d69616e2e6d6a735820681f39365de1369ee486fa34e88b993c60df5a835006b65e0d8916df717c31cc1832051832"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "source over alone",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source",
+          "value": "zero:262145"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "source aggregate plus one",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "zero:65536"
+        },
+        {
+          "key": "capsule.role-bindings",
+          "value": "zero:562"
+        },
+        {
+          "key": "capsule.source-manifest",
+          "value": "zero:95"
+        },
+        {
+          "key": "capsule.source",
+          "value": "zero:262145"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262144"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "source missing",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source",
+          "value": "omit"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "source crossed",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source",
+          "value": "d:6578706f72742064656661756c742066756e6374696f6e202876616c756529207b2072657475726e2031203c20323b207d0a"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "source swapped",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source",
+          "value": "d:6578706f72742064656661756c742066756e6374696f6e207628616c756529207b2072657475726e2076616c75653b207d0a"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "inline-input over alone",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262145"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "inline-input aggregate plus one",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "zero:65536"
+        },
+        {
+          "key": "capsule.role-bindings",
+          "value": "zero:562"
+        },
+        {
+          "key": "capsule.source-manifest",
+          "value": "zero:95"
+        },
+        {
+          "key": "capsule.source",
+          "value": "zero:262144"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262145"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "inline-input missing",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "omit"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "inline-input crossed",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:7b2241223a7b2261223a22c3a9222c2262223a66616c73657d2c2261223a2271756f74653a5c2220736c6173683a2f206261636b736c6173683a5c5c20636f6e74726f6c3a5c75303030305c753030316620706c616e65743af09f9a80222c227a223a5b332c302c2d322c747275652c6e756c6c5d7d"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "inline-input swapped",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:7b2241223a7b2261223a22c3a9222c2262223a66616c73657d2c2261223a2271756f74653a5c2220736c6173683a2f206261636b736c6173683a5c205c636f6e74726f6c3a5c75303030305c753030316620726f636b65743af09f9a80222c227a223a5b332c302c2d322c747275652c6e756c6c5d7d"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "mixed maxima",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source",
+          "value": "zero:262144"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "zero:262144"
+        }
+      ],
+      "expected": "shape"
+    },
+    {
+      "name": "missing review",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.role-bindings",
+          "value": "d:00111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d14bd9968c72c34a6779dfe3259937a1d9a9e558036c7cd4895ef634fbf76181e7255555555555555555555555555555555555555555555555555555555555555550200000000000000000000000000000000000000000000000000000000000000006767676767676767676767676767676767676767676767676767676767676767000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000777777777777777777777777777777777777777777777777777777777777777788888888888888888888888888888888888888888888888888888888888888889999999999999999999999999999999999999999999999999999999999999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "wrong type",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source",
+          "value": "s:main.mjs"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "extra authority",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.registration-id",
+          "value": "d:33333333333333333333333333333333"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "duplicate",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "duplicate"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "stale epoch",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.epoch-sequence",
+          "value": "u:6"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "zero correlation",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.request-id",
+          "value": "d:00000000000000000000000000000000"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "downgrade",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.method-version",
+          "value": "u:0"
+        },
+        {
+          "key": "capsule.message-tag",
+          "value": "u:2"
+        },
+        {
+          "key": "capsule.purpose",
+          "value": "s:capsule.ipc.register-plan.v0"
+        },
+        {
+          "key": "capsule.inline-input",
+          "value": "omit"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "wrong method-version",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.method-version",
+          "value": "u:0"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "wrong message-tag",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.message-tag",
+          "value": "u:2"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "wrong purpose",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.purpose",
+          "value": "s:capsule.ipc.register-plan.v0"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "wrong audience",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.audience",
+          "value": "s:capsule.daemon.local.v0"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "invalid input {",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:7b"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "invalid input {} ",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:7b7d20"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "invalid input {\"a\":0,\"a\":0}",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:7b2261223a302c2261223a307d"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "invalid input 1.0",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:312e30"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "noncanonical with recomputed commitments",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:7b2241223a7b2261223a22c3a9222c2262223a66616c73657d2c2261223a2271756f74653a5c2220736c6173683a2f206261636b736c6173683a5c5c20636f6e74726f6c3a5c75303030305c753030316620726f636b65743af09f9a80222c227a223a5b332c302c20322c747275652c6e756c6c5d7d"
+        },
+        {
+          "key": "capsule.execution-plan",
+          "value": "d:b818017663617073756c652e657865637574696f6e2d706c616e020003501111111111111111111111111111111104070558202222222222222222222222222222222222222222222222222222222222222222065820c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d1407686d61696e2e6d6a73081832096c7072696d6172792d646174610a5820d7779e8c129a0a5e5c994c4c99c1f2c3b3f1f49bd9de22be76337755105e34840b18760c70666978747572652d61637469766540310d582055555555555555555555555555555555555555555555555555555555555555550e8258206666666666666666666666666666666666666666666666666666666666666666582067676767676767676767676767676767676767676767676767676767676767670f5820777777777777777777777777777777777777777777777777777777777777777710582088888888888888888888888888888888888888888888888888888888888888881158209999999999999999999999999999999999999999999999999999999999999999125820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa135820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb14191388156972657175657374656416707472616e73666f726d65642d6a736f6e171a0001000018181a6a6be6ac"
+        },
+        {
+          "key": "capsule.role-bindings",
+          "value": "d:00111111111111111111111111111111112222222222222222222222222222222222222222222222222222222222222222c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d14d7779e8c129a0a5e5c994c4c99c1f2c3b3f1f49bd9de22be76337755105e348455555555555555555555555555555555555555555555555555555555555555550266666666666666666666666666666666666666666666666666666666666666666767676767676767676767676767676767676767676767676767676767676767000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000777777777777777777777777777777777777777777777777777777777777777788888888888888888888888888888888888888888888888888888888888888889999999999999999999999999999999999999999999999999999999999999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "bad UTF8",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.inline-input",
+          "value": "d:ff"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "trailing plan",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "d:b818017663617073756c652e657865637574696f6e2d706c616e020003501111111111111111111111111111111104070558202222222222222222222222222222222222222222222222222222222222222222065820c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d1407686d61696e2e6d6a73081832096c7072696d6172792d646174610a5820bd9968c72c34a6779dfe3259937a1d9a9e558036c7cd4895ef634fbf76181e720b18760c70666978747572652d61637469766540310d582055555555555555555555555555555555555555555555555555555555555555550e8258206666666666666666666666666666666666666666666666666666666666666666582067676767676767676767676767676767676767676767676767676767676767670f5820777777777777777777777777777777777777777777777777777777777777777710582088888888888888888888888888888888888888888888888888888888888888881158209999999999999999999999999999999999999999999999999999999999999999125820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa135820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb14191388156972657175657374656416707472616e73666f726d65642d6a736f6e171a0001000018181a6a6be6ac00"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "indefinite manifest",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.source-manifest",
+          "value": "d:bf017763617073756c652e736f757263652d6d616e6966657374020003686d61696e2e6d6a73048183686d61696e2e6d6a735820681f39365de1369ee486fa34e88b993c60df5a835006b65e0d8916df717c31cc1832051832"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "above trusted ceiling",
+      "side": "request",
+      "patch": [
+        {
+          "key": "capsule.execution-plan",
+          "value": "d:b818017663617073756c652e657865637574696f6e2d706c616e020003501111111111111111111111111111111104070558202222222222222222222222222222222222222222222222222222222222222222065820c387c80094027ffbcacb573f44f5f6b4dec4d243bb436b24dd644434feaa1d1407686d61696e2e6d6a73081832096c7072696d6172792d646174610a5820bd9968c72c34a6779dfe3259937a1d9a9e558036c7cd4895ef634fbf76181e720b18760c70666978747572652d61637469766540310d582055555555555555555555555555555555555555555555555555555555555555550e8258206666666666666666666666666666666666666666666666666666666666666666582067676767676767676767676767676767676767676767676767676767676767670f5820777777777777777777777777777777777777777777777777777777777777777710582088888888888888888888888888888888888888888888888888888888888888881158209999999999999999999999999999999999999999999999999999999999999999125820aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa135820bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb14192711156972657175657374656416707472616e73666f726d65642d6a736f6e171a0001000018181a6a6be6ac"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "reply maximum",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.plan-registration",
+          "value": "zero:4096"
+        }
+      ],
+      "expected": "shape"
+    },
+    {
+      "name": "reply over",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.plan-registration",
+          "value": "zero:4097"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "wrong plan",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.plan-registration",
+          "value": "d:aa01781963617073756c652e706c616e2d726567697374726174696f6e02000350333333333333333333333333333333330401055820d9a54756c991b8abba2b1deb3b5322cc60a8a45da2851faadab5a3c514723171065011111111111111111111111111111111070708582022222222222222222222222222222222222222222222222222222222222222220950555555555555555555555555555555550a1a6a6be6ac"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "zero ID",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.plan-registration",
+          "value": "d:aa01781963617073756c652e706c616e2d726567697374726174696f6e02000350000000000000000000000000000000000401055820ef268a0b829adc1ce1307203f4b805f63379954ccf41e8e20a7487b6e5acf241065011111111111111111111111111111111070708582022222222222222222222222222222222222222222222222222222222222222220950555555555555555555555555555555550a1a6a6be6ac"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "trailing registration",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.plan-registration",
+          "value": "d:aa01781963617073756c652e706c616e2d726567697374726174696f6e02000350333333333333333333333333333333330401055820ef268a0b829adc1ce1307203f4b805f63379954ccf41e8e20a7487b6e5acf241065011111111111111111111111111111111070708582022222222222222222222222222222222222222222222222222222222222222220950555555555555555555555555555555550a1a6a6be6ac00"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "locator alone",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.plan-registration",
+          "value": "d:33333333333333333333333333333333"
+        }
+      ],
+      "expected": "refuse"
+    },
+    {
+      "name": "wrong correlation",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.request-id",
+          "value": "d:02020202020202020202020202020202"
+        }
+      ],
+      "expected": "header"
+    },
+    {
+      "name": "refusal carrying registration",
+      "side": "reply",
+      "patch": [
+        {
+          "key": "capsule.status",
+          "value": "u:1"
+        }
+      ],
+      "expected": "header"
+    }
+  ],
+  "flows": [
+    {
+      "name": "cancel before",
+      "cancel": "before",
+      "commits": 0,
+      "delivered": 0
+    },
+    {
+      "name": "cancel after",
+      "cancel": "after",
+      "commits": 1,
+      "delivered": 0
+    },
+    {
+      "name": "deadline",
+      "elapsed": 5000,
+      "commits": 0,
+      "delivered": 0
+    },
+    {
+      "name": "last millisecond",
+      "elapsed": 4999,
+      "commits": 1,
+      "delivered": 1
+    },
+    {
+      "name": "lose and retry",
+      "lost": true,
+      "retry": true,
+      "commits": 2,
+      "delivered": 1
+    }
+  ],
+  "capacity": [
+    {
+      "name": "four registrations plus four approvals",
+      "held": 2363508,
+      "count": 7,
+      "service": 3,
+      "busy": false,
+      "charge": 528,
+      "accept": true
+    },
+    {
+      "name": "fifth daemon",
+      "held": 2361924,
+      "count": 4,
+      "service": 4,
+      "busy": false,
+      "charge": 590481,
+      "accept": false
+    },
+    {
+      "name": "cancelled connection still held",
+      "held": 590481,
+      "count": 1,
+      "service": 1,
+      "busy": true,
+      "charge": 590481,
+      "accept": false
+    },
+    {
+      "name": "connection returned",
+      "held": 0,
+      "count": 0,
+      "service": 0,
+      "busy": false,
+      "charge": 590481,
+      "accept": true
+    },
+    {
+      "name": "count exhausted",
+      "held": 2364036,
+      "count": 8,
+      "service": 4,
+      "busy": false,
+      "charge": 16,
+      "accept": false
+    },
+    {
+      "name": "aggregate exact",
+      "held": 2036215,
+      "count": 7,
+      "service": 3,
+      "busy": false,
+      "charge": 590481,
+      "accept": true
+    },
+    {
+      "name": "aggregate plus one",
+      "held": 2036216,
+      "count": 7,
+      "service": 3,
+      "busy": false,
+      "charge": 590481,
+      "accept": false
+    }
+  ]
+}

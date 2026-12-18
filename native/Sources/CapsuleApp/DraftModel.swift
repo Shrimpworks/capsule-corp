@@ -12,6 +12,22 @@ final class DraftModel {
         self.browser = browser
     }
 
+    // Keep owner content separate from the public Hello example and its history.
+    private(set) var pendingDraft: DraftResult?
+
+    func openDraftBytes(_ bytes: Data) {
+        pendingDraft = projectDraft(bytes)
+    }
+
+    static func initial(arguments: [String] = Array(CommandLine.arguments.dropFirst()),
+                        input: FileHandle = .standardInput) -> DraftModel {
+        let model = DraftModel()
+        if arguments == ["--draft-stdin"], let bytes = try? readProposalBytes(input) {
+            model.openDraftBytes(bytes)
+        }
+        return model
+    }
+
     func perform(_ command: DraftCommand) {
         command.perform(on: &browser)
         refresh()

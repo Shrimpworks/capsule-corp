@@ -3,7 +3,7 @@ import SwiftUI
 
 @main
 struct CapsuleApp: App {
-    @State private var model = DraftModel()
+    @State private var model = DraftModel.initial()
     @State private var sidebar = SidebarState()
 
     var body: some Scene {

@@ -87,6 +87,13 @@ private func checkPresentation(_ bytes: Data, against result: DraftResult, id: S
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
         #expect(try encoder.encode(core) == answer, "Core: \(id)")
+        var received: Data?
+        let (opened, _) = try CLI.run(["draft", "open", file.path]) { received = $0 }
+        #expect(opened == status && received == proposal)
+        let model = DraftModel()
+        model.openDraftBytes(try #require(received))
+        #expect(model.pendingDraft == core)
+        #expect(model.browser.state == .empty && model.browser.history.isEmpty)
         try checkPresentation(proposal, against: core, id: id)
         for action in ["validate", "preview"] {
             let args = ["draft", action, "--json"]
@@ -108,8 +115,12 @@ private func checkPresentation(_ bytes: Data, against result: DraftResult, id: S
     var data = DraftBrowser.hello
     data.append(Data(repeating: 32, count: 2_097_152 - data.count))
     #expect(try invoke(args, input: data).status == 0)
+    try data.write(to: file)
+    #expect(try readProposalFile(file.path) == data)
     data.append(32)
     try data.write(to: file)
+    let (code, _) = try CLI.run(["draft", "open", file.path]) { _ in Issue.record("Sent oversized file") }
+    #expect(code == 1)
     let pipe = try invoke(args, input: data)
     let named = try invoke(args + [file.path])
     #expect(pipe.status == 1 && named.status == 1)
@@ -124,12 +135,13 @@ private func checkPresentation(_ bytes: Data, against result: DraftResult, id: S
     for arguments in [["--help"], ["draft", "--help"]] {
         let output = try invoke(arguments)
         #expect(output.status == 2 && output.bytes.isEmpty)
-        #expect(output.error == Data("Usage: capsule draft (validate|preview) [--json] [file]\n".utf8))
+        #expect(output.error == Data("Usage: capsule draft (validate|preview) [--json] [file]\n       capsule draft open <file>\n".utf8))
     }
 }
 
 @Test func closedCommands() throws {
-    var invalid = [[], ["draft"], ["draft", "validate", "one", "two"],
+    var invalid = [[], ["draft", "open"], ["draft", "open", "--json", "one"],
+                   ["draft", "open", "one", "two"], ["draft"], ["draft", "validate", "one", "two"],
                    ["draft", "preview", "--json", "--json"], ["draft", "preview", "--unknown"]]
     for name in ["register", "submit", "approve", "run", "launch", "sign"] {
         invalid += [[name], ["draft", name]]
@@ -152,7 +164,7 @@ private func checkPresentation(_ bytes: Data, against result: DraftResult, id: S
     let fifo = directory.appending(path: "fifo")
     try #require(mkfifo(fifo.path, 0o600) == 0)
     for url in [directory, link, parent.appending(path: "proposal"), fifo, directory.appending(path: "absent")] {
-        let output = try invoke(["draft", "preview", url.path])
+        let output = try invoke(["draft", "open", url.path])
         #expect(output.status == 2 && output.bytes.isEmpty)
         #expect(!String(decoding: output.error, as: UTF8.self).contains(directory.path))
     }
@@ -194,4 +206,18 @@ private func checkPresentation(_ bytes: Data, against result: DraftResult, id: S
     #expect(output.status == 1)
     #expect(output.bytes == Data(expected.utf8))
     #expect(output.error.isEmpty)
+}
+
+@MainActor
+@Test func viewerReceivesOnlyExplicitDraftPipe() throws {
+    for bytes in [DraftBrowser.hello, Data([0xff])] {
+        let pipe = Pipe()
+        try pipe.fileHandleForWriting.write(contentsOf: bytes)
+        try pipe.fileHandleForWriting.close()
+        let input = pipe.fileHandleForReading
+        #expect(DraftModel.initial(arguments: [], input: input).pendingDraft == nil)
+        let model = DraftModel.initial(arguments: ["--draft-stdin"], input: input)
+        #expect(model.pendingDraft == projectDraft(bytes))
+        #expect(model.browser.state == .empty && model.browser.history.isEmpty)
+    }
 }

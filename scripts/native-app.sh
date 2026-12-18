@@ -8,6 +8,7 @@ fi
 
 cd "$(dirname "$0")/../native"
 swift build --product CapsuleApp --disable-automatic-resolution
+swift build --product capsule --disable-automatic-resolution
 bin=$(swift build --show-bin-path --disable-automatic-resolution)
 
 # A fresh directory keeps stale bundles out without deleting a previous build.
@@ -16,6 +17,7 @@ app="$output/Capsule Draft Viewer.app"
 contents="$app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Resources"
 cp "$bin/CapsuleApp" "$contents/MacOS/CapsuleApp"
+cp "$bin/capsule" "$contents/MacOS/capsule"
 for resource in "$bin"/*.bundle; do
   if [[ -d "$resource" ]]; then
     cp -R "$resource" "$contents/Resources/"

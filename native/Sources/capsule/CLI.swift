@@ -4,8 +4,8 @@ import Foundation
 
 @main
 enum CLI {
-    private enum Action: String { case validate, preview }
-    private enum Failure: Error { case usage, input }
+    private enum Action: String { case validate, preview, open }
+    private enum Failure: Error { case usage, viewer }
 
     static func main() {
         do {
@@ -13,7 +13,11 @@ enum CLI {
             try FileHandle.standardOutput.write(contentsOf: output)
             exit(status)
         } catch Failure.usage {
-            fail("Usage: capsule draft (validate|preview) [--json] [file]")
+            fail("Usage: capsule draft (validate|preview) [--json] [file]\n       capsule draft open <file>")
+        } catch let error as ProposalReadError {
+            fail(error.localizedDescription)
+        } catch Failure.viewer {
+            fail("Cannot open the draft viewer. Build the CLI and viewer together with pnpm native:app.")
         } catch {
             fail("Cannot read proposal or write draft. Use stdin or one readable regular file.")
         }
@@ -24,7 +28,8 @@ enum CLI {
         exit(2)
     }
 
-    static func run(_ arguments: [String], stdin: FileHandle = .standardInput) throws -> (Int32, Data) {
+    static func run(_ arguments: [String], stdin: FileHandle = .standardInput,
+                    send: (Data) throws -> Void = openViewer) throws -> (Int32, Data) {
         guard arguments.count >= 2, arguments[0] == "draft",
               let action = Action(rawValue: arguments[1]) else { throw Failure.usage }
         var json = false
@@ -39,12 +44,21 @@ enum CLI {
             }
         }
 
-        let result: DraftResult
+        guard action != .open || (path != nil && !json) else { throw Failure.usage }
+        let bytes: Data
         do {
-            result = projectDraft(try readProposal(path, stdin: stdin))
+            bytes = try path.map(readProposalFile) ?? readProposalBytes(stdin)
         } catch let refusal as DraftRefusal {
-            result = .refusal(refusal)
+            return try response(.refusal(refusal), action, json)
         }
+        let result = projectDraft(bytes)
+        if action == .open {
+            do { try send(bytes) } catch { throw Failure.viewer }
+        }
+        return try response(result, action, json)
+    }
+
+    private static func response(_ result: DraftResult, _ action: Action, _ json: Bool) throws -> (Int32, Data) {
         let status: Int32
         switch result {
         case .draft: status = 0
@@ -58,27 +72,21 @@ enum CLI {
         return (status, Data((render(result, action) + "\n").utf8))
     }
 
-    private static func readProposal(_ path: String?, stdin: FileHandle) throws -> Data {
-        guard let path else { return try boundedRead(stdin) }
-        // Reject symlinks in every component. Don't block opening a FIFO before fstat.
-        let fd = open(path, O_RDONLY | O_NOFOLLOW_ANY | O_NONBLOCK | O_CLOEXEC | O_NOCTTY)
-        guard fd >= 0 else { throw Failure.input }
-        defer { close(fd) }
-        var info = stat()
-        guard fstat(fd, &info) == 0, (info.st_mode & S_IFMT) == S_IFREG else { throw Failure.input }
-        try checkProposalSize(Int(info.st_size))
-        return try boundedRead(FileHandle(fileDescriptor: fd, closeOnDealloc: false))
-    }
-
-    // Also bound pipes and files that grow after fstat. Probe one byte past the limit.
-    private static func boundedRead(_ input: FileHandle) throws -> Data {
-        var data = Data()
-        while let chunk = try input.read(upToCount: min(65536, proposalByteLimit + 1 - data.count)),
-              !chunk.isEmpty {
-            try checkProposalSize(data.count + chunk.count)
-            data.append(chunk)
-        }
-        return data
+    // Only the companion viewer. No shell, path argument or proposal on disk.
+    private static func openViewer(_ bytes: Data) throws {
+        guard let executable = Bundle.main.executableURL else { throw Failure.viewer }
+        let viewer = Process()
+        viewer.executableURL = executable.deletingLastPathComponent().appending(path: "CapsuleApp")
+        viewer.arguments = ["--draft-stdin"]
+        let pipe = Pipe()
+        viewer.standardInput = pipe
+        viewer.standardOutput = FileHandle.nullDevice
+        viewer.standardError = FileHandle.nullDevice
+        let output = pipe.fileHandleForWriting
+        defer { try? output.close() }
+        guard fcntl(output.fileDescriptor, F_SETNOSIGPIPE, 1) == 0 else { throw Failure.viewer }
+        try viewer.run()
+        try output.write(contentsOf: bytes)
     }
 
     private static func render(_ result: DraftResult, _ action: Action) -> String {

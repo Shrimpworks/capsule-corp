@@ -19,6 +19,7 @@ import Testing
         #"\b(?:Process|NSTask|NSWorkspace|posix_spawn\w*|exec[lv]\w*|system|dlopen|dlsym)\s*[.(]"#,
         #"\b(?:approve|register|submit|sign|launch|execute|run)\w*\s*\("#,
         #"(?i)"(?:approve|run|register|submit|sign|launch|execute)\b"#,
+        #"\b(?:executableURL|arguments)\s*=(?!=)"#,
         #"\bwrite\s*\("#,
     ]
     var targets = Set<String>()
@@ -30,9 +31,9 @@ import Testing
                      "import CapsuleDraftCore", "import Darwin"].contains(String(line)), "\(url.lastPathComponent): \(line)")
         }
         if url.lastPathComponent == "CLI.swift" {
-            #expect(source.contains("private enum Action: String { case validate, preview }"))
+            #expect(source.contains("private enum Action: String { case validate, preview, open }"))
         }
-        // Exempt only the CLI parser, standard streams and in-memory JSON encoder.
+        // Exempt only the CLI parser, standard streams, fixed viewer pipe and in-memory JSON encoder.
         let allowed = exceptions[url.lastPathComponent] ?? []
         let checked = source.components(separatedBy: "\n")
             .filter { !allowed.contains($0.trimmingCharacters(in: .whitespaces)) }
@@ -49,7 +50,12 @@ import Testing
 
 private let exceptions: [String: Set<String>] = [
     "CLI.swift": [
-        "static func run(_ arguments: [String], stdin: FileHandle = .standardInput) throws -> (Int32, Data) {",
+        "static func run(_ arguments: [String], stdin: FileHandle = .standardInput,",
+        "let viewer = Process()",
+        #"viewer.executableURL = executable.deletingLastPathComponent().appending(path: "CapsuleApp")"#,
+        #"viewer.arguments = ["--draft-stdin"]"#,
+        "try viewer.run()",
+        "try output.write(contentsOf: bytes)",
         "let (status, output) = try run(Array(CommandLine.arguments.dropFirst()))",
         "try FileHandle.standardOutput.write(contentsOf: output)",
         #"FileHandle.standardError.write(Data((message + "\n").utf8))"#,

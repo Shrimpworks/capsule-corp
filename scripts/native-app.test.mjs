@@ -22,7 +22,7 @@ test("local viewer avoids signing, installation, registration and networking", (
   );
 });
 
-test("viewer requires macOS and packages only the local Swift product and resources", (t) => {
+test("viewer requires macOS and packages only the local Swift products and resources", (t) => {
   const root = mkdtempSync(join(tmpdir(), "viewer test "));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const tools = join(root, "scripts");
@@ -52,6 +52,7 @@ test("viewer requires macOS and packages only the local Swift product and resour
     "swift",
     `case "$*" in
     "build --product CapsuleApp --disable-automatic-resolution") echo built > .build/built ;;
+    "build --product capsule --disable-automatic-resolution") printf cli > .build/debug/capsule ;;
     "build --show-bin-path --disable-automatic-resolution") test -f .build/built && echo "$PWD/.build/debug" ;;
     *) exit 1 ;;
   esac`,
@@ -66,6 +67,7 @@ test("viewer requires macOS and packages only the local Swift product and resour
   assert.match(open, /^open .*Capsule\\ Draft\\ Viewer\.app$/);
   const read = (path) => readFileSync(join(app, "Contents", path), "utf8");
   assert.equal(read("MacOS/CapsuleApp"), "viewer");
+  assert.equal(read("MacOS/capsule"), "cli");
   assert.equal(read("Resources/Example.bundle/data"), "sample");
   const plist = read("Info.plist");
   for (const [key, value] of Object.entries({

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CapsuleClient } from "./index.js";
+import { CapsuleClient, prepareDraft } from "./index.js";
 
 test("health accepts an ok daemon response", async () => {
   const client = new CapsuleClient({
@@ -94,4 +95,44 @@ test("a baseUrl path prefix without a trailing slash is preserved, not dropped",
   await client.health();
 
   assert.equal(requestedUrl, "http://localhost:7777/v2/healthz");
+});
+
+test("prepareDraft matches complete shared draft and refusal answers", () => {
+  const cases = JSON.parse(
+    readFileSync(
+      new URL("../../../schemas/conformance/draft-projection-v0/cases.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  for (const id of [
+    "hello",
+    "escaped-source",
+    "canonical-input",
+    "default-wall",
+    "over-wall",
+    "zero-wall",
+    "source-over",
+    "input-over",
+  ]) {
+    const row = cases.find((item: { id: string }) => item.id === id);
+    const proposal = JSON.parse(Buffer.from(row.proposalBase64, "base64").toString());
+    const { bytes, projection } = prepareDraft({
+      source: proposal.source.files["main.mjs"],
+      input: proposal.input.value,
+      wallTimeMs: proposal.requestedLimits.wallTimeMs,
+      outputMaxBytes: proposal.outputs[0].maxBytes,
+    });
+    delete proposal.labels;
+    assert.deepEqual(JSON.parse(new TextDecoder().decode(bytes)), proposal, id);
+    assert.deepEqual(projection, row.expected, id);
+  }
+});
+
+test("prepareDraft has stable bytes and rejects lossy JSON", () => {
+  const request = { source: "", outputMaxBytes: 123 };
+  assert.deepEqual(
+    prepareDraft({ ...request, input: { a: 1, b: 2 } }).bytes,
+    prepareDraft({ ...request, input: { b: 2, a: 1 } }).bytes,
+  );
+  assert.throws(() => prepareDraft({ ...request, input: NaN }), TypeError);
 });

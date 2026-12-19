@@ -157,7 +157,8 @@ a run.
    Reject V0 downgrade. Require zero new authority on
    refusal. Stop at unresolved format decisions. Defer product extraction
    until bindings freeze. This is smaller than another simulator.
-2. **After A, establish the state owner.** At C3c decide Proposed
+2. **After A, establish the state owner.** Review the [C3c prerequisites](C3C_SUPERVISOR_STATE_OWNER_DECISION.md) first.
+   At C3c decide Proposed
    [ADR-0038](adr/0038-select-one-shot-coordinator-supervisor-bootstrap.md)
    and [ADR-0045](adr/0045-select-versioned-supervisor-authority-epochs.md)
    together. Keep one-shot Coordinator authorization and Supervisor-only

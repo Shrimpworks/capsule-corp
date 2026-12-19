@@ -32,6 +32,8 @@ plain row and using a bold title with top-leading detail content. Investigate
 divider smoothness and compare the macOS 26 sidebar sliver with system apps.
 These items do not block M11.
 
+The [step 2 decision packet](C3C_SUPERVISOR_STATE_OWNER_DECISION.md) prepares owner review only. Proof A still gates C3c.
+
 This section owns the next implementation priority. It supersedes the
 research-first handoff in [M10](MILESTONE_10_DELIVERY.md) and the older
 task lists below. The [dashboard](STATUS_LANGUAGE.md#current-workstream-dashboard)

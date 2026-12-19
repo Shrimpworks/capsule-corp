@@ -202,3 +202,29 @@ power-loss and recovery evidence could support installed claims.
    cannot be written? Until resolved, refuse new work on uncertainty.
 5. After proof A, which paired disposition should proceed? Require a
    separate decision before any byte freeze or implementation.
+
+## Owner decisions — 2026-12-19
+
+These decisions answer the five questions above and supersede the pending
+approval language only within the stated scope. ADR-0038 and ADR-0045
+remain Proposed. No bytes are frozen. C3c and installed state remain
+BLOCKED on proof A and subsequent review.
+
+1. **APPROVED for schema review.** Send the candidate schemas to review.
+   Authorization ownership follows [M7 §2](MILESTONE_7_DESIGN.md#2-resolve-bootstrap-and-authority-versions-together).
+   Review must resolve the exact fields and signing points before any freeze.
+2. **DEFERRED until after proof A.** Revisit later evidence keys, missing
+   authorizations and identity changes that require repeating C3b.
+3. **APPROVED for peak reserve.** Charge all temporary bytes and all
+   timing-ledger bytes to the active cap. Engine, codec and genesis
+   selection are **DEFERRED to compatibility review**.
+4. **APPROVED for offline measurement.** Use the campaign as proposed
+   above. Refuse new work on any uncertainty. Label results as local
+   engineering estimates. They establish no installed APFS or power-loss
+   evidence.
+5. **DEFERRED until after proof A.** Decide the paired ADR disposition
+   only after that evidence is available.
+
+Planned order of follow-up work is schema review, then the offline
+measurement campaign, then a deployment redesign study. This packet
+records the decisions only.

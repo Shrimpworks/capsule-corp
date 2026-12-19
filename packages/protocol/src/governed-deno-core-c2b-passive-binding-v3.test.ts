@@ -11,12 +11,7 @@ import {
 import type { StrictJsonValue } from "./strict-job-proposal-json.js";
 
 type MutableJsonValue =
-  | null
-  | boolean
-  | number
-  | string
-  | MutableJsonValue[]
-  | { [key: string]: MutableJsonValue };
+  null | boolean | number | string | MutableJsonValue[] | { [key: string]: MutableJsonValue };
 
 const root = new URL("../../../", import.meta.url);
 const exact = await read("schemas/conformance/c2b-governed-deno-core/passive-binding-v3.json");

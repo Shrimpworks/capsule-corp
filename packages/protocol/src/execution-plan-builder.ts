@@ -198,10 +198,7 @@ export interface ExecutionPlanRegistrationHandoff {
 
 /** The exhaustive set of refusal codes {@link prepareExecutionPlanRegistrationHandoff} can return. */
 export type ExecutionPlanRegistrationHandoffRefusalCode =
-  | "PLAN_PROVENANCE"
-  | "ROLE_BINDING_PROVENANCE"
-  | "ROLE_BINDING_MISMATCH"
-  | "PLAN_DIGEST_MISMATCH";
+  "PLAN_PROVENANCE" | "ROLE_BINDING_PROVENANCE" | "ROLE_BINDING_MISMATCH" | "PLAN_DIGEST_MISMATCH";
 
 export interface ExecutionPlanRegistrationHandoffRefusal {
   readonly owner: "execution-plan-registration-handoff";
@@ -216,8 +213,7 @@ export type ExecutionPlanRegistrationHandoffResult =
 
 /** The exhaustive set of refusal codes {@link constructExecutionPlan} can return. */
 export type ExecutionPlanConstructionRefusalCode =
-  | "PLAN_INPUT_PROVENANCE"
-  | "TRUSTED_BINDING_PROVENANCE";
+  "PLAN_INPUT_PROVENANCE" | "TRUSTED_BINDING_PROVENANCE";
 
 export interface ExecutionPlanConstructionRefusal {
   readonly owner: "execution-plan-builder";

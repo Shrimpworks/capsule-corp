@@ -6,6 +6,7 @@ For the next deployment decision, see the [core MVP decision brief](CORE_MVP_DEC
 Read the [deployment redesign study](DEPLOYMENT_REDESIGN_STUDY.md) for the follow-up to owner decision 1.
 See the [Mac service account launch review](research/MACOS_SERVICE_ACCOUNT_LAUNCH_REVIEW.md) for the one-Mac follow-up.
 See [installation integrity and approved execution prior art](research/PRIOR_ART_INSTALL_INTEGRITY_AND_APPROVED_EXECUTION.md) for the single-Mac evidence limits.
+See [macOS launch-origin prior art](research/PRIOR_ART_MACOS_LAUNCH_ORIGIN.md) for the same-user selection test.
 
 Capsule is a security boundary under design. Read these documents before changing protocol,
 policy, execution, identity, content, runtimes, backends, updates, or evidence:

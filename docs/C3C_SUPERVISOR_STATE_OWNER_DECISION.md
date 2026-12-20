@@ -211,6 +211,7 @@ remain Proposed. No bytes are frozen. C3c and installed state remain
 BLOCKED on proof A and subsequent review.
 
 1. **APPROVED for schema review.** Send the candidate schemas to review.
+   See the [independent schema review](C3C_SCHEMA_REVIEW.md) for findings and proposed revisions.
    Authorization ownership follows [M7 §2](MILESTONE_7_DESIGN.md#2-resolve-bootstrap-and-authority-versions-together).
    Review must resolve the exact fields and signing points before any freeze.
 2. **DEFERRED until after proof A.** Revisit later evidence keys, missing

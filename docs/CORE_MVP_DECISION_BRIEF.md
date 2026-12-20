@@ -24,6 +24,8 @@ The replacement profile and exit test remain Proposed. Live admission is **BLOCK
 
 The [single-Mac residual-risk assessment](RESIDUAL_RISK_PROOFS_A_B.md) asks what a transient key or a second genuine launch could authorize. Its development-mode claim is Proposed. Live admission remains **BLOCKED**.
 
+[Runner startup hardening](RUNNER_STARTUP_CONTRACT.md) covers offline B1 structural checks only. Live runner and admission remain **BLOCKED**.
+
 ## Owner choices
 
 **Owner decision (2026-12-17)** — The owner accepted all five recommendations below. ADRs remain unchanged. This decision grants no permission.

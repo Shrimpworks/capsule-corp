@@ -287,14 +287,15 @@ commit a new attempt in this mode. Existing unselected profiles are unchanged.
    custody, the proposed #471 prelude and readiness remain prerequisites
    outside this model. No challenge result itself authorizes start.
 3. Only the winning private ticket may attempt release. Burn it before
-   comparing every teardown binding including epoch and the published child.
+   comparing the committed attempt, epoch, pinned policy and published child.
    Refuse clock regression and deadline equality or later. Cancellation or
    delivery loss burns authority even if stop observation fails. No store
    access on the active stop path. A lost release reply cannot restore start.
 4. Keep capacity fenced through exact independent absence, confirmed terminal
    teardown publication without timing failure and a separate exact
-   completion-last settlement observation. This last event is an injected
-   fixture assumption. Only then can a different approval proceed. Shutdown
+   completion-last settlement observation. Preparation, custody, publication, absence, timing and
+   settlement are trusted fixture observations. The gate does not import
+   the isolated teardown model or validate native events. Only then can a different approval proceed. Shutdown
    invalidates all handles. Spend survives file reopen. Settlement is modeled
    in memory, so even previously settled spends conservatively fence a new
    owner. No restart adoption, automatic repair or synthetic absence for a

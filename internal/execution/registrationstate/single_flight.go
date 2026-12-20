@@ -6,7 +6,7 @@ import (
 	"sync"
 
 	aa "capsule.local/capsule/internal/execution/approvalattempt"
-	td "capsule.local/capsule/internal/execution/teardownpassive"
+
 	v0 "capsule.local/capsule/internal/protocol/v0candidate"
 )
 
@@ -22,24 +22,38 @@ type passiveFlight struct {
 // flightPolicy represents independently pinned Supervisor fixture inputs.
 // Ticks and operation IDs are injected. No process or transport is involved.
 type flightPolicy struct {
-	supervisor  td.SupervisorIdentityDigest
-	profile     td.ProfileDigest
-	runner      td.RunnerDigest
-	preparation td.OperationID
+	supervisor  [32]byte
+	profile     [32]byte
+	runner      [32]byte
+	preparation [16]byte
 	deadline    uint64
 }
 
+type flightOutcome uint8
+
+const (
+	flightUnknown flightOutcome = iota
+	flightConfirmed
+)
+
+type flightBinding struct {
+	aa.ExecutionAttempt
+	policy flightPolicy
+}
 type flightTicket struct {
-	model          *td.Model
-	deadline, last uint64
-	burned         bool
+	binding                             flightBinding
+	child                               [32]byte
+	publication                         [16]byte
+	last, started                       uint64
+	published, burned, absent, terminal bool
 }
 
 type flightEvidence struct {
-	binding td.Bindings
-	child   td.ProcessIdentity
+	binding flightBinding
+	child   [32]byte
 }
 
+var errFlight = errors.New("passive flight refused")
 var errFlightOnly = errors.New("single-flight owner required")
 
 // Enable before exposing the offline owner, including on every reopen.
@@ -65,7 +79,7 @@ func (w *flightWriter) commitAttempt(ctx context.Context, update func(*installat
 		}
 		for _, a := range state.Attempts {
 			if _, ok := w.flight.settled[a.AttemptID]; !ok {
-				return td.ErrRecovery
+				return errFlight
 			}
 		}
 		before := len(state.Attempts)
@@ -73,7 +87,7 @@ func (w *flightWriter) commitAttempt(ctx context.Context, update func(*installat
 			return err
 		}
 		if len(state.Attempts) != before+1 {
-			return td.ErrState
+			return errFlight
 		}
 		appended = true
 		return nil
@@ -84,12 +98,12 @@ func (w *flightWriter) commitAttempt(ctx context.Context, update func(*installat
 
 // consumeFlight serializes spend. No store call is made while a live ticket
 // exists. A successful lookup without a fresh commit can never mint a ticket.
-func (s *FixedFileStore) consumeFlight(ctx context.Context, c *ApprovalAttemptComponent, call AuthenticatedCallContext, reg v0.RegistrationID, ref aa.ApprovalReference, p flightPolicy, tick uint64, preparation td.WriteOutcome) (*flightTicket, error) {
+func (s *FixedFileStore) consumeFlight(ctx context.Context, c *ApprovalAttemptComponent, call AuthenticatedCallContext, reg v0.RegistrationID, ref aa.ApprovalReference, p flightPolicy, tick uint64, preparation flightOutcome) (*flightTicket, error) {
 	f := &s.flight
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if f.closed || f.active != nil || c == nil || c.store != s || tick == 0 || tick >= p.deadline {
-		return nil, td.ErrState
+		return nil, errFlight
 	}
 	writer := &flightWriter{FixedFileStore: s}
 	owner := *c
@@ -99,47 +113,35 @@ func (s *FixedFileStore) consumeFlight(ctx context.Context, c *ApprovalAttemptCo
 		return nil, err
 	}
 	if !writer.fresh {
-		return nil, td.ErrState
+		return nil, errFlight
 	}
 	a, err := c.Attempt(ctx, created.Reference)
 	if err != nil {
 		return nil, err
 	}
-	m, err := td.NewModel(td.Bindings{
-		InstallationID: td.InstallationID(a.InstallationID), TrustEpochDigest: td.TrustEpochDigest(a.EpochDigest),
-		SupervisorIdentityDigest: p.supervisor, AttemptID: td.AttemptID(a.AttemptID), ApprovalID: td.ApprovalID(a.ApprovalID),
-		RegistrationID: td.RegistrationID(a.RegistrationID), PlanDigest: td.PlanDigest(a.PlanDigest),
-		ProfileDigest: p.profile, RunnerDigest: p.runner, PreparationOperationID: p.preparation,
-	})
-	if err != nil {
-		return nil, err
+	if preparation != flightConfirmed || ctx.Err() != nil ||
+		p.supervisor == ([32]byte{}) || p.profile == ([32]byte{}) || p.runner == ([32]byte{}) || p.preparation == ([16]byte{}) {
+		return nil, errFlight
 	}
-	pending, err := m.BeginPreparation(p.preparation)
-	if err != nil {
-		return nil, err
-	}
-	if err = m.SettleWrite(pending, preparation); err != nil || !m.Decision().MayCreate || ctx.Err() != nil {
-		return nil, td.ErrRecovery
-	}
-	f.active = &flightTicket{model: m, deadline: p.deadline, last: tick}
+	f.active = &flightTicket{binding: flightBinding{a, p}, last: tick}
 	return f.active, nil
 }
 
-// publish pins the sole observed child before the modeled ready/start edge.
-func (f *passiveFlight) publish(t *flightTicket, child td.ProcessIdentity, op td.OperationID, outcome td.WriteOutcome) error {
+// publish records the independent custody and identity publication observation.
+// Even an uncertain write consumes the one child slot.
+func (f *passiveFlight) publish(t *flightTicket, child [32]byte, op [16]byte, outcome flightOutcome) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if t == nil || t != f.active || t.burned {
-		return td.ErrState
+	if t == nil || t != f.active || t.burned || t.child != ([32]byte{}) {
+		return errFlight
 	}
-	if err := t.model.ObserveCreatedCustody(child); err != nil {
-		return err
+	t.child = child
+	t.publication = op
+	t.published = child != ([32]byte{}) && op != ([16]byte{}) && op != t.binding.policy.preparation && outcome == flightConfirmed
+	if !t.published {
+		t.burned = true
 	}
-	pending, err := t.model.BeginRunnerIdentityWrite(op)
-	if err != nil {
-		return err
-	}
-	return t.model.SettleWrite(pending, outcome)
+	return nil
 }
 
 // release consumes the latch before checking the independently observed
@@ -148,16 +150,15 @@ func (f *passiveFlight) release(t *flightTicket, observed flightEvidence, tick u
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if t == nil || t != f.active || t.burned {
-		return td.ErrState
+		return errFlight
 	}
 	t.burned = true
-	if observed.binding != t.model.Bindings() || observed.child != t.model.Snapshot().ProcessIdentity {
-		return td.ErrBinding
+	if !t.published || observed.binding != t.binding || observed.child != t.child ||
+		tick < t.last || tick >= t.binding.policy.deadline {
+		return errFlight
 	}
-	if tick < t.last || tick >= t.deadline {
-		return td.ErrClock
-	}
-	return t.model.AttemptStart(tick)
+	t.started, t.last = tick, tick
+	return nil
 }
 
 // cancel also models lost delivery. No acknowledgement can undo it.
@@ -165,46 +166,43 @@ func (f *passiveFlight) cancel(t *flightTicket, tick uint64) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if t == nil || t != f.active {
-		return td.ErrState
+		return errFlight
 	}
 	t.burned = true
-	return t.model.LatchStop(td.TriggerCancellation, tick)
+	if tick < t.last || t.absent {
+		return errFlight
+	}
+	t.last = tick
+	return nil
 }
 
-func (f *passiveFlight) absent(t *flightTicket, child td.ProcessIdentity, tick uint64) error {
+func (f *passiveFlight) absent(t *flightTicket, child [32]byte, tick uint64) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if t == nil || t != f.active {
-		return td.ErrState
+	if t == nil || t != f.active || child == ([32]byte{}) || child != t.child || t.absent || tick < t.last {
+		return errFlight
 	}
-	return t.model.ObserveAbsence(child, tick)
+	t.burned, t.absent, t.last = true, true, tick
+	return nil
 }
 
-// settle models two distinct facts: exact terminal teardown publication
-// and a separately supplied completion-last join for this exact child.
-// Neither the fixed completion oracle alone nor EOF supplies that join.
-func (f *passiveFlight) settle(t *flightTicket, op td.OperationID, outcome td.WriteOutcome, completed flightEvidence) error {
+// settle takes a confirmed, timing-valid terminal teardown observation and
+// a separate exact completion-last join. Both are trusted fixture events.
+func (f *passiveFlight) settle(t *flightTicket, op [16]byte, outcome flightOutcome, completed flightEvidence) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	if t == nil || t != f.active {
-		return td.ErrState
+	if t == nil || t != f.active || !t.absent || t.terminal {
+		return errFlight
 	}
-	pending, err := t.model.BeginTerminalWrite(op)
-	if err != nil {
-		return err
-	}
-	if err = t.model.SettleWrite(pending, outcome); err != nil {
-		return err
-	}
-	state := t.model.Snapshot()
-	if !state.Start.Attempted || !state.TerminalConfirmed || state.TerminalDisposition != td.TerminalAbsenceRecorded ||
-		completed.binding != t.model.Bindings() || completed.child != state.Absence.Identity {
-		return td.ErrRecovery
+	t.terminal = true
+	if op == ([16]byte{}) || op == t.publication || op == t.binding.policy.preparation ||
+		t.started == 0 || outcome != flightConfirmed || completed.binding != t.binding || completed.child != t.child {
+		return errFlight
 	}
 	if f.settled == nil {
 		f.settled = make(map[aa.AttemptID]flightEvidence)
 	}
-	f.settled[aa.AttemptID(completed.binding.AttemptID)] = completed
+	f.settled[t.binding.AttemptID] = completed
 	f.active = nil
 	return nil
 }
@@ -214,8 +212,5 @@ func (f *passiveFlight) shutdown() {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.closed = true
-	if f.active != nil {
-		f.active.model.Restart()
-		f.active = nil
-	}
+	f.active = nil
 }

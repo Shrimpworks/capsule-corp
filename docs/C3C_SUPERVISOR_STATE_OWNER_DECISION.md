@@ -3,7 +3,7 @@
 **2026-12-19 · Step 2 preparation IN_PROGRESS — TRENDING_GOOD.**
 **C3c disposition, C6a and installed state BLOCKED on proof A and subsequent review.**
 Both ADRs remain Proposed. This paper review freezes no bytes, selects no
-engine and authorizes no experiment. No vectors or measurements accompany it.
+engine and authorizes no experiment. See the [offline capacity results](C3C_OFFLINE_CAPACITY.md) for the separately approved campaign.
 
 The [December 17 choices](CORE_MVP_DECISION_BRIEF.md#owner-choices)
 retain continuous observation, one bounded review of new evidence and
@@ -137,10 +137,10 @@ order, keep admission disabled pending a revised authority design.
 
 The thresholds follow [M7 §3](MILESTONE_7_DESIGN.md#3-store-compatibility-and-admission)
 and [M9 §3](MILESTONE_9_PREPARATION.md#3-minimum-installation-and-persistence-contract).
-**All instrumentation, workload, reservation and latch choices below need
-owner approval.** None has been run or implemented here.
+Decision 4 approved the offline scope. The [campaign results](C3C_OFFLINE_CAPACITY.md)
+separate measured observations from injected comparisons and unavailable dimensions.
 
-Propose a future offline campaign against the owner-held
+The offline campaign runs against the owner-held
 `internal/execution/registrationstate` fixed-store v2 oracle. Use one
 fresh disposable temporary directory per case, fake authority and owner
 sessions, synthetic bounded content, no installed paths or live services.

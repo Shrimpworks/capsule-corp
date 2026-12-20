@@ -114,4 +114,7 @@ its core conclusion.
 - [ADR-0053: Propose inline input registration](0053-propose-inline-input-registration.md)
   — Proposed. Offline contract only.
 
+- [ADR-0054: Propose a runner prelude for transport v2](0054-propose-runner-prelude.md)
+  — Proposed. Offline containment only.
+
 Use [the ADR template](TEMPLATE.md) for new decisions.

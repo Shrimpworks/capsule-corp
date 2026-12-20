@@ -4,6 +4,8 @@
 **IN_PROGRESS — TRENDING_GOOD** · Proofs A and B, C3c, C6a, Gates 4B/4C
 and live admission **BLOCKED**
 
+[Proposed transport v2](adr/0054-propose-runner-prelude.md) models item 3 below for B1 and B2. Live custody remains **BLOCKED**.
+
 **[inferred] Wait today. Conditional yes for a separate development-mode
 alpha** if the owner can accept interrupted work and incomplete installation
 history, and independent review can show that neither gap conveys authority.

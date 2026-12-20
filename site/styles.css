@@ -162,10 +162,6 @@ h3 {
   white-space: nowrap;
 }
 
-.nav-term__line a:hover {
-  color: var(--color-accent-high);
-}
-
 .prompt,
 .caret {
   color: var(--color-accent);
@@ -248,8 +244,12 @@ h3 {
   gap: var(--space-lg);
 }
 
-.overview__lead > p:not(.link-row),
-.head-hang p {
+.scope-note p {
+  color: var(--color-muted);
+}
+
+.head-hang p,
+.overview__lead > p:not(.link-row) {
   max-width: 65ch;
   color: var(--color-muted);
 }
@@ -274,10 +274,6 @@ h3 {
   padding-block: var(--space-xl);
   color: var(--color-ink);
   line-height: 1.45;
-}
-
-.scope-note p {
-  color: var(--color-muted);
 }
 
 .head-hang {
@@ -459,6 +455,10 @@ h3 {
 
 .foot-line a {
   white-space: nowrap;
+}
+
+.nav-term__line a:hover {
+  color: var(--color-accent-high);
 }
 
 @keyframes blink {

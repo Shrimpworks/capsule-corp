@@ -114,6 +114,11 @@ button {
   min-height: 46px;
   padding: 9px 17px;
 }
+aside button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
 button:hover {
   background: #edf3ff;
 }
@@ -125,12 +130,6 @@ button[aria-pressed="true"],
 }
 .primary:hover {
   background: #14378f;
-}
-:focus-visible,
-#status:focus,
-#failure:focus {
-  outline: 3px solid #a3490c;
-  outline-offset: 4px;
 }
 .layout {
   display: grid;
@@ -196,6 +195,12 @@ dd {
   color: #613d06;
   border-radius: 10px;
 }
+:focus-visible,
+#status:focus,
+#failure:focus {
+  outline: 3px solid #a3490c;
+  outline-offset: 4px;
+}
 .notice p {
   color: inherit;
   margin: 4px 0 10px;
@@ -207,11 +212,6 @@ aside {
 }
 aside h2 {
   margin: 12px 0;
-}
-aside button {
-  display: block;
-  width: 100%;
-  margin-top: 10px;
 }
 .subtle {
   border-color: transparent;

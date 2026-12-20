@@ -142,9 +142,7 @@ export type ApprovedByteFixtureBuildResult =
 
 /** The exhaustive set of refusal codes {@link verifyApprovedByteFixtureKnownAnswers} can return. */
 export type ApprovedByteFixtureVerifyRefusalCode =
-  | "KNOWN_ANSWER_MISMATCH"
-  | "TRANSFORMATION_RECORD_MISMATCH"
-  | "DIGEST_BINDING_MISMATCH";
+  "KNOWN_ANSWER_MISMATCH" | "TRANSFORMATION_RECORD_MISMATCH" | "DIGEST_BINDING_MISMATCH";
 
 /** A classified refusal from {@link verifyApprovedByteFixtureKnownAnswers}. */
 export interface ApprovedByteFixtureVerifyRefusal {

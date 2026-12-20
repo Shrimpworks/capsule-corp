@@ -22,6 +22,8 @@ no permission and leaves protected controls unavailable.
 found no new basis for either proof. Stop native work under decision 1.
 The replacement profile and exit test remain Proposed. Live admission is **BLOCKED**.
 
+[Containment item 2](adr/0054-propose-runner-prelude.md) checks a single-use runner challenge offline. Exclusive pipe custody and live admission remain **BLOCKED**.
+
 The [single-Mac residual-risk assessment](RESIDUAL_RISK_PROOFS_A_B.md) asks what a transient key or a second genuine launch could authorize. Its development-mode claim is Proposed. Live admission remains **BLOCKED**.
 
 [Runner startup hardening](RUNNER_STARTUP_CONTRACT.md) covers offline B1 structural checks only. Live runner and admission remain **BLOCKED**.

@@ -140,7 +140,8 @@ func measureCapacityRoot(t *testing.T, path string, owner *archiveOwnerStub, att
 			t.Fatal(err)
 		}
 		start, r, err := VerifyInternalAlphaFixedStoreStartup(t.Context(), root, owner)
-		if err != nil && !(errors.Is(err, ErrInternalAlphaAttemptRefused) && r.StopReason == InternalAlphaStoreStopStartupVerification) {
+		startupTrip := errors.Is(err, ErrInternalAlphaAttemptRefused) && r.StopReason == InternalAlphaStoreStopStartupVerification
+		if err != nil && !startupTrip {
 			t.Fatal(err)
 		}
 		primary := len(mustReadFile(t, path))

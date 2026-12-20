@@ -146,7 +146,7 @@ requirements for review, with no estimate of platform qualification cost.
 | B2 double release or stalled stop | Retries likely after lost replies, split ownership requires another fault | Moderate if approval burns, critical for an untracked second guest | One active attempt per installation, durable spend, one start latch per exact child, no reconnect or regrant. Keep capacity fenced until independent absence and settlement. |
 | A1 invisible transient use | Unknown, needs a writer and a relevant trust path, endpoint checks cannot measure it | High for invalid test evidence, critical for surviving trusted signatures | Keep tests outside every trusted namespace and purpose. Import no test keys, records, services or decisions. Require independent fresh enrollment. A clean snapshot cannot authorize promotion. |
 | A2 stale access or restoration | Plausible after reinstall or backup, full rollback requires broader control | Critical for replay, continuing access or stale success | Pin exact current identities and groups, verify before every attempt, reject restore and retire suspect identities. Local checks cannot exclude coherent rollback. |
-| Cross-attempt result substitution | Plausible on stale delivery, harder with distinct authenticated channels | High for disclosure or false success | Bind result digest, length, installation, epoch, registration, plan, AttemptID and terminal facts to authenticated owner readback. Reject stale or ambiguous channels even with a valid trailer. |
+| [Cross-attempt result substitution](#offline-containment-item-4) | Plausible on stale delivery, harder with distinct authenticated channels | High for disclosure or false success | Bind result digest, length, installation, epoch, registration, plan, AttemptID and terminal facts to authenticated owner readback. Reject stale or ambiguous channels even with a valid trailer. |
 
 [inferred] **Required evidence before reconsideration** [unverified] on a real Mac.
 
@@ -175,6 +175,73 @@ requirements for review, with no estimate of platform qualification cost.
    exact absence and stale result delivery. Require independent review of
    the composed profile, installed trust, owner-only retrieval and all
    unchanged 0040 gates. No use of simulation results as native evidence.
+
+### Offline containment item 4
+
+**PASSED** for the [passive model](../internal/execution/resultbindingpassive/model.go)
+and [fixtures](../internal/execution/resultbindingpassive/model_test.go) only.
+Live use **BLOCKED**. B1 can imitate a trailer. Neither framing nor a
+digest establishes the writer or the audience.
+
+Existing offline evidence **PASSED** in separate scopes.
+
+- [M8 TestSingleAttempt](../internal/execution/registrationstate/single_attempt_test.go)
+  joins registration, consumed attempt, lifecycle and recovery. Its
+  inspector selects a synthetic audience.
+- [Durable producer tests](../internal/execution/completioncomposer/durable_test.go)
+  cover immutable replay and reopen. Preserve [ADR-0042](adr/0042-freeze-passive-durable-completion-transaction.md)
+  v0 with its unresolved fake runner.
+- [Teardown tests](../internal/execution/teardownpassive/model_test.go)
+  cover exact custody, restart and absence before publication.
+  [Transport tests](../internal/protocol/typedguesttransportpassive/contract_test.go)
+  check frames. [Startup](https://github.com/Shrimpworks/capsule-corp/pull/470)
+  assigns completion to FD 7. [Proposed ADR-0054](https://github.com/Shrimpworks/capsule-corp/pull/471)
+  models a one-use challenge on 3/1. A match alone gives no completion authority.
+
+The new fixture models one serialized slot per fresh consume. Independently
+compare registration and lifecycle expectations with the verified prelude,
+continuous exclusive authenticated completion stream through closure and
+settled terminal evidence. Require the same scope throughout. Inject the
+digest of the matched 196-byte CH02 challenge, including fresh randomness.
+Keep raw challenge bytes out of the record. Clock, expiry, randomness and
+custody checks remain upstream. Use the existing ADR-0046 decoder unchanged.
+
+The private transcript ID is SHA-256 over ASCII `capsule.offline-result-binding/v1`,
+one zero byte, then the following fixed fields in order. Numbers in
+parentheses are octet counts. Integers are unsigned big-endian.
+
+1. Installation (16), current epoch (32), Supervisor, registration and
+   consumed AttemptID (16 each), plan, profile and published child record
+   digests (32 each), lifecycle owner session (16), CH02 digest and
+   ordered FD 7 endpoint pair identity (32 each).
+2. Prepared obligation and independent absence record digests (32 each).
+   Seven one-byte facts must each equal one. Require preparation before
+   launch, identity publication before start, destruction, runner absence,
+   descendant absence, cleanup settlement and certainty.
+3. Matching terminal status (2), exact payload length (8) and SHA-256 (32).
+
+Publish the immutable record and copied payload together with committed-last
+only on confirmed settlement. Any failed or uncertain attempt burns the slot.
+Only fixed status, AttemptID and transcript ID reach the daemon. The Broker
+requires a current, exclusive authenticated owner channel, independent
+current scope and protected transcript reference. Recheck the marker,
+terminal facts, status, length and bytes before copying a successful result.
+A restart loses current custody. Refuse stale delivery even with intact old
+bytes. This does not change the fake store's exact replay semantics.
+
+Run `go test -race ./internal/execution/resultbindingpassive`. The vector
+uses the public succeeded frame, first-byte tags 1–5 for installation,
+epoch, Supervisor, child and session, 6 for challenge randomness and 7–9
+for pipe, obligation and absence. Remaining tagged bytes are zero.
+This reuses the [fixed envelope approach](ECOSYSTEM_REUSE_AND_ADOPTION.md)
+and Go standard library. No new dependency or product format. Recheck the
+vectors and mutations or remove the fixture when transport changes.
+
+Synthetic observations and protected references cannot demonstrate actual
+peer authentication, trusted child publication, durable atomicity, signing,
+rollback protection or installed absence. Whole-state rollback including
+all independent expectations remains unresolved. Native evidence is
+**[unverified] on a real Mac**.
 
 ## Proposed decision text only
 

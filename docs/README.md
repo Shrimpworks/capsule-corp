@@ -3,6 +3,7 @@
 Start with [what to build next](CURRENT_WORK_PLAN.md#m11-product-delivery)
 and [what works today](STATUS_LANGUAGE.md#current-workstream-dashboard).
 For the next deployment decision, see the [core MVP decision brief](CORE_MVP_DECISION_BRIEF.md).
+See the [single-Mac residual-risk assessment](RESIDUAL_RISK_PROOFS_A_B.md) for the proposed development-mode claim and its conditions.
 Read the [deployment redesign study](DEPLOYMENT_REDESIGN_STUDY.md) for the follow-up to owner decision 1.
 See the [Mac service account launch review](research/MACOS_SERVICE_ACCOUNT_LAUNCH_REVIEW.md) for the one-Mac follow-up.
 See [installation integrity and approved execution prior art](research/PRIOR_ART_INSTALL_INTEGRITY_AND_APPROVED_EXECUTION.md) for the single-Mac evidence limits.

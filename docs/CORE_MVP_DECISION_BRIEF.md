@@ -22,6 +22,8 @@ no permission and leaves protected controls unavailable.
 found no new basis for either proof. Stop native work under decision 1.
 The replacement profile and exit test remain Proposed. Live admission is **BLOCKED**.
 
+The [single-Mac residual-risk assessment](RESIDUAL_RISK_PROOFS_A_B.md) asks what a transient key or a second genuine launch could authorize. Its development-mode claim is Proposed. Live admission remains **BLOCKED**.
+
 ## Owner choices
 
 **Owner decision (2026-12-17)** — The owner accepted all five recommendations below. ADRs remain unchanged. This decision grants no permission.

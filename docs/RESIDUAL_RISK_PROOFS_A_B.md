@@ -143,7 +143,7 @@ requirements for review, with no estimate of platform qualification cost.
 | --- | --- | --- | --- |
 | D solicitation and starvation | High opportunity, proposer controls requests | Moderate for lost work, high for owner-approved disclosure | Bound queues and prompts, short grant lifetime on trusted time, refuse uncertain time. Owner still judges opaque input by digest and length. |
 | B1 first arrival or ambient authority | Attempts plausible with local execution, consequential access unknown until startup is traced | Critical if a copy can enter VM, read protected data or command another process | Reject unexpected arguments and inherited rights, construct an empty or fixed environment and working directory, close all other FDs including stray stdio, verify type, direction, peer and non-aliasing of each retained handle. Audit pre-main behavior. Closing after first use is too late. |
-| B2 double release or stalled stop | Retries likely after lost replies, split ownership requires another fault | Moderate if approval burns, critical for an untracked second guest | One active attempt per installation, durable spend, one start latch per exact child, no reconnect or regrant. Keep capacity fenced until independent absence and settlement. |
+| [B2 double release or stalled stop](#offline-containment-item-3) | Retries likely after lost replies, split ownership requires another fault | Moderate if approval burns, critical for an untracked second guest | One active attempt per installation, durable spend, one start latch per exact child, no reconnect or regrant. Keep capacity fenced until independent absence and settlement. |
 | A1 invisible transient use | Unknown, needs a writer and a relevant trust path, endpoint checks cannot measure it | High for invalid test evidence, critical for surviving trusted signatures | Keep tests outside every trusted namespace and purpose. Import no test keys, records, services or decisions. Require independent fresh enrollment. A clean snapshot cannot authorize promotion. |
 | A2 stale access or restoration | Plausible after reinstall or backup, full rollback requires broader control | Critical for replay, continuing access or stale success | Pin exact current identities and groups, verify before every attempt, reject restore and retire suspect identities. Local checks cannot exclude coherent rollback. |
 | [Cross-attempt result substitution](#offline-containment-item-4) | Plausible on stale delivery, harder with distinct authenticated channels | High for disclosure or false success | Bind result digest, length, installation, epoch, registration, plan, AttemptID and terminal facts to authenticated owner readback. Reject stale or ambiguous channels even with a valid trailer. |
@@ -242,6 +242,75 @@ peer authentication, trusted child publication, durable atomicity, signing,
 rollback protection or installed absence. Whole-state rollback including
 all independent expectations remains unresolved. Native evidence is
 **[unverified] on a real Mac**.
+
+## Offline containment item 3
+
+**PASSED** for the offline passive single-flight and start-latch model.
+**BLOCKED** for live use. [unverified] on a real Mac.
+
+### Existing evidence
+
+- [Approval tests](../internal/execution/registrationstate/approval_attempt_component_test.go)
+  `TestApprovalAttemptConcurrentExactRequestsConverge` and
+  `TestApprovalAttemptFaultAndProcessDeathMatrix` cover one atomic spend,
+  replay and recovery. Multiple successful lookups can name the same attempt.
+  [TestSingleAttempt](../internal/execution/registrationstate/single_attempt_test.go)
+  joins a simulated start and recovered result for one grant.
+- [Teardown tests](../internal/execution/teardownpassive/model_test.go)
+  `TestConfirmedPreparationAllowsOneExactCurrentLifetimeCustody` and
+  `TestMutationLateRunnerSuccessCannotReleaseStart` cover one child and
+  cancellation despite delayed publication. ADR-0047 keeps teardown
+  independent of completion.
+- [Completion tests](../internal/execution/completioncomposer/durable_test.go)
+  `TestEOFRunnerExitZeroAndUnresolvedTeardownNeverCommit` and
+  `TestCrashEdgesResponseLossRestartAndStaleReplay` cover completion-last
+  under the proposed ADR-0042 fake scope. They cannot identify a real runner.
+
+### Single-flight contract
+
+The [offline oracle](../internal/execution/registrationstate/single_flight.go)
+assumes ADR-0040's one exclusive installation owner. Enable the passive
+profile on its sole v0 fixed store before exposing any component, including
+after reopen. Legacy queries can read a consumed ID. Legacy writers cannot
+commit a new attempt in this mode. Existing unselected profiles are unchanged.
+
+1. Serialize callers across approvals. Inside the existing consume/create
+   transaction refuse any prior spend lacking settlement. Only a fresh
+   append with confirmed durable return may advance. A lookup, lost commit
+   response, ambiguous outcome or failed preparation gives no ticket.
+   No reconnection, automatic retry, replacement child or regrant.
+2. Require modeled confirmed teardown preparation before observing custody,
+   then confirmed publication of one exact child. Supply independently pinned
+   profile, runner and Supervisor digests, operation IDs, monotonic ticks and
+   exclusive approved deadline from the fixture. The existing component
+   supplies attempt randomness and approval time. Startup (#470), independent
+   custody, the proposed #471 prelude and readiness remain prerequisites
+   outside this model. No challenge result itself authorizes start.
+3. Only the winning private ticket may attempt release. Burn it before
+   comparing the committed attempt, epoch, pinned policy and published child.
+   Refuse clock regression and deadline equality or later. Cancellation or
+   delivery loss burns authority even if stop observation fails. No store
+   access on the active stop path. A lost release reply cannot restore start.
+4. Keep capacity fenced through exact independent absence, confirmed terminal
+   teardown publication without timing failure and a separate exact
+   completion-last settlement observation. Preparation, custody, publication, absence, timing and
+   settlement are trusted fixture observations. The gate does not import
+   the isolated teardown model or validate native events. Only then can a different approval proceed. Shutdown
+   invalidates all handles. Spend survives file reopen. Settlement is modeled
+   in memory, so even previously settled spends conservatively fence a new
+   owner. No restart adoption, automatic repair or synthetic absence for a
+   missing child.
+
+[Flight tests](../internal/execution/registrationstate/single_flight_test.go)
+exercise competing consumers and releases, loss after commit, file reopen
+across phases, stale epoch and child substitution, uncertain writes, expiry,
+cancellation and cross-linked settlement. Run
+`go test -race -count=2 -run '^TestFlight' ./internal/execution/registrationstate`.
+
+No new disk format, product wiring, process, IPC or guest. This does not
+prove multi-owner exclusion, power-loss durability, native stop timing,
+process-tree absence, trusted completion, durable settlement recovery or
+any installed control. The required evidence above remains open.
 
 ## Proposed decision text only
 

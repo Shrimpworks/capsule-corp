@@ -87,6 +87,8 @@ var errNoStoreMutation = errors.New("fixed store transaction has no mutation")
 // reviewed production database: it has no archive, compaction, encryption, or
 // multi-process coordination, and no consumer may activate it.
 type FixedFileStore struct {
+	flight           passiveFlight
+	flightOnly       bool // guarded by mu, set only by the offline oracle
 	mu               sync.Mutex
 	path             string
 	state            installationState
@@ -240,6 +242,15 @@ func (store *FixedFileStore) commitAttempt(
 	ctx context.Context,
 	update func(*installationState) error,
 ) error {
+	return store.commitAttemptUpdate(ctx, func(state *installationState) error {
+		if store.flightOnly {
+			return errFlightOnly
+		}
+		return update(state)
+	})
+}
+
+func (store *FixedFileStore) commitAttemptUpdate(ctx context.Context, update func(*installationState) error) error {
 	return store.commit(ctx, FaultAttemptCommitAbort, FaultAttemptCommitIndeterminatePreState, FaultAttemptCommitIndeterminate, update)
 }
 

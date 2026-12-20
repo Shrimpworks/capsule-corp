@@ -18,6 +18,10 @@ testing or that the intended process alone could acquire launch authority.
 Shortening the UI path solves neither. This proposal changes no ADR, grants
 no permission and leaves protected controls unavailable.
 
+**19 December follow-up —** The [deployment redesign study](DEPLOYMENT_REDESIGN_STUDY.md)
+found no new basis for either proof. Stop native work under decision 1.
+The replacement profile and exit test remain Proposed. Live admission is **BLOCKED**.
+
 ## Owner choices
 
 **Owner decision (2026-12-17)** — The owner accepted all five recommendations below. ADRs remain unchanged. This decision grants no permission.

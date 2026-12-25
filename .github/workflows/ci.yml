@@ -76,7 +76,7 @@ jobs:
         run: go vet ./...
 
       - name: Lint security and correctness
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.12.2
           # Keep all standard and gosec findings gating on every event,
@@ -87,7 +87,7 @@ jobs:
         # only-new-issues has a diff baseline for PR/push events only.
         # Without one it runs a full scan of issue #217's existing backlog.
         if: github.event_name == 'pull_request' || github.event_name == 'push'
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.12.2
           args: --enable-only revive ./...
